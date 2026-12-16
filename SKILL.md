@@ -19,12 +19,13 @@ Use this skill whenever the user brings an AI topic, tool, workflow, article, or
 
 ## Progressive Disclosure References
 
-Load only the reference file needed for the active step (`N=182`: `130` Shorts / `25` creators + `52` Longs / `15` creators; `158` General-AI / `24` Dev-Specialized):
+Load only the reference file needed for the active step (`N=246`: `172` Shorts + `74` Longs across `35` distinct creators; `27` paired Short + `19` paired Long creators; Suites 1–5):
 
 | Phase | Reference | What It Covers |
 |---|---|---|
-| Idea & Hooks | [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) | 6 general-AI pillars, 5 topic-cluster multipliers, hybrid hook formulas, plain-English jargon filter |
-| Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Viral Filter (`V01–V04`), Suite 1 (`93.25%`) & Suite 4 (`96.15%` Core 6 / `91.11%` pooled), Suite 4b (`n=48`) |
+| Idea & Clusters | [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) | 6 general-AI pillars, Suite 5 organic topic-cluster multipliers (`n=220`), plain-English jargon filter |
+| Hook Templates | [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) | 36 anonymized fill-in-the-blank general-AI hook templates (`<= 16w`, pause cues, Frame-0 receipts, Short vs Long) |
+| Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Viral Filter (`V01–V04`), Suite 1 (`92.11%`), Suite 4 (`90.72%`), Full-Sample Suite 4b & Suite 5 (`N=246`) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, pacing, CTA) |
 | Voice & Pacing | [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) | WPM bands, pause taxonomy (`> 600 ms` ban), cut cadence, LUFS, static mix vs dynamic ducking |
@@ -73,7 +74,7 @@ python scripts/idea_to_script.py --bank path/to/video_ideas.json --id EP-01 --ho
 python scripts/preflight_audit.py path/to/script.md
 ```
 
-Hard gates enforced: **`V01`** Pure Dry Voice (`bgm: none` / `bgm_volume: 0.0` — `> 40%` viral GA Shorts & `74.1%` GA Longs) OR Calm BGM (`bgm_volume <= 0.30` / `<= -28 dBFS`), **`V02`** Zero Generic Follow/Subscribe Outro (`none` | `pinned-comment` | `comment-keyword`), **`V03`** Immediate Visual Proof + Opening Rhythm (`75/75 = 100%` viral speech `<= 500 ms`; `>= 2` cuts in `0–5 s` lifts hits `+16.7 pp` Shorts / `+10.4 pp` Longs), **`V04`** Editorial Clarity & Primary Proof Receipt (`>= 24%` proof runtime, `0` promo dumps).
+Hard gates enforced: **`V01`** Pure Dry Voice (`bgm: none` / `bgm_volume: 0.0` — `> 40%` viral GA Shorts & `75.7%` GA Longs) OR Calm BGM (`bgm_volume <= 0.30` / `<= -28 dBFS`), **`V02`** Zero Generic Follow/Subscribe Outro (`none` | `pinned-comment` | `comment-keyword`), **`V03`** Immediate Visual Proof + Opening Rhythm (`88/88 = 100%` viral speech `<= 500 ms`; `>= 2` cuts in `0–5 s` lifts hits `+19.7 pp` Shorts / `+11.4 pp` Longs), **`V04`** Editorial Clarity & Primary Proof Receipt (`>= 24%` proof runtime, `0` promo dumps).
 
 When voice/talking-head media is recorded, verify `0` dead-air gaps `> 600 ms`, true peak `<= -0.1 dBFS`, vocal projection `-16` to `-19 LUFS` (RMS `-22` to `-18 dBFS`), static mix separation **`vocal_over_bgm_delta_db >= +10.0 dB`** (verified by `prosody_check.py --bgm`), and dynamic pause-to-speech ducking **`bgm_ducking_delta_db >= +0.7 dB`** (`bgm_during_pause - bgm_during_speech`):
 

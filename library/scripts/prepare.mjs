@@ -298,11 +298,17 @@ function main() {
   const fps = config.fps || 30;
   const captionsDisabled = isLong || ['none', 'off', 'false'].includes(String(config.captions || 'auto').toLowerCase());
 
+  const bgmDisabled =
+    String(config.bgm || '').toLowerCase() === 'none' ||
+    String(config.bgm_file || '').toLowerCase() === 'none' ||
+    Number(config.bgm_volume) <= 0;
+  const activeBgmFile = bgmDisabled ? null : config.bgm_file;
+
   // Sync optional local media next to script
   fs.mkdirSync(publicMediaDir, { recursive: true });
   const available = {};
   const durationsSec = {};
-  const wanted = [config.voice_file, config.bgm_file, config.face_file, config.screen_file].filter(Boolean);
+  const wanted = [config.voice_file, activeBgmFile, config.face_file, config.screen_file].filter(Boolean);
   for (const fname of wanted) {
     const src = path.join(scriptDir, fname);
     if (fs.existsSync(src)) {
@@ -462,7 +468,7 @@ function main() {
       },
       media: {
         voice: available[config.voice_file] || null,
-        bgm: available[config.bgm_file] || null,
+        bgm: activeBgmFile ? available[activeBgmFile] || null : null,
         face: available[config.face_file] || null,
         screen: available[config.screen_file] || null,
         faceFile: config.face_file,

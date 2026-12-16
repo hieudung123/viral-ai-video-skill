@@ -17,21 +17,24 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 
 ---
 
-## 2. Topic-Cluster Multipliers (Verified Empirical Rubric)
+## 2. Suite 5 Organic Topic-Cluster Multipliers (`N=246` Corpus, `n=220` Organic General-AI Videos, Paid-Ad Outliers Excluded)
 
-| Cluster Key (`--cluster`) | Empirical Median Tier | Recommended Preset | Strategy & Risk Profile |
-|---|---:|---|---|
-| `tool_tip_build` | **`4.54x`** *(Highest Median)* | `tool-replace` / `workflow-walkthrough` / `rapid-tips` | Best risk-adjusted ROI. Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` or `comment-keyword` CTA. |
-| `human_story_scifi` | **`3.80x+`** *(Highest Ceiling)* | `contrarian-story` | Massive upside when grounded in relatable human stakes. Immediate `0:00` split + `none` CTA. |
-| `tech_drama_warning` | **`2.88x`** *(Highest Floor — `0` Duds)* | `contrarian-story` | Reliable baseline protection. Bold contrarian claim + primary receipt + `none` CTA. |
-| `model_news_breakthrough` | **`0.92x`** *(High Dud Risk)* | `concept-simplifier` | Fails `7/8` times if presented as dry release notes. **Must** rescue with a `6–7 s` plain-English everyday analogy + `none` CTA. |
-| `promo_event` | **`0.51x`** *(Reject / Reframe)* | Reframe to `tool-replace` | Raw product announcements flop (`#19–#20` of `20` in chronological control). Reframe around a free, immediately usable viewer benefit or discard. |
+| Cluster Key (`--cluster`) | Organic Median | Viral Hit Rate | Recommended Preset | Strategy & Risk Profile |
+|---|---:|---:|---|---|
+| `free_tool_hack` *(legacy: `tool_tip_build`)* | **`3.76x`** | **`76.0%`** (`19/25`) | `tool-replace` | Highest organic median. Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` / `comment-keyword`. |
+| `ai_comparison` | **`3.73x`** | **`76.9%`** (`20/26`) | `tool-replace` | Highest viral hit rate (`76.9%`). Run a real head-to-head task test between two mainstream tools. |
+| `prompt_trick` | **`3.61x`** | **`62.5%`** (`10/16`) | `rapid-tips` | Concrete before/after prompt upgrades with visible side-by-side output. |
+| `plain_english_ai_news` *(legacy: `model_news_breakthrough`)* | **`3.03x`** | **`50.8%`** (`32/63`) | `concept-simplifier` | High-upside plain-English news tier. Rescue with an everyday analogy on a clean white canvas. |
+| `human_story_contrarian` *(legacy: `tech_drama_warning` / `human_story_scifi`)* | **`2.88x`** | `42.9%` (`3/7`) | `contrarian-story` | High ceiling (`39.3x`) when grounded in relatable stakes; split opener + `none` CTA. |
+| `non_coder_workflow` | **`1.10x`** | `46.5%` (`20/43`) | `workflow-walkthrough` | Execution-sensitive (`51.2x` max). Show finished output at `0:00` and keep steps crystal clear. |
+| `everyday_productivity` | **`1.00x`** | `47.2%` (`17/36`) | `workflow-walkthrough` | Quantify exact time/effort saved at Frame 0 with concrete screen proof. |
+| `promo_event` | **`0.69x`** | **`0.0%`** (`0/4`) | Reframe to `free_tool_hack` | Reject/reframe tier (`0%` viral). Convert announcements into a concrete free user workflow. |
 
 ---
 
 ## 3. Hook Engineering Rules (`<= 16` Words, `< 5 s`, Zero Greeting)
 
-In the **`N=182`** corpus, **`100%` (`64/64`)** of viral General-AI Shorts across `22/22` creators begin speaking `<= 500 ms` (median `120 ms`), **`>= 2` hook cuts in `0–5 s`** lifts Short hit rate by **`+22.8 pp`** (`48.4%` vs `25.6%`) and Long-Form hit rate by **`+17.0 pp`** (`42.9%` vs `25.9%`), and **`13`-creator paired Long-Form baselines** show single-thesis outcome framing beats grab-bag weekly news recaps. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
+In the **`N=246`** corpus (`35` creators), **`100%` (`88/88`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `120 ms`), **`>= 2` hook cuts in `0–5 s`** lifts Short hit rate by **`+19.7 pp`** (`44.3%` vs `24.6%`) and Long-Form hit rate by **`+11.4 pp`** (`34.3%` vs `22.9%`), and **`19`-creator paired Long-Form baselines** show `0–60 s` intro velocity (`1.67 vs 1.00/10s`, `14/19` paired) and single-system depth beat grab-bag weekly news recaps. See [HOOK_FORMULAS_AND_TEMPLATES.md](./HOOK_FORMULAS_AND_TEMPLATES.md) for 36 ready-to-use fill-in-the-blank templates. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
 
 ### High-Converting Hybrid Hook Formulas
 1. **Cost Pain + Free Replacement:** *"Stop paying $60 a month for three separate apps when one free browser tool does it."* (`16` words)

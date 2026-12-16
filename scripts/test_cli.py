@@ -192,6 +192,39 @@ class TestIdeaScorerAndProsody(unittest.TestCase):
         )
         self.assertEqual(res_bad.returncode, 1)
 
+    def test_suite5_organic_cluster_ranking_and_promo_penalty(self) -> None:
+        ordered_clusters = [
+            ("free_tool_hack", 3.76),
+            ("ai_comparison", 3.73),
+            ("prompt_trick", 3.61),
+            ("plain_english_ai_news", 3.03),
+            ("human_story_contrarian", 2.88),
+            ("non_coder_workflow", 1.10),
+            ("everyday_productivity", 1.00),
+            ("promo_event", 0.69),
+        ]
+        scores = {}
+        for cluster, expected_mult in ordered_clusters:
+            res = run_cli(
+                "idea_scorer.py",
+                [
+                    "--title", f"Plain English AI Test for {cluster}",
+                    "--cluster", cluster,
+                    "--hook", "Watch this free browser workflow save two hours every single week.",
+                    "--proof", "Live side-by-side browser demo",
+                    "--json",
+                ],
+            )
+            data = json.loads(res.stdout)
+            self.assertEqual(data[0]["cluster"], cluster)
+            self.assertAlmostEqual(data[0]["cluster_multiplier"], expected_mult, places=2)
+            scores[cluster] = data[0]["score"]
+
+        self.assertGreater(scores["free_tool_hack"], scores["everyday_productivity"])
+        self.assertGreater(scores["ai_comparison"], scores["human_story_contrarian"])
+        self.assertGreater(scores["everyday_productivity"], scores["promo_event"])
+        self.assertGreaterEqual(scores["free_tool_hack"] - scores["promo_event"], 25)
+
     def test_prosody_missing_bgm_exits_2(self) -> None:
         sfx = REPO_ROOT / "library" / "assets" / "sfx" / "pop.wav"
         if sfx.exists():

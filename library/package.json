@@ -7,6 +7,7 @@
     "align": "node scripts/align.mjs",
     "build-from-face": "node scripts/align.mjs --face=examples/face.mp4 --trim-silence --render",
     "audit": "node scripts/audit.mjs",
+    "audit:all": "node scripts/audit-all.mjs",
     "prepare": "node scripts/prepare.mjs",
     "prepare:long": "node scripts/prepare.mjs --script=examples/long_deep_tutorial.md --out=src/generated/timeline_long.json",
     "studio": "node scripts/prepare.mjs && npx remotion studio src/index.ts",
@@ -14,7 +15,8 @@
     "render": "node scripts/render.mjs --out=out/short.mp4",
     "render:long": "node scripts/render.mjs --script=examples/long_deep_tutorial.md --timeline-out=src/generated/timeline_long.json --composition=DeepTutorial16x9 --out=out/long_16x9.mp4",
     "qa:sheet": "node scripts/qa-contact-sheet.mjs",
-    "e2e:smoke": "node scripts/e2e-smoke.mjs"
+    "e2e:smoke": "node scripts/e2e-smoke.mjs",
+    "e2e:smoke:long": "node scripts/e2e-long-smoke.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",

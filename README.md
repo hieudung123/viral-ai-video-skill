@@ -29,12 +29,13 @@ viral-ai-video-skill/
 ├── SKILL.md                          # Open Agent Skills entrypoint (Advisor-First workflow)
 ├── README.md                         # Overview, installation, QA demos & CLI reference
 ├── LICENSE                           # MIT License
-├── references/                       # Progressive-disclosure playbooks (N=210 synced)
-│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suite 1 (92.86%), Suite 4 (90.97%) & Full-Sample Suite 4b
+├── references/                       # Progressive-disclosure playbooks (N=246 synced, 35 creators)
+│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suites 1–5 (92.11% Shorts / 90.72% Longs)
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
 │   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, LUFS, static separation & ducking
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
-│   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, cluster multipliers & hook engineering
+│   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers & hook engineering
+│   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 36 anonymized fill-in-the-blank general-AI hook templates
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
 ├── scripts/                          # Portable Python CLI auditors, scaffolder & test suite
 │   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer
@@ -176,13 +177,14 @@ npm run qa:sheet -- out/long_demo.mp4
 | `python scripts/scaffold_script.py` | Scaffolds a `100/100` 4-Gate-compliant `script.md` skeleton for any of the 6 presets | `--preset`, `--title`, `--out`, `--bgm-mode {calm,dry}`, `--cta`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`, incl. `pure-dry-voice`) + prosody/jargon checks | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
 | `python scripts/prosody_check.py <media>` | Measures dead air (`> 600ms`), ASR, breath/beat pauses, WPM, LUFS/peak, and BGM ducking / Long-Form Suite 4b gates | `--bgm <file>`, `--format {short,long}`, `--whisper`, `--silence-db`, `--max-dead-air-ms`, `--strict`, `--json` | `0` pass / `1` issue fail / `2` error |
-| `python -m unittest -v scripts/test_cli.py` | Runs portable `unittest` regression suite (11 tests across all CLI auditors, scaffolder, idea compiler & all 6 `library/examples/*.md`) | `-v` | `0` pass / `1` fail |
+| `python -m unittest -v scripts/test_cli.py` | Runs portable `unittest` regression suite (12 tests across all CLI auditors, Suite 5 ranking, scaffolder, idea compiler & all 6 `library/examples/*.md`) | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
 
 | Command | Purpose |
 |---|---|
 | `npm run audit` | Runs `scripts/preflight_audit.py` on the target script (supports `VIRAL_VIDEO_PYTHON` env override) |
+| `npm run audit:all` | Runs `scripts/preflight_audit.py --strict` across all `6/6` `library/examples/*.md` scripts in one command |
 | `npm run align` | Offline voice/face alignment (`faster_whisper` + word-level DP match) |
 | `npm run build-from-face` | 1-command face-to-MP4 pipeline (`--face=examples/face.mp4 --trim-silence --render`) |
 | `npm run prepare` / `npm run prepare:long` | Compiles `script.md` into `src/generated/timeline*.json` + seek-safe media proxies |
@@ -190,18 +192,20 @@ npm run qa:sheet -- out/long_demo.mp4
 | `npm run render:preview` | Renders fast 5-second hook preview (`frames 0–150`) to `out/preview_5s.mp4` |
 | `npm run render` / `npm run render:long` | Renders full `1080×1920` Short (`out/short.mp4`) or `1920×1080` Long-Form (`out/long_16x9.mp4`) |
 | `npm run qa:sheet` | Generates `4×3` visual QA contact sheet (`out/qa_contact_sheet.jpg`, or custom `--out=...`) via FFmpeg |
-| `npm run e2e:smoke` | Cold-start E2E smoke test: `scaffold_script.py` -> `preflight_audit.py --strict` -> `prepare` -> 3s MP4 render -> `ffprobe` verify & cleanup |
+| `npm run e2e:smoke` | Cold-start Short (`9:16`) E2E smoke test: `scaffold_script.py` -> `preflight_audit.py --strict` -> `prepare` -> 3s `1080x1920` MP4 -> `ffprobe` verify & cleanup |
+| `npm run e2e:smoke:long` | Cold-start Long-Form (`16:9`) E2E smoke test: `scaffold_script.py --preset deep-tutorial-16x9` -> `preflight_audit.py --strict` -> `prepare` -> 3s `1920x1080` MP4 -> `ffprobe` verify & cleanup |
 
 ---
 
 ## Presets & Documentation
 
 - [SKILL.md](./SKILL.md) — Agent entrypoint and 4-step Advisor-First workflow
-- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suite 1 (`92.86%`), Suite 4 (`90.97%`) & Full-Sample Suite 4b (`N=210`, `22` paired Shorts + `16` paired Long creators)
+- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suites 1–5 (`N=246`, `35` creators: `92.11%` Shorts / `90.72%` Longs, `27` paired Short + `19` paired Long creators, Suite 5 `n=220` organic multipliers)
 - [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) — 6 presets (`tool-replace`, `workflow-walkthrough`, `concept-simplifier`, `contrarian-story`, `rapid-tips`, `deep-tutorial-16x9`) & shot directive reference
 - [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) — WPM, pause taxonomy, LUFS, static separation & dynamic ducking guide
 - [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) — Anonymized editorial style archetypes
-- [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) — 6 pillars, cluster multipliers & hook engineering
+- [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) — 6 pillars, Suite 5 organic cluster multipliers & hook engineering
+- [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) — 36 fill-in-the-blank general-AI hook templates with pause cues & Frame-0 receipts
 - [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) — Pre-render & post-render QA verification
 
 ---

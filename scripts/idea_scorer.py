@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-General-AI Video Idea Scorer.
+General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, n=190).
 
 Scores candidate video ideas against:
-  - Topic-cluster performance multipliers
+  - Verified Suite 5 organic topic-cluster performance multipliers (paid-ad outliers excluded)
   - Hook constraints (<= 16 words, zero generic greeting, clear tension/payoff)
   - Visual proof receipt availability
   - Non-technical general-audience accessibility (jargon penalty)
 
 Supports single-idea CLI flags or batch JSON (`--input ideas.json`).
+Backward-compatible with legacy cluster keys (`tool_tip_build`, `tech_drama_warning`,
+`human_story_scifi`, `model_news_breakthrough`).
 """
 
 from __future__ import annotations
@@ -20,38 +22,74 @@ import sys
 from pathlib import Path
 from typing import Any
 
+# Suite 5 verified organic general-AI topic-cluster multipliers (N=246 corpus, n=220 organic, paid-ad outliers excluded)
 CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
-    "tool_tip_build": {
-        "multiplier": 4.54,
+    "free_tool_hack": {
+        "multiplier": 3.76,
+        "viral_rate_pct": 76.0,
         "base_score": 32,
         "recommended_preset": "tool-replace",
-        "note": "Highest median utility tier; pair with live browser demo + pinned/keyword CTA.",
+        "note": "Highest organic median (3.76x, 76.0% viral); pair with live browser demo + pinned/keyword CTA.",
     },
-    "tech_drama_warning": {
+    "ai_comparison": {
+        "multiplier": 3.73,
+        "viral_rate_pct": 76.9,
+        "base_score": 32,
+        "recommended_preset": "tool-replace",
+        "note": "Highest viral hit rate (3.73x, 76.9% viral); run a real side-by-side live task test.",
+    },
+    "prompt_trick": {
+        "multiplier": 3.61,
+        "viral_rate_pct": 62.5,
+        "base_score": 31,
+        "recommended_preset": "rapid-tips",
+        "note": "Top-tier organic median (3.61x, 62.5% viral); show clear before/after output on screen.",
+    },
+    "plain_english_ai_news": {
+        "multiplier": 3.03,
+        "viral_rate_pct": 50.8,
+        "base_score": 29,
+        "recommended_preset": "concept-simplifier",
+        "note": "High-upside plain-English news tier (3.03x med, 50.8% viral); rescue with an everyday analogy on white canvas.",
+    },
+    "human_story_contrarian": {
         "multiplier": 2.88,
+        "viral_rate_pct": 42.9,
         "base_score": 28,
         "recommended_preset": "contrarian-story",
-        "note": "Strong floor; pair with immediate split-screen opener + none CTA.",
+        "note": "Strong contrarian/human-stakes tier (2.88x med, 39.3x ceiling); lead with split-screen + none CTA.",
     },
-    "human_story_scifi": {
-        "multiplier": 3.80,
-        "base_score": 30,
-        "recommended_preset": "contrarian-story",
-        "note": "High viral ceiling; lead with human stakes and loop cleanly.",
+    "non_coder_workflow": {
+        "multiplier": 1.10,
+        "viral_rate_pct": 46.5,
+        "base_score": 22,
+        "recommended_preset": "workflow-walkthrough",
+        "note": "Execution-sensitive workflow tier (1.10x med, 51.2x ceiling); show finished result at Frame 0 + crisp steps.",
     },
-    "model_news_breakthrough": {
-        "multiplier": 0.92,
-        "base_score": 16,
-        "recommended_preset": "concept-simplifier",
-        "note": "High dud risk unless rescued with an everyday plain-English analogy on white canvas.",
+    "everyday_productivity": {
+        "multiplier": 1.00,
+        "viral_rate_pct": 47.2,
+        "base_score": 22,
+        "recommended_preset": "workflow-walkthrough",
+        "note": "Everyday utility tier (1.00x med, 47.2% viral); quantify exact time saved at Frame 0 with concrete proof.",
     },
     "promo_event": {
-        "multiplier": 0.51,
+        "multiplier": 0.69,
+        "viral_rate_pct": 0.0,
         "base_score": 6,
         "recommended_preset": "tool-replace",
-        "note": "Reject/reframe tier: convert announcement into a concrete free user workflow.",
+        "note": "Reject/reframe tier (0.69x med, 0/4 = 0% viral): convert announcement into a concrete free user workflow.",
     },
 }
+
+LEGACY_CLUSTER_ALIASES: dict[str, str] = {
+    "tool_tip_build": "free_tool_hack",
+    "tech_drama_warning": "human_story_contrarian",
+    "human_story_scifi": "human_story_contrarian",
+    "model_news_breakthrough": "plain_english_ai_news",
+}
+
+ALL_VALID_CLUSTERS = sorted(set(CLUSTER_CONFIG.keys()) | set(LEGACY_CLUSTER_ALIASES.keys()))
 
 JARGON_TERMS = {
     "rag", "lora", "qlora", "cuda", "mcp", "vram", "gguf", "quantization",
@@ -68,7 +106,8 @@ GREETING_RE = re.compile(
 
 def score_idea(idea: dict[str, Any]) -> dict[str, Any]:
     title = str(idea.get("title") or idea.get("working_title") or "").strip()
-    cluster = str(idea.get("cluster") or "tool_tip_build").strip().lower()
+    raw_cluster = str(idea.get("cluster") or "free_tool_hack").strip().lower()
+    canonical_cluster = LEGACY_CLUSTER_ALIASES.get(raw_cluster, raw_cluster)
     fmt = str(idea.get("format") or "short").strip().lower()
     hook_val = idea.get("hook")
     if not hook_val and isinstance(idea.get("hooks"), list) and idea["hooks"]:
@@ -77,18 +116,23 @@ def score_idea(idea: dict[str, Any]) -> dict[str, Any]:
     proof = str(idea.get("proof") or idea.get("frame_0_proof") or idea.get("visual_proof") or "").strip()
 
     warnings: list[str] = []
-    if cluster in CLUSTER_CONFIG:
-        cluster_info = CLUSTER_CONFIG[cluster]
-        reasons: list[str] = [f"Cluster '{cluster}' ({cluster_info['multiplier']}x tier): +{cluster_info['base_score']}"]
+    if canonical_cluster in CLUSTER_CONFIG:
+        cluster_info = CLUSTER_CONFIG[canonical_cluster]
+        alias_note = f" -> '{canonical_cluster}'" if raw_cluster != canonical_cluster else ""
+        reasons: list[str] = [
+            f"Cluster '{raw_cluster}'{alias_note} ({cluster_info['multiplier']}x Suite 5 organic tier): +{cluster_info['base_score']}"
+        ]
     else:
         cluster_info = {
             "multiplier": 1.0,
+            "viral_rate_pct": 0.0,
             "base_score": 12,
             "recommended_preset": "tool-replace",
-            "note": f"Unknown cluster '{cluster}'; classify into one of: {', '.join(sorted(CLUSTER_CONFIG.keys()))}.",
+            "note": f"Unknown cluster '{raw_cluster}'; classify into one of: {', '.join(sorted(CLUSTER_CONFIG.keys()))}.",
         }
-        warnings.append(f"Unrecognized cluster '{cluster}'; no cluster multiplier bonus awarded (+12 neutral base).")
-        reasons = [f"Unknown cluster '{cluster}' (1.0x neutral fallback): +12"]
+        warnings.append(f"Unrecognized cluster '{raw_cluster}'; no cluster multiplier bonus awarded (+12 neutral base).")
+        reasons = [f"Unknown cluster '{raw_cluster}' (1.0x neutral fallback): +12"]
+
     recommended_preset = "deep-tutorial-16x9" if fmt in {"long", "long-form", "16:9"} else cluster_info["recommended_preset"]
     score = int(cluster_info["base_score"])
 
@@ -139,7 +183,7 @@ def score_idea(idea: dict[str, Any]) -> dict[str, Any]:
     return {
         "title": title,
         "format": "long-16x9" if recommended_preset == "deep-tutorial-16x9" else "short-9x16",
-        "cluster": cluster,
+        "cluster": canonical_cluster,
         "cluster_multiplier": cluster_info["multiplier"],
         "recommended_preset": recommended_preset,
         "score": score,
@@ -164,9 +208,9 @@ def print_human(results: list[dict[str, Any]]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Score candidate general-AI video ideas.")
+    parser = argparse.ArgumentParser(description="Score candidate general-AI video ideas against Suite 5 organic multipliers.")
     parser.add_argument("--title", default="", help="Candidate video title")
-    parser.add_argument("--cluster", default="tool_tip_build", choices=sorted(CLUSTER_CONFIG.keys()))
+    parser.add_argument("--cluster", default="free_tool_hack", choices=ALL_VALID_CLUSTERS)
     parser.add_argument("--format", default="short", choices=["short", "long"], help="Target video format (default: short)")
     parser.add_argument("--hook", default="", help="Opening spoken hook (aim <= 16 words)")
     parser.add_argument("--proof", default="", help="Concrete visual proof receipt shown in 0-3s")

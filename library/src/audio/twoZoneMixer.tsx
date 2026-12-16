@@ -23,7 +23,7 @@ export const TwoZoneAudioMixer: React.FC<AudioMixerProps> = ({
 }) => {
   const { meta, shots } = timeline;
   const voiceSrc = meta.media.voice ? staticFile(meta.media.voice) : null;
-  const bgmSrc = meta.media.bgm ? staticFile(meta.media.bgm) : null;
+  const bgmSrc = meta.media.bgm && (meta.volumes.bgm ?? 0) > 0 ? staticFile(meta.media.bgm) : null;
   const bgmStartFrame = Math.max(0, meta.bgmStartFrame || 0);
   const voiceStartFrame = Math.max(0, meta.voiceStartFrame || 0);
 
