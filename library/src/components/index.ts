@@ -7,3 +7,4 @@ export * from './RadialRoadmap';
 export * from './PiPScreencast';
 export * from './ProgressBar';
 export * from './EndLoop';
+export * from './ConceptDiagram';

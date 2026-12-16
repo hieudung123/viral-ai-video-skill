@@ -106,7 +106,7 @@ export const HighlightSweep: React.FC<HighlightSweepProps> = ({
           <span
             style={{
               backgroundImage: `linear-gradient(90deg, ${accentColor} ${sweepPct}%, transparent ${sweepPct}%)`,
-              padding: '2px 4px',
+              padding: after && /^[.,!?;:]/.test(after) ? '2px 0px 2px 6px' : '2px 6px',
               borderRadius: 6,
               boxDecorationBreak: 'clone',
             }}

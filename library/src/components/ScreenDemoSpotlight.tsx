@@ -27,6 +27,236 @@ const RichScreenMockup: React.FC<{ mockup: string; title: string; frame: number 
   title,
   frame,
 }) => {
+  if (mockup === 'pdf-drop') {
+    const prog = Math.min(100, 35 + frame * 3);
+    return (
+      <div style={{ padding: '32px 34px', display: 'flex', flexDirection: 'column', gap: 22, height: '100%' }}>
+        {/* Emerald 3-step tracker */}
+        <div style={{ display: 'flex', gap: 10 }}>
+          {['1. Import PDF', '2. Outline', '3. Quiz Export'].map((s, idx) => (
+            <div
+              key={s}
+              style={{
+                flex: 1,
+                padding: '10px 12px',
+                borderRadius: 12,
+                backgroundColor: idx === 0 ? '#A7F3D0' : EDITORIAL_COLORS.surfaceMuted,
+                border: `2px solid ${idx === 0 ? EDITORIAL_COLORS.borderInk : EDITORIAL_COLORS.gridLine}`,
+                fontFamily: EDITORIAL_FONTS.mono,
+                fontSize: 17,
+                fontWeight: 700,
+                textAlign: 'center',
+                color: EDITORIAL_COLORS.ink,
+              }}
+            >
+              {s}
+            </div>
+          ))}
+        </div>
+        <div style={{ fontFamily: EDITORIAL_FONTS.display, fontSize: 38, fontWeight: 800, color: EDITORIAL_COLORS.ink }}>
+          {title}
+        </div>
+        <div
+          style={{
+            borderRadius: 22,
+            border: `3px dashed #059669`,
+            backgroundColor: '#ECFDF5',
+            padding: '30px 28px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 16,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontFamily: EDITORIAL_FONTS.mono, fontSize: 22, fontWeight: 700, color: '#065F46' }}>
+              2026_Policy_Report.pdf
+            </span>
+            <span
+              style={{
+                padding: '6px 14px',
+                borderRadius: 999,
+                backgroundColor: '#D1FAE5',
+                fontFamily: EDITORIAL_FONTS.mono,
+                fontSize: 18,
+                fontWeight: 700,
+                color: '#065F46',
+              }}
+            >
+              42 PAGES
+            </span>
+          </div>
+          <div style={{ height: 18, borderRadius: 999, backgroundColor: '#A7F3D0', overflow: 'hidden' }}>
+            <div style={{ width: `${prog}%`, height: '100%', backgroundColor: '#059669' }} />
+          </div>
+          <div style={{ fontFamily: EDITORIAL_FONTS.caption, fontSize: 22, color: '#047857', fontWeight: 600 }}>
+            Indexed 42 pages • Zero signup • Local browser session
+          </div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          {[
+            { k: 'SECTIONS FOUND', v: '7 Chapters' },
+            { k: 'TABLES DETECTED', v: '4 Charts' },
+          ].map((b) => (
+            <div
+              key={b.k}
+              style={{
+                padding: '18px 20px',
+                borderRadius: 14,
+                backgroundColor: EDITORIAL_COLORS.surfaceMuted,
+                border: `2px solid ${EDITORIAL_COLORS.gridLine}`,
+              }}
+            >
+              <div style={{ fontFamily: EDITORIAL_FONTS.mono, fontSize: 16, fontWeight: 700, color: EDITORIAL_COLORS.inkMuted }}>
+                {b.k}
+              </div>
+              <div style={{ fontFamily: EDITORIAL_FONTS.display, fontSize: 28, fontWeight: 800, color: EDITORIAL_COLORS.ink, marginTop: 4 }}>
+                {b.v}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (mockup === 'outline-extract') {
+    return (
+      <div style={{ padding: '32px 34px', display: 'flex', flexDirection: 'column', gap: 20, height: '100%' }}>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {['✓ 1. Import PDF', '2. Outline', '3. Quiz Export'].map((s, idx) => (
+            <div
+              key={s}
+              style={{
+                flex: 1,
+                padding: '10px 12px',
+                borderRadius: 12,
+                backgroundColor: idx === 1 ? '#A7F3D0' : idx === 0 ? '#ECFDF5' : EDITORIAL_COLORS.surfaceMuted,
+                border: `2px solid ${idx === 1 ? EDITORIAL_COLORS.borderInk : EDITORIAL_COLORS.gridLine}`,
+                fontFamily: EDITORIAL_FONTS.mono,
+                fontSize: 17,
+                fontWeight: 700,
+                textAlign: 'center',
+                color: EDITORIAL_COLORS.ink,
+              }}
+            >
+              {s}
+            </div>
+          ))}
+        </div>
+        <div style={{ fontFamily: EDITORIAL_FONTS.display, fontSize: 36, fontWeight: 800, color: EDITORIAL_COLORS.ink }}>
+          {title}
+        </div>
+        {[
+          { pg: 'p. 4', txt: 'Plain-English thesis: cut manual review time by 68%.' },
+          { pg: 'p. 19', txt: 'Key bottleneck: unindexed attachments lose 3 hrs/wk.' },
+          { pg: 'p. 34', txt: 'Action rule: bind every takeaway to its exact page.' },
+        ].map((item, i) => (
+          <div
+            key={item.pg}
+            style={{
+              padding: '20px 22px',
+              borderRadius: 16,
+              backgroundColor: i === 1 ? '#ECFDF5' : '#FFFFFF',
+              border: `2.5px solid ${i === 1 ? '#059669' : EDITORIAL_COLORS.borderInk}`,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 18,
+            }}
+          >
+            <span
+              style={{
+                padding: '6px 14px',
+                borderRadius: 10,
+                backgroundColor: '#FEF08A',
+                border: `2px solid ${EDITORIAL_COLORS.borderInk}`,
+                fontFamily: EDITORIAL_FONTS.mono,
+                fontSize: 18,
+                fontWeight: 800,
+                color: EDITORIAL_COLORS.ink,
+                flexShrink: 0,
+              }}
+            >
+              {item.pg}
+            </span>
+            <span style={{ fontFamily: EDITORIAL_FONTS.display, fontSize: 24, fontWeight: 700, color: EDITORIAL_COLORS.ink, lineHeight: 1.3 }}>
+              {item.txt}
+            </span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (mockup === 'flashcard-export') {
+    return (
+      <div style={{ padding: '32px 34px', display: 'flex', flexDirection: 'column', gap: 20, height: '100%' }}>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {['✓ 1. Import PDF', '✓ 2. Outline', '3. Quiz Export'].map((s, idx) => (
+            <div
+              key={s}
+              style={{
+                flex: 1,
+                padding: '10px 12px',
+                borderRadius: 12,
+                backgroundColor: idx === 2 ? '#A7F3D0' : '#ECFDF5',
+                border: `2px solid ${idx === 2 ? EDITORIAL_COLORS.borderInk : EDITORIAL_COLORS.gridLine}`,
+                fontFamily: EDITORIAL_FONTS.mono,
+                fontSize: 17,
+                fontWeight: 700,
+                textAlign: 'center',
+                color: EDITORIAL_COLORS.ink,
+              }}
+            >
+              {s}
+            </div>
+          ))}
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ fontFamily: EDITORIAL_FONTS.display, fontSize: 36, fontWeight: 800, color: EDITORIAL_COLORS.ink }}>
+            {title}
+          </div>
+          <span
+            style={{
+              padding: '8px 18px',
+              borderRadius: 10,
+              backgroundColor: '#059669',
+              color: '#FFFFFF',
+              fontFamily: EDITORIAL_FONTS.display,
+              fontSize: 19,
+              fontWeight: 800,
+            }}
+          >
+            Export PDF →
+          </span>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {[
+            { q: 'Q1: What drives the 68% time savings?', a: 'Structured 3-bullet extraction with page citations.' },
+            { q: 'Q2: Why add 5 self-test questions?', a: 'Active recall locks key facts in 2 minutes.' },
+            { q: 'Q3: Where can you review the export?', a: 'Print 1-pager or phone flashcards.' },
+          ].map((card) => (
+            <div
+              key={card.q}
+              style={{
+                padding: '18px 22px',
+                borderRadius: 16,
+                backgroundColor: '#F8FAFC',
+                border: `2.5px solid ${EDITORIAL_COLORS.borderInk}`,
+              }}
+            >
+              <div style={{ fontFamily: EDITORIAL_FONTS.display, fontSize: 22, fontWeight: 800, color: EDITORIAL_COLORS.ink }}>
+                {card.q}
+              </div>
+              <div style={{ fontFamily: EDITORIAL_FONTS.caption, fontSize: 20, color: '#047857', fontWeight: 600, marginTop: 6 }}>
+                → {card.a}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (mockup === 'upload') {
     const bars = [28, 52, 74, 42, 88, 60, 36, 78, 92, 48, 64, 38, 72, 54, 30];
     return (

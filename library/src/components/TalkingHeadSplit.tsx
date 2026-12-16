@@ -16,6 +16,9 @@ export interface TalkingHeadSplitProps {
   meta: TimelineMeta;
   topHeadline?: string;
   topSublabel?: string;
+  rowsTitle?: string;
+  rows?: string[];
+  rowTag?: string;
   splitRatio?: number;
   facePosition?: string;
   screenMedia?: string;
@@ -26,6 +29,9 @@ export const TalkingHeadSplit: React.FC<TalkingHeadSplitProps> = ({
   meta,
   topHeadline,
   topSublabel,
+  rowsTitle = 'MONTHLY SUBSCRIPTIONS REPLACED',
+  rows,
+  rowTag,
   splitRatio = 0.5,
   facePosition,
   screenMedia,
@@ -170,13 +176,26 @@ export const TalkingHeadSplit: React.FC<TalkingHeadSplitProps> = ({
                 marginBottom: 4,
               }}
             >
-              MONTHLY SUBSCRIPTIONS REPLACED
+              {rowsTitle}
             </div>
-            {[
-              { name: 'Paid Transcriber', price: '$20/mo', color: '#FCA5A5' },
-              { name: 'Paid Note Sorter', price: '$20/mo', color: '#FCD34D' },
-              { name: 'Paid Slide Formatter', price: '$20/mo', color: '#93C5FD' },
-            ].map((row, idx) => (
+            {(rows && rows.length > 0
+              ? rows.map((label, i) => {
+                  const tagNorm = rowTag ? rowTag.trim() : 'SKIPPED';
+                  const showTag = tagNorm.toLowerCase() !== 'none' && tagNorm !== '';
+                  const isStrike = !rowTag || tagNorm.toUpperCase() === 'SKIPPED';
+                  return {
+                    name: label,
+                    price: showTag ? tagNorm : '',
+                    isStrike,
+                    color: ['#FCA5A5', '#FCD34D', '#93C5FD'][i % 3],
+                  };
+                })
+              : [
+                  { name: 'Paid Transcriber', price: '$20/mo', isStrike: true, color: '#FCA5A5' },
+                  { name: 'Paid Note Sorter', price: '$20/mo', isStrike: true, color: '#FCD34D' },
+                  { name: 'Paid Slide Formatter', price: '$20/mo', isStrike: true, color: '#93C5FD' },
+                ]
+            ).map((row, idx) => (
               <div
                 key={row.name}
                 style={{
@@ -191,22 +210,46 @@ export const TalkingHeadSplit: React.FC<TalkingHeadSplitProps> = ({
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                  <span style={{ width: 14, height: 14, borderRadius: '50%', backgroundColor: row.color }} />
-                  <span style={{ fontFamily: EDITORIAL_FONTS.display, fontSize: 30, fontWeight: 700, color: '#F8FAFC' }}>
+                  {rowTag?.toLowerCase() === 'none' ? (
+                    <span
+                      style={{
+                        width: 28,
+                        height: 28,
+                        borderRadius: '50%',
+                        backgroundColor: 'rgba(248, 113, 113, 0.2)',
+                        border: '1.5px solid #FCA5A5',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontFamily: EDITORIAL_FONTS.mono,
+                        fontSize: 16,
+                        fontWeight: 800,
+                        color: '#FCA5A5',
+                        flexShrink: 0,
+                      }}
+                    >
+                      ✗
+                    </span>
+                  ) : (
+                    <span style={{ width: 14, height: 14, borderRadius: '50%', backgroundColor: row.color, flexShrink: 0 }} />
+                  )}
+                  <span style={{ fontFamily: EDITORIAL_FONTS.display, fontSize: 31, fontWeight: 700, color: '#F8FAFC' }}>
                     {row.name}
                   </span>
                 </div>
-                <span
-                  style={{
-                    fontFamily: EDITORIAL_FONTS.mono,
-                    fontSize: 26,
-                    fontWeight: 700,
-                    color: '#FDA4AF',
-                    textDecoration: 'line-through',
-                  }}
-                >
-                  {row.price}
-                </span>
+                {row.price && (
+                  <span
+                    style={{
+                      fontFamily: EDITORIAL_FONTS.mono,
+                      fontSize: 26,
+                      fontWeight: 700,
+                      color: '#FDA4AF',
+                      textDecoration: row.isStrike ? 'line-through' : 'none',
+                    }}
+                  >
+                    {row.price}
+                  </span>
+                )}
               </div>
             ))}
           </div>

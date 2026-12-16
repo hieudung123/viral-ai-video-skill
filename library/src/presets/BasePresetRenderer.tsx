@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
 import { TwoZoneAudioMixer } from '../audio';
 import {
+  ConceptDiagram,
   EndLoop,
   HighlightSweep,
   KineticCaptionPill,
@@ -101,18 +102,24 @@ export const ShotDispatcher: React.FC<{
 
   switch (t) {
     case 'SPLIT':
-    case 'CONTRARIAN_SPLIT':
+    case 'CONTRARIAN_SPLIT': {
+      const rowsRaw = asStr(shot.props.rows);
+      const rows = rowsRaw ? rowsRaw.split(';').map((s) => s.trim()).filter(Boolean) : undefined;
       return (
         <TalkingHeadSplit
           shot={shot}
           meta={meta}
           topHeadline={asStr(shot.props.headline) || asStr(shot.props.title)}
           topSublabel={asStr(shot.props.kicker) || asStr(shot.props.badge)}
+          rowsTitle={asStr(shot.props.rowsTitle)}
+          rows={rows}
+          rowTag={asStr(shot.props.rowTag)}
           splitRatio={asNum(shot.props.splitRatio, 0.5)}
           facePosition={asStr(shot.props.facePosition)}
           screenMedia={asStr(shot.props.media)}
         />
       );
+    }
 
     case 'SCREEN':
     case 'CAROUSEL':
@@ -135,14 +142,24 @@ export const ShotDispatcher: React.FC<{
           sourceLabel={asStr(shot.props.source) || 'PRIMARY RECEIPT'}
           headline={asStr(shot.props.headline) || shot.narration}
           highlightPhrase={asStr(shot.props.highlight) || shot.narration.split(' ').slice(0, 4).join(' ')}
+          accentColor={asStr(shot.props.accent)}
+        />
+      );
+
+    case 'CONCEPT_DIAGRAM':
+      return (
+        <ConceptDiagram
+          kicker={asStr(shot.props.kicker) || 'PLAIN-ENGLISH MODEL'}
+          title={asStr(shot.props.title) || shot.narration.slice(0, 64)}
+          subtitle={asStr(shot.props.subtitle)}
+          diagram={asStr(shot.props.diagram) || 'desk-full'}
         />
       );
 
     case 'PROOF_CARD':
-    case 'CONCEPT_DIAGRAM':
       return (
         <ProofCard
-          kicker={asStr(shot.props.kicker) || (t === 'CONCEPT_DIAGRAM' ? 'PLAIN-ENGLISH MODEL' : 'PROOF POINT')}
+          kicker={asStr(shot.props.kicker) || 'PROOF POINT'}
           metric={asStr(shot.props.metric) || asStr(shot.props.stat) || '3x Faster'}
           title={asStr(shot.props.title) || shot.narration.slice(0, 64)}
           subtitle={asStr(shot.props.subtitle)}
@@ -177,14 +194,18 @@ export const ShotDispatcher: React.FC<{
       );
 
     case 'END_LOOP':
-    case 'END_CREDITS':
+    case 'END_CREDITS': {
+      const itemsRaw = asStr(shot.props.items);
+      const items = itemsRaw ? itemsRaw.split(';').map((s) => s.trim()).filter(Boolean) : undefined;
       return (
         <EndLoop
           ctaMode={asStr(shot.props.ctaMode) || meta.ctaMode}
           headline={asStr(shot.props.headline) || asStr(shot.props.title)}
           subtext={asStr(shot.props.subtext)}
+          items={items}
         />
       );
+    }
 
     case 'FACE':
     default:

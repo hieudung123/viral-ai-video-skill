@@ -25,13 +25,13 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 | `human_story_scifi` | **`3.80x+`** *(Highest Ceiling)* | `contrarian-story` | Massive upside when grounded in relatable human stakes. Immediate `0:00` split + `none` CTA. |
 | `tech_drama_warning` | **`2.88x`** *(Highest Floor — `0` Duds)* | `contrarian-story` | Reliable baseline protection. Bold contrarian claim + primary receipt + `none` CTA. |
 | `model_news_breakthrough` | **`0.92x`** *(High Dud Risk)* | `concept-simplifier` | Fails `7/8` times if presented as dry release notes. **Must** rescue with a `6–7 s` plain-English everyday analogy + `none` CTA. |
-| `promo_event` | **`0.51x`** *(Reject / Reframe)* | Reframe to `tool-replace` | Raw product announcements flop. Reframe around a free, immediately usable viewer benefit or discard. |
+| `promo_event` | **`0.51x`** *(Reject / Reframe)* | Reframe to `tool-replace` | Raw product announcements flop (`#19–#20` of `20` in chronological control). Reframe around a free, immediately usable viewer benefit or discard. |
 
 ---
 
 ## 3. Hook Engineering Rules (`<= 16` Words, `< 5 s`, Zero Greeting)
 
-`66.0%` of verified viral Shorts combine **2+ hook angles** in the opening sentence. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
+**`74%` (`75/101`)** of verified Shorts (mean **`34.82x`** ratio) and **`64%` (`7/11`)** of verified Longs combine **2+ hook angles** in the opening beat, and **`100%` (`50/50`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `100 ms`). Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
 
 ### High-Converting Hybrid Hook Formulas
 1. **Cost Pain + Free Replacement:** *"Stop paying $60 a month for three separate apps when one free browser tool does it."* (`16` words)
@@ -44,6 +44,12 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 Every idea MUST specify what appears on screen at **`0:00–0:03`**:
 - Good: *"Live side-by-side browser split: raw voice memo on left, formatted action-item table on right."*
 - Bad: *"Me talking to camera about productivity."* (Fails `Gate V03` and `idea_scorer.py` proof check.)
+
+### Long-Form (`16:9`) Framing Add-On
+When pitching a `16:9` tutorial (`--format long`), pair the hook with:
+- **`43%–73%` live screen-demo share** (showing real workflows or before/after outputs),
+- **`6–10` clear chapters** (or 3 escalating acts) with a **mid-video macro re-hook at `45%–60%`**, and
+- **1 copyable free description artifact** (prompt doc, checklist, or template — present in `10/11 = 90.9%` of verified Longs).
 
 ---
 

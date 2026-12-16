@@ -1,59 +1,72 @@
 # Secret Sauce & 4-Gate Viral Filter
 
-> **Evidence Baseline (`N=62` Verified Corpus — `40` General-AI Shorts across `9` Creators + `2` General-AI Longs; `100%` Prosody Telemetry):**
-> - **Clean Cohort Separation:** All laws below are validated strictly on the **`general_ai` cohort (`40` Shorts: `26` Viral `>= 3.0x`, `3` Mid `1.2–3.0x`, `11` Baseline `<= 1.2x`)**, excluding `20` developer-specialized videos (`dev_specialized`). Suite 1 General-AI Invariants validate at **`377/400 = 94.25%`** (`91.54%` across the `26` viral hits).
-> - **Scope Disclosures:** (1) In this `N=62` snapshot, the `11` verified `general_ai` baseline Shorts (`<= 1.2x`) and the `5` verified Long-Form tutorials come from a single primary creator baseline prior; cross-creator baselines and cross-creator Long-Form benchmarks are queued for the next refresh. (2) Elements that reflect house style rather than universal viral rules are explicitly separated from laws that survive within-creator control.
-> - **Notation:** Causal inferences and beginner-clarity overrides are explicitly tagged `[guess]` or `[best-practice]`.
+> **Evidence Baseline (`N=118` Cross-Creator Verified Corpus — `100%` Prosody Telemetry):**
+> - **Clean Cohort Separation:** All general-AI laws below are validated strictly on the **`general_ai` cohort (`N=97`)**: **`88` Shorts across `19` creators** (`54` Viral `>= 3.0x` across `18` creators, `3` Mid `1.2–3.0x`, **`31` same-creator contrast Baselines `<= 1.2x` across `13` creators**) + **`9` Long-Form `16:9` tutorials across `8` creators** (`12` total verified Longs including `3` dev-specialized). Developer-specialized Shorts (`18`) are cleanly excluded from general-AI laws.
+> - **Known Remaining Gap:** All `12` verified Long-Form tutorials (`5.58x–41.82x`) are viral outperformers; Long-Form contrast baselines (`<= 1.2x`) are not yet represented.
+> - **Notation:** Causal hypotheses and beginner-clarity overrides are explicitly tagged `[guess]` or `[best-practice]`.
 
 ---
 
 ## 1. The 4-Gate Viral Pre-Flight Filter (Hard Gates)
 
-Enforced deterministically by `scripts/preflight_audit.py` before any script is rendered. In the controlled single-creator chronological baseline prior (`5` Viral `>= 3.0x` vs `12` Baseline `< 1.5x`), passing all 4 gates separated `5/5` (`100%`) of breakouts from `1/12` (`8.3%`) of baselines (`+91.7 pp`), and the core signals continue to hold across the `9`-creator `general_ai` cohort:
+Enforced deterministically by `scripts/preflight_audit.py` before any script is rendered. Every gate aligns with verified cross-creator `general_ai` discriminators (`12`-creator paired within-creator audit):
 
-| Gate | Rule | Cross-Creator `general_ai` Evidence (`N=40` Shorts) | Implementation Target |
+| Gate | Rule | Cross-Creator `general_ai` Evidence (`N=88` Shorts, `19` Creators) | Implementation Target |
 |---|---|---|---|
-| **`V01`** | **Calm BGM Floor (`<= -28.0 dBFS`) or Clean Dry Voice** | Viral hits hold BGM `-28` to `-38 LUFS` with active ducking (`+0.68 dB` med vs `+0.20 dB` baseline, surviving within-creator control); `7/12` non-primary viral creators use near-silent/zero BGM + crisp SFX. | `bgm_volume <= 0.30` (target `0.20–0.24`, `-30` to `-35 dBFS`), vocal-over-BGM delta `>= +10 dB` when BGM is used. |
-| **`V02`** | **Avoid Generic Follow/Subscribe Outro (`-30.1 pp` Drag)** | Generic `follow/subscribe` CTAs appear in only `4/26` (`15.4%`) viral Shorts vs `5/11` (`45.5%`) baseline Shorts (`-30.1 pp` drag). Winning Shorts use `none`/`soft-loop` (`46.2%`, `+18.9 pp`), `pinned-comment` (`23.1%`), or `comment-keyword` (`15.4%` GA / `57%` cross-creator). | `cta_mode` MUST be `none`, `pinned-comment`, or `comment-keyword` (checked across frontmatter, shot props, and outro narration). |
-| **`V03`** | **Immediate Visual Proof & Opening Rhythm (`0–5 s`)** | `26/26` (`100%`) viral `general_ai` Shorts across `9/9` creators start speaking `<= 500 ms` (med `130 ms`), and carry `2.5` median cuts in `0–5 s` (vs `2.0` baseline). | Open on Frame 0 with visual proof (`SPLIT`, `SCREEN`, `PROOF_CARD`) and `>= 2` purposeful cuts in `0–5 s` (`>= 1` for `16:9` intro). |
-| **`V04`** | **Editorial Clarity & Primary Proof Receipt (`>= 24%` Runtime)** | `37/40` (`92.5%`) use custom motion graphics/UI callouts; Round 6 exact-share telemetry shows `34.5%` med talking-head + `22.9%` med screen-demo (plus split-screen receipts). | `>= 1` primary proof shot, `>= 24%` proof/demo runtime, `0` promo buzzword dumps, and tight vocal loudness (`-18` to `-16 LUFS`). |
+| **`V01`** | **Calm Ducked BGM (`<= -28.0 dBFS`) OR Pure Dry Voice** | **`42.6%` (`23/54`)** of viral GA Shorts use **zero BGM (pure dry voice + SFX)**. When BGM is used, active speech ducking holds in **`3/3` (`100%`) paired creators** (`+0.69 dB` viral med vs `+0.25 dB` baseline, `r = +0.212`). | `bgm_volume <= 0.30` (target `0.20–0.24`, `-28` to `-38 LUFS`) with `>= +10 dB` vocal clearance, OR clean dry voice (`0` BGM). |
+| **`V02`** | **Avoid Generic Follow/Subscribe Outro (`-11.5 pp` Drag)** | Generic `follow/subscribe` CTAs appear in `6/54` (`11.1%`) viral vs `7/31` (`22.6%`) baseline Shorts (`-11.5 pp` drag). Winning Shorts use `none`/`soft-loop` (`53.7%`), `pinned-comment` (`20.4%`), or `comment-keyword` (`11.1%` GA / `38.9%` technical). | `cta_mode` MUST be `none`, `pinned-comment`, or `comment-keyword` (audited across frontmatter, shot props, and outro narration). |
+| **`V03`** | **Immediate Voice + Hook Velocity (`0–5 s`)** | **`54/54` (`100%`)** of viral GA Shorts across `18/18` creators start speaking `<= 340 ms` (med **`100 ms`**). **`>= 2` visual cuts in `0–5 s`** is the **`#1` viral flag discriminator (`+17.7 pp`**: `50.0%` viral vs `32.3%` baseline, `7/12` paired creators). | Open on Frame 0 with immediate visual proof (`SPLIT`, `SCREEN`, `PROOF_CARD`) + `>= 2` purposeful cuts in `0–5 s` (`>= 1` for `16:9` intro). |
+| **`V04`** | **Editorial Clarity & Primary Proof Receipt (`>= 24%` Runtime)** | General-AI viral Shorts average **`37.3%` talking-head** + **`32.4%` screen/proof demo** (`>= 24%` demo floor), with zero promo dumps and clear vocal presence (`-17` to `-20 LUFS`; weak `-23..-25 LUFS` vocals characterize passive flops). | `>= 1` primary proof shot, `>= 24%` proof/demo runtime, `0` promo buzzword dumps, and crisp `-17` to `-20 LUFS` vocals. |
 
 ---
 
-## 2. Six Universal General-AI Viral Laws (`9` Creators, `40` Shorts)
+## 2. The 7 Universal General-AI Shorts Invariants (`582/616 = 94.48%` Across `19` Creators)
 
-1. **Law 1 — Zero Dead Air & Sub-350 ms Voice Entry (`26/26 = 100%` Viral across `9/9` Creators):**
-   - Viral median time-to-first-word is **`130 ms`** (range `40–340 ms`; `39/40 = 97.5% <= 500 ms`). Dead air `> 600 ms` has a **`0.00 / min`** median (`38/40 = 95.0% <= 2.0/min`).
-   - **Rule:** First spoken word lands at `80–200 ms` (`<= 350 ms` hard ceiling) with zero greeting.
-2. **Law 2 — Mid-Video Re-Hook Is the `#1` Structural Discriminator (`+45.8 pp` Lift):**
-   - Explicit verbal or visual curiosity resets at `~35%–55%` runtime (*"Here's the catch..."*, *"Wait until step 3..."*) appear in **`19/26` (`73.1%`)** viral Shorts vs **`3/11` (`27.3%`)** baseline Shorts (**`+45.8 pp`**).
-3. **Law 3 — Dynamic Tempo Modulation, Climax Surge & Micro-Rhythm Pauses Beat Monotone Delivery:**
-   - Four prosody signals survive **within-creator control** AND hold cross-creator:
-     - **Tempo Variance (`tempo_variance_cv`):** `0.160` viral med (`0.148` within-creator, `0.198` cross-creator) vs `0.122` flat baseline (`r = +0.455`).
-     - **Climax / Payoff WPM Surge:** Viral Shorts accelerate into the climax (`232.6–245.1 WPM`) vs flat baselines (`216.8 WPM`).
-     - **Micro-Rhythm Beat Pauses (`150–300 ms`):** `16.7 / min` viral med (`16.4` within-creator, `19.0` cross-creator) vs `14.6 / min` baseline (`r = +0.224`).
-     - **Active BGM Ducking Delta:** `+0.68 dB` viral med (`+0.43 dB` within-creator, `+1.12 dB` cross-creator) vs `+0.20 dB` baseline (`r = +0.215`).
-   - *(Note: Setup WPM dips and higher `300–600 ms` dramatic pause counts are creator-style/clarity choices `[guess]`, not universal viral discriminators.)*
-4. **Law 4 — Replace Generic Follow Outros With Utility or Clean Loops (`-30.1 pp` Drag):**
-   - Use `none`/`soft-loop` for stories, myths, and analogies; `pinned-comment` for single-URL free tools; `comment-keyword` for templates/checklists.
-5. **Law 5 — Multi-Layer Visuals, Burned-In Captions & Calm Cut Cadence:**
-   - `40/40` (`100%`) `9:16` vertical (`38/40` `1080×1920`), `39/40` (`97.5%`) burned-in captions (`8/9` creators; `60%–80%` Y full-frame / `44%–51%` Y split seam), `37/40` (`92.5%`) custom graphics/UI callouts.
-   - Viral `general_ai` Shorts run at **`4.49 cuts/10s`** overall median—and non-primary general-AI creators run even calmer at **`3.06 cuts/10s`** median (`0%` sub-1s flash cuts).
-6. **Law 6 — Controlled Vocal Loudness (`-17.3 LUFS` Med) & Clean Audio Separation:**
-   - Viral `general_ai` Shorts sit at **`-17.3 LUFS`** median (vs hotter `-15.8 LUFS` baselines, `r = -0.416`), paired with either tucked BGM (`-28` to `-38 LUFS`) or clean dry voice + crisp UI SFX.
+1. **Immediate Voice Entry (`87/88 = 98.86%`; `54/54 = 100.0%` Viral):** First spoken word lands at `<= 500 ms` (viral median **`100 ms`**, range `40–340 ms`), with zero greetings (*"Hey guys"*, *"Welcome back"*).
+2. **Native Vertical `1080×1920` (`85/88 = 96.59%`; `88/88` `9:16` Vertical):** Clean full-HD `9:16` vertical framing.
+3. **Spoken Filler Hygiene (`85/88 = 96.59%`):** Keep spoken fillers `<= 4.0/min` (median `0.00/min`), while preserving natural conversational emphasis over sterile robotics `[guess]`.
+4. **Brisk Conversational Tempo (`83/88 = 94.32%`; `96.3%` Viral):** Deliver narration inside `160–265 WPM` overall (viral median **`209.9 WPM`**, active speech `263.4 WPM`; `170–195 WPM` beginner clarity band `[guess]`).
+5. **Tight Silence Trimming & Zero Dead Air (`93.2%` Active Speech / `92.1%` Zero Dead Air):** Hold `active_speech_ratio >= 0.65` (viral median **`0.799`**) and `dead_air (> 600 ms) = 0.00/min` median (`<= 2.0/min` ceiling).
+6. **Burned-In Phrase-Chunk Captions (`79/88 = 89.77%`):** Non-karaoke phrase chunks in safe zones (`60%–80%` Y full-frame, `44%–51%` Y split seam).
+7. **Hook Velocity (`0–5 s`) + Mandatory Mid-Video Re-Hook (`35%–55%`):** Pair `>= 2` visual cuts/state changes in `0–5 s` (`+17.7 pp`) with a mid-video curiosity/stakes reset (`87.0%` viral vs `74.2%` baseline — a mandatory hygiene floor).
+
+### Optional House-Style Axes (`57%–72%` — Choose Deliberately, Never Cargo-Cult)
+Expanding to `19` creators proved these three elements are **valid house styles**, NOT universal requirements:
+- **BGM (`61.4%`) vs Pure Dry Voice (`42.6%` of Viral Shorts):** Clean dry voice + selective UI SFX wins at the highest tier just as often as calm tucked BGM (`-28` to `-38 LUFS`).
+- **`50/50` Split-Screen (`67.1%`) vs Mixed Full-Frame ↔ Screen Demo (`32.9%`):** Both architectures produce `20x–140x` hits.
+- **Custom Motion Graphics (`67.1%`) vs Raw Screen / Desk Proof (`32.9%`):** Use custom vector diagrams for abstract concepts; use live zoomed UI or physical props for practical demos.
 
 ---
 
-## 3. Fatal Flop Traps (`<= 1.2x` Baselines) & Honest Boundary Conditions
+## 3. Paired Within-Creator Viral Drivers vs. Flop Traps (`12` Paired Creators)
 
-### 5 Verified Flop Traps
-1. **Promo/Workshop Pitch Disguised as Content (`0.45x–0.57x`):** `0` cuts in `0–5 s`, delayed voice entry (`970 ms`), loud `-22` to `-24 LUFS` ad BGM, and promo copy.
-2. **Hyper-Cut Promo Repackaging + Host Starvation (`0.64x`):** `11+ cuts/10s`, `66%` sub-1s flash cuts, and `< 10%` human host presence.
-3. **Generic `follow/subscribe` Outro on Routine News (`5/11` Baselines = `45.5%`):** Signals viewers to swipe early `[guess]`.
-4. **Monotone Robotic Cadence + Flat Climax (`CV <= 0.12`, No Re-Hook):** `8/11` (`72.7%`) baseline flops omit a mid-video re-hook and stay flat in tempo through the payoff.
-5. **Abstract Model/Math News Without Everyday Stakes (`0.67x–1.02x`):** Even with clean `-32 LUFS` BGM and `0` dead air, abstract benchmarks flop unless translated into an everyday visual analogy (`concept-simplifier`) `[guess]`.
+| Driver | Paired Within-Creator Result | Operational Rule |
+|---|---|---|
+| **Hook Cuts `0–5 s >= 2`** | **`7/12` `V>B`** (`+17.7 pp` overall) | Deliver `>= 2` purposeful visual changes in the opening `5 s`. |
+| **Calm Cut Engagement** | **`8/12` `V>B`** (`med 2.83` vs `2.46/10s`) | Keep Shorts brisk and legible (`2.0–4.8 cuts/10s`, `0% < 1s`); avoid static `<= 0.85/10s` holds AND hyper-cut `> 8/10s` slop. |
+| **Climax / Payoff WPM Surge** | **`8/12` `V>B`** (`+10–16 WPM` lift) | Accelerate energy into the core payoff rather than staying flat. |
+| **Active BGM Ducking** | **`3/3` `V>B`** (`+0.69` vs `+0.25 dB`) | When using BGM, duck actively under speech; never let music compete with consonants. |
 
-### Honest Boundary Conditions
-- **Audio & editing hygiene are a necessary floor, NOT a magic bullet:** Clean BGM + zero dead air cannot rescue a weak hook or low-urgency topic.
-- **Rare generational news outliers can survive a `follow` CTA:** `4/26` (`15.4%`) viral hits used a follow CTA (including a `50x` major hardware news outlier), confirming generic follow outros are a heavy average drag (`-30.1 pp`), not an impossible ceiling.
-- **High-alpha insider advice or calm step-by-step screen demos** can occasionally win with raw minimal editing (`0.67–0.87 cuts/10s`, zero BGM) when the screen/advice value is unmistakably concrete.
+### Why Polished Baselines Still Flop (`0.45x–1.10x`)
+1. **Passive / Textbook Hooks (`0–5 s`):** *"Common AI terms explained, part one"* with `<= 1` cut and zero immediate stakes (`0.72x–1.00x`).
+2. **Static Visual Holds (`<= 0.85 cuts/10s`):** Starving visual momentum across `45–150 s` (`0.80x–1.00x`).
+3. **Weak Vocal Presence (`-23` to `-25 LUFS`) or Dim Unreadable Cards:** Lacks authority and scroll-stopping contrast in `0–10 s` (`0.72x–0.88x`).
+4. **Promo / Skit Intros (`0.45x–0.57x`) & Hyper-Cut Promo Dumps (`11+ cuts/10s`, `0.64x`).**
+5. **Generic `follow/subscribe` Outros on Routine News (`-11.5 pp` drag).**
+
+---
+
+## 4. Multi-Creator Long-Form `16:9` Laws (`12` Verified Longs Across `8` Creators)
+
+- **Screen/Diagrams + Host PiP (`12/12 = 100%`):** Median `30.0%` talking-head + `46.8%` screen/diagram demo, alternating anchor beats with rounded PiP walkthroughs.
+- **Caption-Free Canvas (`11/12 = 91.7%`):** Keep spoken captions OFF (`captions: none`; rely on platform CC) so UI and prompts stay 100% legible.
+- **Two-Zone BGM Drop (`7/12`) OR Pure Dry Voice (`5/12`):** Either run an energetic intro bed (`-21` to `-26 LUFS`) that drops `-9` to `-34 dB` into whisper/silence for teaching, OR run pure dry voice (`0` BGM) — never loud body music.
+- **Two-Speed Pacing:** Front-load `2–4` visual proof cuts in `0–10 s`, then settle into calm `0.9–2.3 cuts/10s` (`med 1.79`) chapters (`6–17` chapters) with a decisive **mid-video macro re-hook (`35%–70%`, `12/12`)** and a **copyable description resource (`10/12`)**.
+
+---
+
+## 5. Honest Boundary Conditions
+
+- **Hygiene is a floor, not a substitute for topic urgency:** Polished baselines with `0` dead air and mid-video re-hooks still flop when the `0–5 s` hook lacks tension or everyday stakes.
+- **Rare generational news or raw insider-authority outliers** can break caption (`89.8%`) or CTA (`-11.5 pp` drag) norms when the core insight or physical demo is unmistakably compelling.
+- **General-AI vs Developer-Specialized Contrast:** General-AI Shorts hold shots **`1.6×` longer** (`3.01 s` vs `1.92 s`), cut calmer (`3.10` vs `5.04 cuts/10s`), modulate tempo more (`CV 0.166` vs `0.125`), and rely much more heavily on mid-video re-hooks (`75.0%` vs `38.9%`) and frictionless loops (`51.1%` vs `22.2%`).

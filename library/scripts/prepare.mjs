@@ -241,7 +241,6 @@ function resolveCaptionZone(shot, config) {
   const t = shot.type;
   if (['END_CREDITS', 'RADIAL_ROADMAP', 'PIP_SCREENCAST'].includes(t)) return 'suppressed';
   if (t === 'SPLIT' || t === 'CONTRARIAN_SPLIT') return 'seam';
-  if (t === 'CONCEPT_DIAGRAM') return 'collision-lift';
   if (t === 'FACE') return 'host';
   return 'ui';
 }

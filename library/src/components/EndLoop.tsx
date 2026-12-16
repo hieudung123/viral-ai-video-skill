@@ -6,6 +6,7 @@ export interface EndLoopProps {
   ctaMode?: string;
   headline?: string;
   subtext?: string;
+  items?: string[];
 }
 
 /**
@@ -16,6 +17,7 @@ export const EndLoop: React.FC<EndLoopProps> = ({
   ctaMode = 'pinned-comment',
   headline,
   subtext,
+  items,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -189,11 +191,14 @@ export const EndLoop: React.FC<EndLoopProps> = ({
 
         {/* 3-item mini checklist preview */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {[
-            '1. Drop any voice memo into the browser tab',
-            '2. Auto-extract decisions & owners in 18s',
-            '3. Export your 1-page summary brief free',
-          ].map((item) => (
+          {(items && items.length > 0
+            ? items
+            : [
+                '1. Drop any voice memo into the browser tab',
+                '2. Auto-extract decisions & owners in 18s',
+                '3. Export your 1-page summary brief free',
+              ]
+          ).map((item) => (
             <div
               key={item}
               style={{

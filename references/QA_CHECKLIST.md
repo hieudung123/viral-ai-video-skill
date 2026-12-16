@@ -6,23 +6,25 @@ Every video must clear **all 4 QA stages** before publishing. Do not skip post-r
 
 ## Stage 1 — Pre-Flight Script & Idea Gates
 
-- [ ] **Idea Greenlight:** `python scripts/idea_scorer.py --title "..." --cluster ... --hook "..." --proof "..."` scores `>= 75` (`GREENLIGHT`) with `0` unexplained jargon hits.
+- [ ] **Idea Greenlight:** `python scripts/idea_scorer.py --title "..." --cluster ... --hook "..." --proof "..." --min-score 75` scores `>= 75` (`GREENLIGHT`) with `0` unexplained jargon hits.
 - [ ] **4-Gate Viral Filter (`EXIT 0`):** `python scripts/preflight_audit.py <script.md>` passes all 4 hard gates:
-  - `V01`: `bgm_volume <= 0.30` (target `0.20–0.24`, `<= -28 dBFS`)
+  - `V01`: `bgm_volume <= 0.30` (target `0.19–0.24` for `<= -28 dBFS`, OR `0.0` clean dry voice)
   - `V02`: `cta_mode` is `none`, `pinned-comment`, or `comment-keyword` (zero generic follow/subscribe outro)
   - `V03`: Immediate visual proof opener + `>= 2` cuts in `0–5 s` (`>= 1` for `16:9` intro)
-  - `V04`: Primary proof shots present (`>= 24%` demo share) + zero promo buzzword dumps
+  - `V04`: Primary proof shots present (`>= 24%` demo share; `43%–73%` target for `16:9` walkthroughs) + zero promo buzzword dumps
 - [ ] **Hook Tightness:** Opening shot is `<= 16` words, spoken in `< 5 s`, with zero greetings (*"Hey guys"* / *"Welcome back"*).
-- [ ] **Format-Caption Match:** `captions: auto` for `9:16` Shorts; `captions: none` for `16:9` `deep-tutorial-16x9`.
+- [ ] **Mid-Video Re-Hook:** Explicit curiosity/payoff pivot placed around `35%–55%` (Shorts) or `45%–60%` (Long-Form chapters).
+- [ ] **Format-Caption Match:** `captions: auto` for `9:16` Shorts; `captions: none` for `16:9` `deep-tutorial-16x9` (`11/11` verified Longs use `0` burned-in spoken captions).
 
 ---
 
 ## Stage 2 — Voice & Prosody Pre-Flight
 
 - [ ] **Dead Air (`0` intervals `> 600 ms`):** Run `python scripts/prosody_check.py <voice.wav|face.mp4>`. If dead air is found, auto-trim via `npm run align -- --face=examples/face.mp4 --trim-silence` inside `library/`.
-- [ ] **Speaking Rate:** Average WPM sits cleanly in `165–185 WPM` (Shorts) or `175–195 WPM` (Long-Form).
-- [ ] **Vocal Loudness & Headroom:** Vocal RMS `-22` to `-18 dBFS` (`-16` to `-14 LUFS`), true peak `<= -1.0 dBTP`.
-- [ ] **BGM Ducking Clearance (if `--bgm` supplied):** `vocal_over_bgm_delta_db >= 10.0 dB` and `bgm_lufs <= -28.0 LUFS`.
+- [ ] **Immediate Speech Onset:** First spoken word lands at `80–200 ms` (`<= 350 ms` hard ceiling; `50/50 = 100%` of viral GA Shorts start `<= 500 ms`).
+- [ ] **Speaking Rate:** Average WPM sits cleanly in `165–185 WPM` (Shorts clarity target; empirical med `210.8`) or `175–195 WPM` (Long-Form clarity target; empirical `165–222 WPM`).
+- [ ] **Vocal Loudness & Headroom:** Vocal RMS `-22` to `-18 dBFS` (`-18` to `-14 LUFS` Shorts / `-21` to `-16 LUFS` Longs), true peak `<= -1.0 dBTP`.
+- [ ] **BGM Ducking Clearance (if `--bgm` supplied):** `vocal_over_bgm_delta_db >= 10.0 dB` and `bgm_lufs <= -28.0 LUFS` (note: dry `0`-BGM voice + crisp SFX is also verified across `40%` of viral GA Shorts and `5/6` cross-creator GA Longs).
 
 ---
 
@@ -51,13 +53,13 @@ python ..\scripts\prosody_check.py out\short.mp4
 ```powershell
 Set-Location library
 npm run qa:sheet                              # generates out\qa_contact_sheet.jpg (4x3 grid)
-# For 16:9 Long-Form:
-npm run qa:sheet -- out\long_16x9.mp4
+# Inspect any custom output file (e.g. Long-Form or showcase demos):
+npm run qa:sheet -- out\long_demo.mp4
 ```
 
 Inspect `library/out/qa_contact_sheet.jpg` frame-by-frame:
 - [ ] **Frame-0 Hook Punch:** Clear visual proof + readable headline visible immediately at `0:00` (no blank frames or slow fade-ins).
-- [ ] **`9:16` Safe Zones:** Captions sit cleanly inside `66%–80%` Y (or `49.7%` split seam) with `>= 200 px` right-side clearance from platform like/comment/share buttons, and zero overlap with bottom UI chrome.
-- [ ] **`16:9` Clarity:** Zero burned-in captions, crisp PiP bezel alignment, legible radial roadmap labels, and clear artifact callouts.
-- [ ] **Typography & Contrast:** High-contrast dark ink on cream/white surfaces; zero clipped words, overlapping pills, or broken fonts.
-- [ ] **Originality & Zero Leaks:** `0` third-party creator names, handles (`@...`), watermarks, or placeholder `Lorem ipsum` copy anywhere on screen or in metadata.
+- [ ] **`9:16` Safe Zones:** Captions sit cleanly inside `60%–80%` Y (or `49.7%` split seam) with `>= 200 px` right-side clearance from platform like/comment/share buttons, and zero overlap with bottom UI chrome (`> 82%` Y).
+- [ ] **`16:9` Clarity:** `0` burned-in spoken captions, crisp PiP bezel alignment (`~20%` corner PiP, `43%–73%` screen-demo clarity), legible radial roadmap labels, and clear description artifact callouts.
+- [ ] **Typography & Contrast:** High-contrast dark ink on cream/white surfaces (dark pill or crisp pill-free editorial type); zero clipped words, overlapping pills, or broken fonts.
+- [ ] **Originality & Zero Leaks:** `0` third-party creator names, handles (`@...`), watermarks, local file paths, or placeholder `Lorem ipsum` copy anywhere on screen or in metadata.
