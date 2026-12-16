@@ -163,6 +163,10 @@ export const ShotDispatcher: React.FC<{
           metric={asStr(shot.props.metric) || asStr(shot.props.stat) || '3x Faster'}
           title={asStr(shot.props.title) || shot.narration.slice(0, 64)}
           subtitle={asStr(shot.props.subtitle)}
+          bar1Label={asStr(shot.props.bar1Label)}
+          bar1Val={asStr(shot.props.bar1Val)}
+          bar2Label={asStr(shot.props.bar2Label)}
+          bar2Val={asStr(shot.props.bar2Val)}
           accentIndex={shot.index}
         />
       );

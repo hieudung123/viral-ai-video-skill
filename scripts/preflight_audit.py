@@ -263,15 +263,27 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
     opening_shot_words = shots[0]["word_count"]
     has_greeting = bool(GREETING_PATTERNS.search(hook_text))
 
-    # Gate V01: Calm BGM <= -28.0 dBFS (approximate gain <= 0.32 or explicit db)
+    # Gate V01: Pure Dry Voice (bgm_volume=0 / bgm=none) OR Calm Ducked BGM <= -28.0 dBFS (bgm_volume <= 0.30)
+    bgm_setting = str(config.get("bgm", "auto")).lower().strip()
     bgm_vol = float(config.get("bgm_volume", 0.22))
-    bgm_dbfs_est = round(20.0 * math.log10(max(1e-5, bgm_vol)) - 16.0, 1)  # assumes -16 dBFS normalized bed
-    v01_pass = bgm_vol <= 0.30
-    v01_note = (
-        f"bgm_volume={bgm_vol} (~{bgm_dbfs_est} dBFS est, target <= 0.25 / <= -28 dBFS)"
-        if v01_pass
-        else f"bgm_volume={bgm_vol} is too loud (must be <= 0.30 to stay <= -28 dBFS)"
-    )
+    is_dry_voice = (bgm_setting in {"none", "off", "false", "dry"}) or (bgm_vol <= 0.001)
+    if is_dry_voice:
+        bgm_vol = 0.0
+        bgm_mode = "pure-dry-voice"
+        v01_pass = True
+        v01_note = (
+            "Pure dry voice mode (bgm=none / bgm_volume=0.0) — valid PASS "
+            "(clean dry voice + SFX matches 42.6% viral Shorts & 5/12 viral Longs)"
+        )
+    else:
+        bgm_dbfs_est = round(20.0 * math.log10(max(1e-5, bgm_vol)) - 16.0, 1)  # assumes -16 dBFS normalized bed
+        v01_pass = bgm_vol <= 0.30
+        bgm_mode = "calm-ducked-bgm" if v01_pass else "loud-bgm-fail"
+        v01_note = (
+            f"bgm_volume={bgm_vol} (~{bgm_dbfs_est} dBFS est, target <= 0.28 / <= -28 dBFS)"
+            if v01_pass
+            else f"bgm_volume={bgm_vol} (~{bgm_dbfs_est} dBFS est) is too loud (must be <= 0.30 / <= -28 dBFS, or 0 for pure dry voice)"
+        )
 
     # Gate V02: Zero generic follow/subscribe outro
     cta_mode = str(config.get("cta_mode", "none")).lower().strip()
@@ -383,6 +395,7 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
             "opening_shot_words": opening_shot_words,
             "hook_words": hook_words,
             "proof_share_pct": proof_share_pct,
+            "bgm_mode": bgm_mode,
             "dead_air_gaps_gt_600ms": len(dead_air_gaps),
             "jargon_hits": jargon_hits,
         },

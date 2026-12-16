@@ -8,8 +8,9 @@ const rootDir = path.resolve(__dirname, '..');
 
 const args = process.argv.slice(2);
 const videoArg = args.find((a) => !a.startsWith('--')) || 'out/short.mp4';
+const outArg = args.find((a) => a.startsWith('--out='))?.slice('--out='.length) || 'out/qa_contact_sheet.jpg';
 const videoPath = path.resolve(rootDir, videoArg);
-const sheetPath = path.resolve(rootDir, 'out', 'qa_contact_sheet.jpg');
+const sheetPath = path.resolve(rootDir, outArg);
 
 if (!fs.existsSync(videoPath)) {
   console.error(`[qa:sheet] Video not found: ${videoPath}. Run 'npm run render' first.`);

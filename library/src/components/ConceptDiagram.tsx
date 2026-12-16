@@ -304,9 +304,9 @@ const BeforeAfterSvg: React.FC<{ frame: number; fps: number }> = ({ frame, fps }
 
         {/* Left SVG: Messy overflowing stack */}
         <rect x={30} y={30} width={236} height={184} rx={16} fill="#FFFFFF" stroke="#FCA5A5" strokeWidth={2} />
-        <g transform="rotate(-7 100 160)">
-          <rect x={48} y={142} width={132} height={48} rx={8} fill="#FEE2E2" stroke="#EF4444" strokeWidth={2} strokeDasharray="4 3" />
-          <text x={114} y={172} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={15} fontWeight={800} fill="#B91C1C">
+        <g transform="rotate(-6 127 166)">
+          <rect x={42} y={142} width={170} height={48} rx={8} fill="#FEE2E2" stroke="#EF4444" strokeWidth={2} strokeDasharray="4 3" />
+          <text x={127} y={171} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={14} fontWeight={800} fill="#B91C1C">
             #1 RULE (BURIED)
           </text>
         </g>

@@ -21,7 +21,7 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 
 | Cluster Key (`--cluster`) | Empirical Median Tier | Recommended Preset | Strategy & Risk Profile |
 |---|---:|---|---|
-| `tool_tip_build` | **`4.54x`** *(Highest Median)* | `tool-replace` / `workflow-walkthrough` / `rapid-tips` | Best risk-adjusted ROI. Fast `< 5 s` hook, live browser proof, `pinned-comment` or `comment-keyword` CTA. |
+| `tool_tip_build` | **`4.54x`** *(Highest Median)* | `tool-replace` / `workflow-walkthrough` / `rapid-tips` | Best risk-adjusted ROI. Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` or `comment-keyword` CTA. |
 | `human_story_scifi` | **`3.80x+`** *(Highest Ceiling)* | `contrarian-story` | Massive upside when grounded in relatable human stakes. Immediate `0:00` split + `none` CTA. |
 | `tech_drama_warning` | **`2.88x`** *(Highest Floor — `0` Duds)* | `contrarian-story` | Reliable baseline protection. Bold contrarian claim + primary receipt + `none` CTA. |
 | `model_news_breakthrough` | **`0.92x`** *(High Dud Risk)* | `concept-simplifier` | Fails `7/8` times if presented as dry release notes. **Must** rescue with a `6–7 s` plain-English everyday analogy + `none` CTA. |
@@ -31,7 +31,7 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 
 ## 3. Hook Engineering Rules (`<= 16` Words, `< 5 s`, Zero Greeting)
 
-**`74%` (`75/101`)** of verified Shorts (mean **`34.82x`** ratio) and **`64%` (`7/11`)** of verified Longs combine **2+ hook angles** in the opening beat, and **`100%` (`50/50`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `100 ms`). Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
+In the **`N=149`** corpus, **`79%` (`19/24`)** of verified Longs combine **2+ hook angles**, **`100%` (`62/62`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `115 ms`), and **`>= 2` hook cuts in `0–5 s`** lifts viral hit rate by **`+22.5 pp`** (`50.0%` viral vs `27.5%` baseline). Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
 
 ### High-Converting Hybrid Hook Formulas
 1. **Cost Pain + Free Replacement:** *"Stop paying $60 a month for three separate apps when one free browser tool does it."* (`16` words)
@@ -41,15 +41,15 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 5. **Analogy Rescue (for AI News):** *"Imagine an assistant that reads every manual on your shelf before answering—that just became free."* (`16` words)
 
 ### Frame-0 Visual Proof Receipt
-Every idea MUST specify what appears on screen at **`0:00–0:03`**:
+Every idea MUST specify what appears on screen at **`0:00–0:03`** (and `0–10 s` for Longs — avoid static `> 5 s` slides or *"weekly roundup"* disclaimers):
 - Good: *"Live side-by-side browser split: raw voice memo on left, formatted action-item table on right."*
 - Bad: *"Me talking to camera about productivity."* (Fails `Gate V03` and `idea_scorer.py` proof check.)
 
-### Long-Form (`16:9`) Framing Add-On
+### Long-Form (`16:9`) Framing Add-On (`N=24` Verified Longs)
 When pitching a `16:9` tutorial (`--format long`), pair the hook with:
-- **`43%–73%` live screen-demo share** (showing real workflows or before/after outputs),
-- **`6–10` clear chapters** (or 3 escalating acts) with a **mid-video macro re-hook at `45%–60%`**, and
-- **1 copyable free description artifact** (prompt doc, checklist, or template — present in `10/11 = 90.9%` of verified Longs).
+- **`10–20 min` complete depth** (`13.0 m` viral med vs `8.9 m` baseline) with **`43%–73%` live screen-demo share**,
+- **`6–10` clear chapters** (med `8`) with a **mid-video macro re-hook at `45%–60%`**, and
+- **1 copyable free description artifact** (prompt doc, checklist, or template — `16/24 = 66.7%` overall).
 
 ---
 

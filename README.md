@@ -2,7 +2,7 @@
 
 An open, portable **Agent Skill + Pre-Flight Audit CLI Suite + Modular 6-Preset Remotion Library** for planning, auditing, and rendering high-retention, general-audience AI videos in both **Vertical Short-Form (`9:16`, `1080×1920`)** and **Horizontal Long-Form (`16:9`, `1920×1080`)**.
 
-Calibrated against an **`N=112`** verified empirical corpus (`101` Shorts across `22` creators + `11` Long-Form tutorials across `7` creators; `100%` audio prosody telemetry), with zero developer jargon, zero third-party brand leaks, and zero hardcoded paths.
+Calibrated against an **`N=149`** verified empirical corpus (`125` Shorts across `25` creators + `24` Long-Form tutorials across `12` creators; **`126` General-AI / `23` Dev-Specialized**; `93.74%` Suite 1 Short invariants & `97.35%` Suite 4 Long-Form invariants with `100%` audio prosody telemetry), with zero developer jargon, zero third-party brand leaks, and zero hardcoded paths.
 
 ---
 
@@ -14,7 +14,7 @@ flowchart LR
     B --> C["Advisor Brief<br/>6 Presets & 3 Hooks"]
     C --> D["script.md<br/>YAML + Shot Directives"]
     D --> E["scripts/preflight_audit.py<br/>4-Gate Viral Filter (V01-V04)"]
-    F["voice.wav / face.mp4"] --> G["scripts/prosody_check.py<br/>Dead Air + WPM + LUFS + Ducking"]
+    F["voice.wav / face.mp4"] --> G["scripts/prosody_check.py<br/>Dead Air + WPM + LUFS + Separation"]
     E --> H["library/ (Remotion 6 Presets)<br/>align -> prepare -> render"]
     G --> H
     H --> I["out/short.mp4 | out/long_16x9.mp4<br/>+ qa_contact_sheet.jpg + Audio QA"]
@@ -29,28 +29,29 @@ viral-ai-video-skill/
 ├── SKILL.md                          # Open Agent Skills entrypoint (Advisor-First workflow)
 ├── README.md                         # Overview, installation, QA demos & CLI reference
 ├── LICENSE                           # MIT License
-├── references/                       # Progressive-disclosure playbooks (N=112 synced)
-│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, General-AI Laws, 16:9 Invariants & flop traps
+├── references/                       # Progressive-disclosure playbooks (N=149 synced)
+│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suite 1 (93.74%) & Suite 4 (97.35%)
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
-│   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, LUFS, BGM ducking & dry voice
+│   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, LUFS, static separation & ducking
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
 │   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, cluster multipliers & hook engineering
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
-├── scripts/                          # Portable Python CLI auditors (zero hardcoded paths)
+├── scripts/                          # Portable Python CLI auditors & test suite
 │   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer
 │   ├── preflight_audit.py            # 4-Gate Viral Filter + pacing/prosody script auditor
-│   └── prosody_check.py              # Standalone voice.wav / face.mp4 prosody & LUFS auditor
+│   ├── prosody_check.py              # Standalone voice.wav / face.mp4 prosody & LUFS auditor
+│   └── test_cli.py                   # Portable unittest regression suite for all CLI auditors
 └── library/                          # Modular Remotion production library
     ├── src/
     │   ├── core/                     # Timeline engine, prosody cuts, safe zones, motion tokens
-    │   ├── components/               # TalkingHeadSplit, ScreenDemoSpotlight, KineticCaptionPill, ...
+    │   ├── components/               # TalkingHeadSplit, ScreenDemoSpotlight, ConceptDiagram, ...
     │   ├── presets/                  # 6 generalized presets (5 Shorts + 1 Long-Form 16:9)
     │   ├── audio/                    # Ducking envelope, Two-Zone mixer, SFX mapper
     │   └── Root.tsx                  # Auto-routing Remotion root
     ├── scripts/                      # Portable align, audit, prepare, render, qa-contact-sheet CLIs
     ├── assets/sfx/                   # Original synthesized royalty-free WAV SFX
     ├── public/fonts/                 # Bundled offline open-source fonts
-    └── examples/                     # 4 verified example scripts (3 Shorts + 1 Long-Form 16:9)
+    └── examples/                     # 6 verified example scripts covering all 6 presets
 ```
 
 ---
@@ -77,14 +78,16 @@ Once installed, prompt your agent with any AI topic, tool, or article (e.g., *"U
 
 ## Verified Showcase QA Demos (4/4 Passed)
 
-All 4 showcase demos rendered from `library/examples/` cleared the 4-Gate Pre-Flight Audit (`100/100`), FFmpeg `volumedetect` (`<= -0.1 dB`, zero clipping), and `4×3` Contact-Sheet Visual QA:
+All 4 showcase demos cleared the 4-Gate Pre-Flight Audit (`100/100`), FFmpeg `volumedetect` (`<= -0.1 dB`, zero clipping), and `4×3` Contact-Sheet Visual QA:
 
-| Demo Output | QA Score | Preset & Format | Source Example Script |
+| Demo Output | QA Score | Preset & Format | Source Example & Verification Artifact |
 |---|---:|---|---|
 | `library/out/short_demo.mp4` | **`9.2/10`** | `tool-replace` (`9:16`, `1080×1920`) | [library/examples/short_tool_replace.md](./library/examples/short_tool_replace.md) |
 | `library/out/long_demo.mp4` | **`9.4/10`** | `deep-tutorial-16x9` (`16:9`, `1920×1080`) | [library/examples/long_deep_tutorial.md](./library/examples/long_deep_tutorial.md) |
 | `library/out/short_workflow_demo.mp4` | **`9.5/10`** | `workflow-walkthrough` (`9:16`, `1080×1920`) | [library/examples/short_workflow_walkthrough.md](./library/examples/short_workflow_walkthrough.md) |
-| `library/out/short_concept_demo.mp4` | **`9.6/10`** | `concept-simplifier` (`9:16`, `1080×1920`) | [library/examples/short_concept_simplifier.md](./library/examples/short_concept_simplifier.md) |
+| `library/out/short_concept_demo.mp4` | **`9.6/10`** | `concept-simplifier` (`9:16`, `1080×1920`) | [library/examples/short_concept_simplifier.md](./library/examples/short_concept_simplifier.md) · `library/out/qa_concept_scorecard.json` (`4,192,593` B) |
+
+All 6 preset examples in `library/examples/` (`short_tool_replace.md`, `short_workflow_walkthrough.md`, `short_concept_simplifier.md`, `short_contrarian_story.md`, `short_rapid_tips.md`, `long_deep_tutorial.md`) pass `preflight_audit.py --strict` (`100/100`).
 
 ---
 
@@ -103,20 +106,20 @@ python scripts/idea_scorer.py `
   --min-score 75
 ```
 
-### 2. Run the 4-Gate Viral Pre-Flight Audit on All 4 Examples
+### 2. Run the 4-Gate Viral Pre-Flight Audit & Regression Suite
 
 ```powershell
-python scripts/preflight_audit.py library/examples/short_tool_replace.md
-python scripts/preflight_audit.py library/examples/short_workflow_walkthrough.md
-python scripts/preflight_audit.py library/examples/short_concept_simplifier.md
-python scripts/preflight_audit.py library/examples/long_deep_tutorial.md
+python scripts/preflight_audit.py library/examples/short_tool_replace.md --strict
+python scripts/preflight_audit.py library/examples/short_concept_simplifier.md --strict
+python scripts/preflight_audit.py library/examples/long_deep_tutorial.md --strict
+python scripts/test_cli.py
 ```
 
 ### 3. Audit Voice Prosody & Loudness
 
 ```powershell
 python scripts/prosody_check.py path/to/voice.wav
-# Optional: verify BGM ducking delta and exact Whisper WPM curve
+# Optional: verify static mix separation (vocal_over_bgm_delta_db >= +10.0 dB) & Whisper WPM curve
 python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav --whisper --json
 ```
 
@@ -126,11 +129,11 @@ python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav --whispe
 Set-Location library
 npm install --no-audit --no-fund
 
-# A. short_concept_demo (9.6/10 — concept-simplifier)
+# A. short_concept_demo (9.6/10 — concept-simplifier, scorecard: out/qa_concept_scorecard.json)
 python scripts/generate_demo_audio.py --script examples/short_concept_simplifier.md --voice-out out/demo_concept/voice.wav --bgm-out out/demo_concept/bgm.wav --timing-out out/demo_concept/audio_timing.json
 npm run audit -- examples/short_concept_simplifier.md --timing out/demo_concept/audio_timing.json
 npm run render -- --script=examples/short_concept_simplifier.md --media-dir=out/demo_concept --timing=out/demo_concept/audio_timing.json --out=out/short_concept_demo.mp4
-npm run qa:sheet -- out/short_concept_demo.mp4
+npm run qa:sheet -- out/short_concept_demo.mp4 --out=out/qa_concept_sheet.jpg
 
 # B. short_workflow_demo (9.5/10 — workflow-walkthrough)
 python scripts/generate_demo_audio.py --script examples/short_workflow_walkthrough.md --voice-out out/demo_workflow/voice.wav --bgm-out out/demo_workflow/bgm.wav --timing-out out/demo_workflow/audio_timing.json
@@ -157,8 +160,9 @@ npm run qa:sheet -- out/long_demo.mp4
 | Command | Purpose | Key Flags | Exit Codes |
 |---|---|---|---|
 | `python scripts/idea_scorer.py` | Scores single idea or batch JSON against cluster multipliers, hook length (`<= 16w`), visual proof, and jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
-| `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`) + prosody/jargon checks | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
-| `python scripts/prosody_check.py <media>` | Measures dead air (`> 600ms`), breath/beat pauses, segmented WPM, LUFS/RMS/true peak, and BGM ducking | `--bgm <file>`, `--whisper`, `--silence-db`, `--max-dead-air-ms`, `--strict`, `--json` | `0` pass / `1` issue fail / `2` error |
+| `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`, incl. `pure-dry-voice`) + prosody/jargon checks | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
+| `python scripts/prosody_check.py <media>` | Measures dead air (`> 600ms`), breath/beat pauses, segmented WPM, LUFS/RMS/true peak, and static mix separation | `--bgm <file>`, `--whisper`, `--silence-db`, `--max-dead-air-ms`, `--strict`, `--json` | `0` pass / `1` issue fail / `2` error |
+| `python scripts/test_cli.py` | Runs portable `unittest` regression suite across all CLI auditors & `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
 
@@ -171,16 +175,16 @@ npm run qa:sheet -- out/long_demo.mp4
 | `npm run studio` | Launches interactive Remotion Studio |
 | `npm run render:preview` | Renders fast 5-second hook preview (`frames 0–150`) to `out/preview_5s.mp4` |
 | `npm run render` / `npm run render:long` | Renders full `1080×1920` Short (`out/short.mp4`) or `1920×1080` Long-Form (`out/long_16x9.mp4`) |
-| `npm run qa:sheet` | Generates `4×3` visual QA contact sheet (`out/qa_contact_sheet.jpg`) via FFmpeg |
+| `npm run qa:sheet` | Generates `4×3` visual QA contact sheet (`out/qa_contact_sheet.jpg`, or custom `--out=...`) via FFmpeg |
 
 ---
 
 ## Presets & Documentation
 
 - [SKILL.md](./SKILL.md) — Agent entrypoint and 4-step Advisor-First workflow
-- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, General-AI Laws & `16:9` Invariants
+- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suite 1 (`93.74%`) & Suite 4 (`97.35%`) invariants
 - [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) — 6 presets (`tool-replace`, `workflow-walkthrough`, `concept-simplifier`, `contrarian-story`, `rapid-tips`, `deep-tutorial-16x9`) & shot directive reference
-- [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) — WPM, pause taxonomy, LUFS & BGM ducking/dry-voice guide
+- [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) — WPM, pause taxonomy, LUFS, static separation & dynamic ducking guide
 - [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) — Anonymized editorial style archetypes
 - [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) — 6 pillars, cluster multipliers & hook engineering
 - [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) — Pre-render & post-render QA verification

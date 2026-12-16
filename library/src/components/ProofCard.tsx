@@ -7,6 +7,10 @@ export interface ProofCardProps {
   metric: string;
   title: string;
   subtitle?: string;
+  bar1Label?: string;
+  bar1Val?: string;
+  bar2Label?: string;
+  bar2Val?: string;
   accentIndex?: number;
 }
 
@@ -15,6 +19,10 @@ export const ProofCard: React.FC<ProofCardProps> = ({
   metric,
   title,
   subtitle,
+  bar1Label = 'MANUAL NOTES',
+  bar1Val = '~25 MIN',
+  bar2Label = 'AI WORKFLOW',
+  bar2Val,
   accentIndex = 0,
 }) => {
   const frame = useCurrentFrame();
@@ -96,8 +104,8 @@ export const ProofCard: React.FC<ProofCardProps> = ({
         <div style={{ marginTop: 32, display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: EDITORIAL_FONTS.mono, fontSize: 19, fontWeight: 700, color: EDITORIAL_COLORS.inkMuted, marginBottom: 6 }}>
-              <span>MANUAL NOTES</span>
-              <span>~25 MIN</span>
+              <span>{bar1Label}</span>
+              <span>{bar1Val}</span>
             </div>
             <div style={{ height: 18, borderRadius: 999, backgroundColor: '#E5E7EB', overflow: 'hidden' }}>
               <div style={{ width: `${barPct}%`, height: '100%', backgroundColor: '#9CA3AF' }} />
@@ -105,8 +113,8 @@ export const ProofCard: React.FC<ProofCardProps> = ({
           </div>
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: EDITORIAL_FONTS.mono, fontSize: 19, fontWeight: 700, color: '#059669', marginBottom: 6 }}>
-              <span>AI WORKFLOW</span>
-              <span>{metric.toUpperCase()}</span>
+              <span>{bar2Label}</span>
+              <span>{(bar2Val || metric).toUpperCase()}</span>
             </div>
             <div style={{ height: 18, borderRadius: 999, backgroundColor: '#D1FAE5', overflow: 'hidden' }}>
               <div style={{ width: `${Math.max(12, barPct * 0.14)}%`, height: '100%', backgroundColor: '#10B981' }} />
