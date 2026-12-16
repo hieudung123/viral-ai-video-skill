@@ -17,26 +17,26 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 
 ---
 
-## 2. Suite 5 Organic Topic-Cluster Multipliers (`N=272` Corpus Across `40` Creators, `n=246` Organic General-AI Videos, `0` Paid Ads, `0` Small-Sample Caveats!)
+## 2. Suite 5 Organic Topic-Cluster Multipliers (`N=296` Corpus Across `45` Creators, `n=270` Organic General-AI Videos, `0` Paid Ads, `0` Small-Sample Caveats!)
 
-Excluding paid-amplification outliers, organic topic selection drives a **`5.4×` median multiplier spread**:
+Excluding paid-amplification outliers, organic topic selection drives a **`4.7×` median multiplier spread**:
 
 | Cluster Key (`--cluster`) | Organic `n` (`Creators`) | Organic Median | Viral Hit Rate | Recommended Preset | Strategy & Risk Profile |
 |---|---:|---:|---:|---|---|
-| `ai_comparison` | `27` (`17`) | **`3.71x`** | **`74.1%`** (`20/27`) | `tool-replace` | **Tier 1 Top Multiplier (`3.71x`).** Run a real head-to-head live task test between two mainstream tools. |
-| `free_tool_hack` *(legacy: `tool_tip_build`)* | `28` (`16`) | **`3.63x`** | **`75.0%`** (`21/28`) | `tool-replace` | **Tier 1 Highest Win Rate (`75.0%`).** Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` / `comment-keyword`. |
-| `prompt_trick` | `18` (`14`) | **`3.61x`** | **`66.7%`** (`12/18`) | `rapid-tips` | **Tier 1 Evergreen (`3.61x`).** Concrete before/after prompt rule viewers can copy in 10 seconds. |
-| `human_story_contrarian` *(legacy: `tech_drama_warning` / `human_story_scifi`)* | **`20` (`8`)** | **`3.20x`** | **`55.0%`** (`11/20`) | `contrarian-story` | **Tier 1 Validated (`8` Creators, caveat eliminated!).** Real human stakes or contrarian myth-busting; split opener + `none` CTA. |
+| `free_tool_hack` *(legacy: `tool_tip_build`)* | `31` (`18`) | **`3.79x`** | **`77.4%`** (`24/31`) | `tool-replace` | **Tier 1 #1 Multiplier & Win Rate (`3.79x`, `77.4%`).** Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` / `comment-keyword`. |
+| `prompt_trick` | `22` (`17`) | **`3.61x`** | **`68.2%`** (`15/22`) | `rapid-tips` | **Tier 1 Evergreen (`3.61x`).** Concrete before/after prompt rule viewers can copy in 10 seconds. |
+| `ai_comparison` | `30` (`19`) | **`3.60x`** | **`70.0%`** (`21/30`) | `tool-replace` | **Tier 1 High-Certainty (`3.60x`, `70.0%`).** Run a real head-to-head live task test between two mainstream tools. |
+| `human_story_contrarian` *(legacy: `tech_drama_warning` / `human_story_scifi`)* | **`24` (`10`)** | **`3.47x`** | **`58.3%`** (`14/24`) | `contrarian-story` | **Tier 1 Validated (`10` Creators, zero caveats!).** Real human stakes or contrarian myth-busting; split opener + `none` CTA. |
 | `plain_english_ai_news` *(legacy: `model_news_breakthrough`)* | `65` (`25`) | **`3.03x`** | `50.8%` (`33/65`) | `concept-simplifier` | High ceiling / coin-flip floor (`50.8%`). Only wins with visual metaphor or clear consumer stakes on a clean white canvas. |
-| `non_coder_workflow` | `47` (`22`) | `1.10x` | `46.8%` (`22/47`) | `workflow-walkthrough` | Execution-sensitive. Show tangible Frame-0 finished artifact + brisk `0–60 s` intro to avoid `<= 1x`. |
-| `everyday_productivity` | `37` (`15`) | `1.00x` | `45.9%` (`17/37`) | `workflow-walkthrough` | Generic tips flop (`0.7–1.0x`); pair with a free tool or live comparison and quantify exact time saved at Frame 0 `[guess]`. |
-| `promo_event` | `4` (`2`) | **`0.69x`** | **`0.0%`** (`0/4`) | Reframe to `free_tool_hack` | **Fatal Flop Trap (`0.0%` viral).** Never disguise a workshop/event/product pitch as organic content! |
+| `non_coder_workflow` | `50` (`24`) | `1.06x` | `46.0%` (`23/50`) | `workflow-walkthrough` | Execution-sensitive. Show tangible Frame-0 finished artifact + brisk `0–60 s` intro to avoid `<= 1x`. |
+| `everyday_productivity` | `42` (`17`) | `1.00x` | `47.6%` (`20/42`) | `workflow-walkthrough` | Generic tips flop (`0.7–1.0x`); pair with a free tool or live comparison and quantify exact time saved at Frame 0 `[guess]`. |
+| `promo_event` | `6` (`3`) | **`0.81x`** | **`0.0%`** (`0/6`) | Reframe to `free_tool_hack` | **Fatal Flop Trap (`0/6 = 0.0%` viral).** Never disguise a workshop/event/product pitch as organic content! |
 
 ---
 
 ## 3. Hook Engineering Rules (`<= 16` Words, `< 5 s`, Zero Greeting)
 
-In the **`N=272` (`v7`)** corpus across **`40` creators** (`32` paired Short creators & `23` paired General-AI Long creators), **`99.0%` (`99/100`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `130 ms`), **`>= 2` hook cuts in `0–5 s`** lifts Short hit rate by **`+18.9 pp`** (`41.0%` vs `22.1%`, `r=+0.235`) and Long-Form hit rate by **`+13.7 pp`** (`36.8%` vs `23.1%`), and **`23` paired Long-Form creators** confirm front-loaded `0–60 s` intro momentum (**`1.67` vs `1.00 cuts/10s`**, **`17/23 = 73.9%` paired**, **`1.42×` intro-to-body ratio**) plus brisk overall cadence (**`1.42` vs `0.80/10s`**, `7.00 s` vs `12.20 s` avg shot) beat static `< 0.7/10s` slogs and generic tool-lists. See [HOOK_FORMULAS_AND_TEMPLATES.md](./HOOK_FORMULAS_AND_TEMPLATES.md) for 36 ready-to-use fill-in-the-blank templates. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
+In the **`N=296` (`v8`)** corpus across **`45` creators** (`37` paired Short creators & `25` paired General-AI Long creators), **`99.1%` (`111/112`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `130 ms`), **`>= 2` hook cuts in `0–5 s`** lifts Short hit rate by **`+18.7 pp`** (`41.1%` vs `22.4%`, `r=+0.227`) and Long-Form hit rate by **`+13.0 pp`** (`35.0%` vs `22.0%`), and **`25` paired Long-Form creators** confirm front-loaded `0–60 s` intro momentum (**`1.67` vs `1.00 cuts/10s`**, **`17/25 = 68.0%` paired**, **`1.48×` intro-to-body ratio**) plus brisk overall cadence (**`1.40` vs `0.78/10s`**, `7.04 s` vs `12.56 s` avg shot) beat static `< 0.7/10s` slogs and generic tool-lists. See [HOOK_FORMULAS_AND_TEMPLATES.md](./HOOK_FORMULAS_AND_TEMPLATES.md) for 36 ready-to-use fill-in-the-blank templates. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
 
 ### High-Converting Hybrid Hook Formulas
 1. **Cost Pain + Free Replacement:** *"Stop paying $60 a month for three separate apps when one free browser tool does it."* (`16` words)
@@ -50,10 +50,10 @@ Every idea MUST specify what appears on screen at **`0:00–0:03`** (and `0–10
 - Good: *"Live side-by-side browser split: raw voice memo on left, formatted action-item table on right."*
 - Bad: *"Me talking to camera about productivity."* (Fails `Gate V03` and `idea_scorer.py` proof check.)
 
-### Long-Form (`16:9`) Framing Add-On (`N=77` GA Longs, `23` Paired Creators)
+### Long-Form (`16:9`) Framing Add-On (`N=81` GA Longs, `25` Paired Creators)
 When pitching a `16:9` tutorial (`--format long`), pair the single-thesis outcome hook with:
 - **`10–22 min` single-system A-to-Z masterclass depth** with **`43%–73%` live screen-demo share**,
-- **Bimodal visual cadence:** `0–60 s` intro at **`1.7–4.5 cuts/10s`** (**`1.42×` intro-to-body ratio**, `17/23 = 73.9%` paired!) transitioning into calm **`1.1–2.0 cuts/10s`** body walkthroughs (`overall >= 1.42/10s`, `avg_shot <= 7.0 s`; NEVER `< 0.7/10s` static slogs) + a **macro re-hook at `35%–70%`**, and
+- **Bimodal visual cadence:** `0–60 s` intro at **`1.7–4.5 cuts/10s`** (**`1.48×` intro-to-body ratio**, `17/25 = 68.0%` paired!) transitioning into calm **`1.1–2.0 cuts/10s`** body walkthroughs (`overall >= 1.40/10s`, `avg_shot <= 7.1 s`; NEVER `< 0.7/10s` static slogs) + a **macro re-hook at `35%–70%`**, and
 - **1 copyable free description artifact** (prompt doc, checklist, or template) with a `< 15 s` `watch-next` / `link-in-bio` / `comment-keyword` outro.
 
 ---

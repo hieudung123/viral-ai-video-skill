@@ -9,6 +9,7 @@ const tscJs = path.join(libRoot, 'node_modules', 'typescript', 'bin', 'tsc');
 const CHECKS = [
   { name: 'tsc --noEmit', cmd: process.execPath, args: [tscJs, '--noEmit'] },
   { name: 'audit:all (6/6 --strict)', cmd: process.execPath, args: [path.join(libRoot, 'scripts', 'audit-all.mjs')] },
+  { name: 'apply:cuts smoke (idempotent)', cmd: process.execPath, args: [path.join(libRoot, 'scripts', 'apply-cut-plan-smoke.mjs')] },
   { name: 'e2e:smoke (9:16 3s MP4)', cmd: process.execPath, args: [path.join(libRoot, 'scripts', 'e2e-smoke.mjs')] },
   { name: 'e2e:smoke:long (16:9 3s MP4)', cmd: process.execPath, args: [path.join(libRoot, 'scripts', 'e2e-long-smoke.mjs')] },
 ];

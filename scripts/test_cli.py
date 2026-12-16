@@ -194,14 +194,14 @@ class TestIdeaScorerAndProsody(unittest.TestCase):
 
     def test_suite5_organic_cluster_ranking_and_promo_penalty(self) -> None:
         ordered_clusters = [
-            ("ai_comparison", 3.71),
-            ("free_tool_hack", 3.63),
+            ("free_tool_hack", 3.79),
             ("prompt_trick", 3.61),
-            ("human_story_contrarian", 3.20),
+            ("ai_comparison", 3.60),
+            ("human_story_contrarian", 3.47),
             ("plain_english_ai_news", 3.03),
-            ("non_coder_workflow", 1.10),
+            ("non_coder_workflow", 1.06),
             ("everyday_productivity", 1.00),
-            ("promo_event", 0.69),
+            ("promo_event", 0.81),
         ]
         scores = {}
         for cluster, expected_mult in ordered_clusters:
@@ -461,7 +461,7 @@ class TestCutPlanner(unittest.TestCase):
             self.assertGreaterEqual(data["long_bimodal"]["body_cuts_per_10s"], 1.20)
             self.assertLessEqual(data["long_bimodal"]["avg_shot_s"], 6.9)
 
-            # Verify body-decay (<1.18/10s) fails even when intro/body ratio >= 1.35x
+            # Verify body-decay (<1.13/10s) fails even when intro/body ratio >= 1.35x
             decay_lines = list(srt_lines[:12])
             t_d = 60.5
             for i in range(4):

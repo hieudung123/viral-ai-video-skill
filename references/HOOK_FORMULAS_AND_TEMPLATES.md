@@ -1,16 +1,16 @@
 # Hook Formulas & Fill-in-the-Blank Templates (`36` Proven General-AI Openers)
 
-> **Empirical Hook Guardrails (`N=272` Verified Corpus `v7` — `40` Creators, `32` Paired Short Creators [`31` Non-Primary] & `23` Paired GA Long Creators):**
-> - **Opening Voice Entry (`TTFW`):** Land the first word in **`70–200 ms`** (`<= 350 ms` ceiling; `99/100 = 99.0%` of viral GA Shorts start `<= 500 ms`, med `130 ms`). **Zero greetings** (*"Hey guys"*, *"Welcome back"*, *"In this video..."*).
+> **Empirical Hook Guardrails (`N=296` Verified Corpus `v8` — `45` Creators, `37` Paired Short Creators [`36` Non-Primary] & `25` Paired GA Long Creators):**
+> - **Opening Voice Entry (`TTFW`):** Land the first word in **`70–200 ms`** (`<= 350 ms` ceiling; `111/112 = 99.1%` of viral GA Shorts start `<= 500 ms`, med `130 ms`). **Zero greetings** (*"Hey guys"*, *"Welcome back"*, *"In this video..."*).
 > - **Word & Time Budget:** **`<= 16` words** spoken in **`< 5.0 s`** for Shorts (`9:16`).
-> - **Visual Velocity (`Gate V03`):** Pair with **`>= 2` purposeful visual cuts in `0–5 s`** (`+18.9 pp` lift on Shorts, `+13.7 pp` on Long-Form) and a concrete **Frame-0 Visual Proof Receipt**.
+> - **Visual Velocity (`Gate V03`):** Pair with **`>= 2` purposeful visual cuts in `0–5 s`** (`+18.7 pp` lift on Shorts, `+13.0 pp` on Long-Form) and a concrete **Frame-0 Visual Proof Receipt**.
 > - **Pause Notation:** `[250ms]` = crisp micro-rhythm breath pause; `[400ms]` = intentional dramatic emphasis beat before the payoff word.
 
 ---
 
 ## 1. Cost Pain + Free Replacement (`6` Templates)
 
-*Best for:* `free_tool_hack` (`3.63x` organic median, `75.0%` viral rate) · *Presets:* `tool-replace`, `rapid-tips`
+*Best for:* `free_tool_hack` (`3.79x` organic median, `77.4%` viral rate) · *Presets:* `tool-replace`, `rapid-tips`
 *Frame-0 Visual Proof:* Split-screen showing crossed-out `$20–$60/mo` subscription tags alongside the live free browser workspace.
 
 1. `Stop paying $[AMOUNT] a month for [PAID_APP] [250ms] when this free browser tool does it faster.`
@@ -24,7 +24,7 @@
 
 ## 2. Instant Result Preview + Quantified Time Savings (`6` Templates)
 
-*Best for:* `everyday_productivity` (`1.00x`, `45.9%` viral) & `non_coder_workflow` (`1.10x`, `46.8%` viral) · *Presets:* `workflow-walkthrough`, `tool-replace`
+*Best for:* `everyday_productivity` (`1.00x`, `47.6%` viral) & `non_coder_workflow` (`1.06x`, `46.0%` viral) · *Presets:* `workflow-walkthrough`, `tool-replace`
 *Frame-0 Visual Proof:* Unmistakable finished artifact on screen at `0:00` (formatted table, action checklist, or clean slide deck) with timer badge.
 
 7. `Watch this [LENGTH] [MESSY_FILE] turn into a clean [OUTPUT] [250ms] in [SECONDS] seconds.`
@@ -38,7 +38,7 @@
 
 ## 3. Contrarian Myth Bust + Live Proof (`6` Templates)
 
-*Best for:* `human_story_contrarian` (`3.20x`, `55.0%` viral across `8` creators) & `prompt_trick` (`3.61x`, `66.7%` viral) · *Presets:* `contrarian-story`, `rapid-tips`
+*Best for:* `human_story_contrarian` (`3.47x`, `58.3%` viral across `10` creators) & `prompt_trick` (`3.61x`, `68.2%` viral) · *Presets:* `contrarian-story`, `rapid-tips`
 *Frame-0 Visual Proof:* Side-by-side "Bad Generic Output" vs "Crisp Real Output" proof card with bold highlight sweep.
 
 13. `Buying massive prompt packs [350ms] actually makes your AI answers stiffer and worse.`
@@ -52,7 +52,7 @@
 
 ## 4. Curiosity Gap + Hidden Default / Setting Warning (`6` Templates)
 
-*Best for:* `free_tool_hack` (`3.63x`) & `human_story_contrarian` (`3.20x`) · *Presets:* `contrarian-story`, `workflow-walkthrough`
+*Best for:* `free_tool_hack` (`3.79x`) & `human_story_contrarian` (`3.47x`) · *Presets:* `contrarian-story`, `workflow-walkthrough`
 *Frame-0 Visual Proof:* Zoomed-in light-mode settings toggle (`175%` zoom) with yellow highlight sweep on the exact button.
 
 19. `One default setting in your AI chat app [350ms] is quietly saving your private work drafts.`
@@ -80,7 +80,7 @@
 
 ## 6. Before/After Transformation + Zero-Code Simplicity (`6` Templates)
 
-*Best for:* `ai_comparison` (`3.71x`, `74.1%` viral rate) & `prompt_trick` (`3.61x`, `66.7%` viral) · *Presets:* `tool-replace`, `workflow-walkthrough`
+*Best for:* `ai_comparison` (`3.60x`, `70.0%` viral rate) & `prompt_trick` (`3.61x`, `68.2%` viral) · *Presets:* `tool-replace`, `workflow-walkthrough`
 *Frame-0 Visual Proof:* Clean 2-column before/after screen comparison showing plain-English input on left and polished output on right.
 
 31. `I tested [TOOL_A] versus [TOOL_B] on [REAL_TASK] [300ms] — the winner was not even close.`
@@ -97,6 +97,6 @@
 | Dimension | Short-Form (`9:16`) Hook (`0–5 s`) | Long-Form (`16:9`) Hook (`0–60 s` Intro + Sustained Body) |
 |---|---|---|
 | **Opening Line** | Single template above (`<= 16` words, `< 4.5 s`), straight into Proof at `0:04.5`. | Use the same `< 16`-word opening line at `0:00`, immediately followed by a `10–25 s` finished-result preview + `RADIAL_ROADMAP` chapter overview. |
-| **Visual Velocity** | `>= 2` cuts in `0–5 s` (`+18.9 pp` lift), `2.2–4.8 cuts/10s` (`avg_shot ~3.97 s`). | `>= 2` cuts in `0–5 s` (`+13.7 pp`) AND bimodal cadence: **`intro 0–60 s 1.7–4.5/10s`** (`1.42×` intro-to-body ratio, **`17/23 = 73.9%` paired!**), **`body > 60 s 1.1–2.0/10s`**, **`overall >= 1.42/10s`**, **`avg_shot <= 7.0 s`**. |
-| **Mid-Video Re-Hook** | `1` crisp pivot at `35%–55%` + real visual receipt (`+6.5 pp`). | Macro pivot at `35%–70%` + `6–10` chapter resets. |
+| **Visual Velocity** | `>= 2` cuts in `0–5 s` (`+18.7 pp` lift), `2.2–4.8 cuts/10s` (`avg_shot ~4.18 s`). | `>= 2` cuts in `0–5 s` (`+13.0 pp`) AND bimodal cadence: **`intro 0–60 s 1.7–4.5/10s`** (`1.48×` intro-to-body ratio, **`17/25 = 68.0%` paired!**), **`body > 60 s 1.1–2.0/10s`**, **`overall >= 1.40/10s`**, **`avg_shot <= 7.1 s`**. |
+| **Mid-Video Re-Hook** | `1` crisp pivot at `35%–55%` (`+7.3 pp`: `90.2%` vs `82.9%`) + real visual receipt (`+4.0 pp`). | Macro pivot at `35%–70%` + `6–10` chapter resets. |
 | **Avoid** | Greetings, delayed speech (`> 350 ms`), or vague textbook titles. | Silent cold opens (`> 1,500 ms`), early sponsor reads in `0–60 s`, or `< 0.7/10s` static screen slogs. |

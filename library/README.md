@@ -20,6 +20,7 @@ npm run audit:all      # Run --strict 4-Gate audit across all 6 bundled examples
 npm run prepare        # Compile script.md -> src/generated/timeline.json + seek-safe proxies
 npm run prepare:long   # Compile 16:9 script -> src/generated/timeline_long.json
 npm run align          # Offline voice/face alignment (faster_whisper + DP word match)
+npm run apply:cuts     # Inject cut_planner.py --json punchInMarkers & deadAirTrims into timeline.json
 npm run studio         # Open Remotion Studio
 npm run render:preview # Fast 5-second preview render -> out/preview_5s.mp4
 npm run render         # Full Shorts render -> out/short.mp4

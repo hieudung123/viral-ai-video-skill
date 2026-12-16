@@ -374,22 +374,22 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
     if dead_air_gaps:
         warnings.append(f"Detected {len(dead_air_gaps)} dead-air gap(s) > 600ms in timing JSON: {dead_air_gaps[:5]}")
     if is_long and len(shots) >= 4 and total_s >= 25.0:
-        # Bimodal & sustained cut cadence across Intro AND Body (N=272 Suite 4b, 23 paired GA Long creators)
-        if cuts_per_10s < 1.42:
+        # Bimodal & sustained cut cadence across Intro AND Body (N=296 Suite 4b, 25 paired GA Long creators)
+        if cuts_per_10s < 1.40:
             warnings.append(
-                f"Long-form overall cut cadence {cuts_per_10s}/10s is below N=272 Suite 4b target (>= 1.42 cuts/10s vs 0.80 baseline)."
+                f"Long-form overall cut cadence {cuts_per_10s}/10s is below N=296 Suite 4b target (>= 1.40 cuts/10s vs 0.78 baseline)."
             )
-        if avg_shot_s > 7.0:
+        if avg_shot_s > 7.1:
             warnings.append(
-                f"Long-form average shot length {avg_shot_s}s exceeds N=272 Suite 4b target (<= 7.0s vs 12.20s baseline)."
+                f"Long-form average shot length {avg_shot_s}s exceeds N=296 Suite 4b target (<= 7.1s vs 12.56s baseline)."
             )
         if total_s >= 75.0 and intro_cuts_per_10s < 1.67:
             warnings.append(
                 f"Long-form intro (0-60s) cut cadence {intro_cuts_per_10s}/10s is below Suite 4b target (>= 1.67/10s)."
             )
-        if body_cuts_per_10s is not None and body_window_s >= 30.0 and body_cuts_per_10s < 1.18:
+        if body_cuts_per_10s is not None and body_window_s >= 30.0 and body_cuts_per_10s < 1.13:
             warnings.append(
-                f"Long-form body (>60s) cut cadence {body_cuts_per_10s}/10s decayed below Suite 4b floor (>= 1.18/10s)."
+                f"Long-form body (>60s) cut cadence {body_cuts_per_10s}/10s decayed below Suite 4b floor (>= 1.13/10s)."
             )
     if is_long and str(config.get("captions", "auto")).lower() not in {"none", "off", "false"}:
         warnings.append("Long-form 16:9 preset should set `captions: none` (0 burned-in captions).")

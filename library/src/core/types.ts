@@ -56,6 +56,26 @@ export interface SfxCue {
   label?: string;
 }
 
+export interface PunchInMarker {
+  frame: number;
+  timeSec: number;
+  pauseMs: number;
+  triggerType: string;
+  zoom: string;
+  cueText: string;
+}
+
+export interface DeadAirTrim {
+  startFrame: number;
+  endFrame: number;
+  startSec: number;
+  endSec: number;
+  durationMs: number;
+  action: string;
+  targetMs: number;
+  reason: string;
+}
+
 export interface TimelineMeta {
   title: string;
   theme: 'light-editorial' | 'pure-white' | 'dark-editorial' | string;
@@ -90,6 +110,8 @@ export interface TimelineMeta {
     bgm: number;
     sfx: number;
   };
+  punchInMarkers?: PunchInMarker[];
+  deadAirTrims?: DeadAirTrim[];
   media: {
     voice: string | null;
     bgm: string | null;

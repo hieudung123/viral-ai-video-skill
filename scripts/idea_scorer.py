@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, N=272 / n=246 organic).
+General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, N=296 / n=270 organic).
 
 Scores candidate video ideas against:
   - Verified Suite 5 organic topic-cluster performance multipliers (paid-ad outliers excluded)
@@ -22,35 +22,35 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# Suite 5 verified organic general-AI topic-cluster multipliers (N=272 corpus, n=246 organic, paid-ad outliers excluded)
+# Suite 5 verified organic general-AI topic-cluster multipliers (N=296 corpus, n=270 organic, paid-ad outliers excluded)
 CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
-    "ai_comparison": {
-        "multiplier": 3.71,
-        "viral_rate_pct": 74.1,
-        "base_score": 32,
-        "recommended_preset": "tool-replace",
-        "note": "Top organic multiplier (3.71x, 74.1% viral); run a real side-by-side live task test.",
-    },
     "free_tool_hack": {
-        "multiplier": 3.63,
-        "viral_rate_pct": 75.0,
+        "multiplier": 3.79,
+        "viral_rate_pct": 77.4,
         "base_score": 32,
         "recommended_preset": "tool-replace",
-        "note": "Highest viral hit rate (3.63x, 75.0% viral); pair with live browser demo + pinned/keyword CTA.",
+        "note": "Tier-1 #1 organic multiplier & win rate (3.79x, 77.4% viral); pair with live browser demo + pinned/keyword CTA.",
     },
     "prompt_trick": {
         "multiplier": 3.61,
-        "viral_rate_pct": 66.7,
+        "viral_rate_pct": 68.2,
         "base_score": 31,
         "recommended_preset": "rapid-tips",
-        "note": "Top-tier evergreen multiplier (3.61x, 66.7% viral); show clear before/after output on screen.",
+        "note": "Tier-1 evergreen multiplier (3.61x, 68.2% viral); show clear before/after output on screen.",
+    },
+    "ai_comparison": {
+        "multiplier": 3.60,
+        "viral_rate_pct": 70.0,
+        "base_score": 31,
+        "recommended_preset": "tool-replace",
+        "note": "Tier-1 high-certainty comparison (3.60x, 70.0% viral); run a real side-by-side live task test.",
     },
     "human_story_contrarian": {
-        "multiplier": 3.20,
-        "viral_rate_pct": 55.0,
+        "multiplier": 3.47,
+        "viral_rate_pct": 58.3,
         "base_score": 30,
         "recommended_preset": "contrarian-story",
-        "note": "Tier-1 validated contrarian/human-stakes tier (3.20x med, 55.0% viral across 8 creators); lead with split-screen + none CTA.",
+        "note": "Tier-1 validated contrarian/human-stakes tier (3.47x med, 58.3% viral across 10 creators); lead with split-screen + none CTA.",
     },
     "plain_english_ai_news": {
         "multiplier": 3.03,
@@ -60,25 +60,25 @@ CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
         "note": "High-upside plain-English news tier (3.03x med, 50.8% viral); rescue with an everyday analogy on white canvas.",
     },
     "non_coder_workflow": {
-        "multiplier": 1.10,
-        "viral_rate_pct": 46.8,
+        "multiplier": 1.06,
+        "viral_rate_pct": 46.0,
         "base_score": 22,
         "recommended_preset": "workflow-walkthrough",
-        "note": "Execution-sensitive workflow tier (1.10x med, 46.8% viral); show finished result at Frame 0 + crisp steps.",
+        "note": "Execution-sensitive workflow tier (1.06x med, 46.0% viral); show finished result at Frame 0 + crisp steps.",
     },
     "everyday_productivity": {
         "multiplier": 1.00,
-        "viral_rate_pct": 45.9,
+        "viral_rate_pct": 47.6,
         "base_score": 22,
         "recommended_preset": "workflow-walkthrough",
-        "note": "Everyday utility tier (1.00x med, 45.9% viral); quantify exact time saved at Frame 0 with concrete proof.",
+        "note": "Everyday utility tier (1.00x med, 47.6% viral); quantify exact time saved at Frame 0 with concrete proof.",
     },
     "promo_event": {
-        "multiplier": 0.69,
+        "multiplier": 0.81,
         "viral_rate_pct": 0.0,
         "base_score": 6,
         "recommended_preset": "tool-replace",
-        "note": "Reject/reframe tier (0.69x med, 0/4 = 0% viral): convert announcement into a concrete free user workflow.",
+        "note": "Reject/reframe tier (0.81x med, 0/6 = 0% viral): convert announcement into a concrete free user workflow.",
     },
 }
 
