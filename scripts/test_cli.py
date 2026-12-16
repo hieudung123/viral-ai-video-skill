@@ -194,13 +194,13 @@ class TestIdeaScorerAndProsody(unittest.TestCase):
 
     def test_suite5_organic_cluster_ranking_and_promo_penalty(self) -> None:
         ordered_clusters = [
-            ("free_tool_hack", 3.79),
-            ("prompt_trick", 3.61),
+            ("free_tool_hack", 4.04),
             ("ai_comparison", 3.60),
-            ("human_story_contrarian", 3.47),
-            ("plain_english_ai_news", 3.03),
-            ("non_coder_workflow", 1.06),
-            ("everyday_productivity", 1.00),
+            ("prompt_trick", 3.59),
+            ("plain_english_ai_news", 3.09),
+            ("human_story_contrarian", 3.08),
+            ("non_coder_workflow", 1.03),
+            ("everyday_productivity", 0.98),
             ("promo_event", 0.81),
         ]
         scores = {}
@@ -474,6 +474,91 @@ class TestCutPlanner(unittest.TestCase):
             self.assertEqual(res_decay.returncode, 1)
             decay_data = json.loads(res_decay.stdout)
             self.assertFalse(decay_data["long_bimodal"]["sustained_pass"])
+
+
+class TestBatchAudit(unittest.TestCase):
+    def test_batch_audit_scripts_dir_pass_and_fail(self) -> None:
+        res_ok = run_cli(
+            "batch_audit.py",
+            ["--scripts-dir", str(EXAMPLES_DIR), "--min-score", "95", "--strict", "--json"],
+        )
+        self.assertEqual(res_ok.returncode, 0, msg=f"examples failed: {res_ok.stdout}\n{res_ok.stderr}")
+        data_ok = json.loads(res_ok.stdout)
+        self.assertTrue(data_ok["all_passed"])
+        self.assertGreaterEqual(data_ok["summary"]["total"], 6)
+        self.assertEqual(data_ok["summary"]["failed"], 0)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bad_md = Path(tmpdir) / "bad_loud.md"
+            bad_md.write_text(
+                "---\ntitle: Loud Fail\npreset: tool-replace\nbgm_volume: 0.55\ncta_mode: follow\n---\n"
+                "## [HOOK]\n### [FACE | id=S01 | duration_s=5.0]\nHey guys subscribe now.\n",
+                encoding="utf-8",
+            )
+            res_bad = run_cli("batch_audit.py", ["--scripts-dir", tmpdir, "--json"])
+            self.assertEqual(res_bad.returncode, 1)
+            data_bad = json.loads(res_bad.stdout)
+            self.assertFalse(data_bad["all_passed"])
+            self.assertEqual(data_bad["summary"]["failed"], 1)
+
+    def test_batch_audit_ideas_json_ranking_and_threshold(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            good_json = Path(tmpdir) / "good_ideas.json"
+            good_json.write_text(
+                json.dumps(
+                    {
+                        "ideas": [
+                            {
+                                "id": "ID-01",
+                                "title": "Free AI Tool Replaces Paid Meeting Notes",
+                                "cluster": "free_tool_hack",
+                                "format": "short",
+                                "hook": "Stop paying $40 a month when one free browser tab handles meeting notes.",
+                                "proof": "Live split screen browser demo",
+                            },
+                            {
+                                "id": "ID-02",
+                                "title": "One Prompt Rule That Fixes Generic AI Emails",
+                                "cluster": "prompt_trick",
+                                "format": "short",
+                                "hook": "Change four words in your prompt to erase robotic AI emails immediately.",
+                                "proof": "Side-by-side before and after email card",
+                            },
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res_ok = run_cli(
+                "batch_audit.py",
+                ["--ideas-json", str(good_json), "--min-score", "85", "--strict", "--json"],
+            )
+            self.assertEqual(res_ok.returncode, 0, msg=res_ok.stdout)
+            data_ok = json.loads(res_ok.stdout)
+            self.assertTrue(data_ok["all_passed"])
+            self.assertEqual(data_ok["items"][0]["id"], "ID-01")
+            self.assertAlmostEqual(data_ok["items"][0]["cluster_multiplier"], 4.04, places=2)
+
+            mixed_json = Path(tmpdir) / "mixed_ideas.json"
+            mixed_json.write_text(
+                json.dumps(
+                    [
+                        {
+                            "id": "BAD-01",
+                            "title": "New CUDA LoRA Webinar Promo",
+                            "cluster": "promo_event",
+                            "hook": "Hey guys join our paid workshop today",
+                            "proof": "",
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            res_bad = run_cli("batch_audit.py", ["--ideas-json", str(mixed_json), "--json"])
+            self.assertEqual(res_bad.returncode, 1)
+            data_bad = json.loads(res_bad.stdout)
+            self.assertFalse(data_bad["all_passed"])
+            self.assertIn("promo_event", data_bad["items"][0]["fail_reasons"])
 
 
 if __name__ == "__main__":

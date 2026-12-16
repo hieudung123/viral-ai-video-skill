@@ -374,14 +374,14 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
     if dead_air_gaps:
         warnings.append(f"Detected {len(dead_air_gaps)} dead-air gap(s) > 600ms in timing JSON: {dead_air_gaps[:5]}")
     if is_long and len(shots) >= 4 and total_s >= 25.0:
-        # Bimodal & sustained cut cadence across Intro AND Body (N=296 Suite 4b, 25 paired GA Long creators)
+        # Bimodal & sustained cut cadence across Intro AND Body (N=319 Suite 4b, 27 paired GA Long creators)
         if cuts_per_10s < 1.40:
             warnings.append(
-                f"Long-form overall cut cadence {cuts_per_10s}/10s is below N=296 Suite 4b target (>= 1.40 cuts/10s vs 0.78 baseline)."
+                f"Long-form overall cut cadence {cuts_per_10s}/10s is below N=319 Suite 4b target (>= 1.40 cuts/10s vs 0.78 baseline)."
             )
         if avg_shot_s > 7.1:
             warnings.append(
-                f"Long-form average shot length {avg_shot_s}s exceeds N=296 Suite 4b target (<= 7.1s vs 12.56s baseline)."
+                f"Long-form average shot length {avg_shot_s}s exceeds N=319 Suite 4b target (<= 7.1s vs 12.56s baseline)."
             )
         if total_s >= 75.0 and intro_cuts_per_10s < 1.67:
             warnings.append(

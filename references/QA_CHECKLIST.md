@@ -1,6 +1,6 @@
 # Pre-Render & Post-Render QA Checklist
 
-Every video must clear **all 4 QA stages** before publishing (**`N=296` `v8`** empirical standard across `45` creators). Do not skip post-render audio or visual contact-sheet inspection.
+Every video must clear **all 4 QA stages** before publishing (**`N=319` `v9`** empirical standard across `50` distinct creators). Do not skip post-render audio or visual contact-sheet inspection.
 
 ---
 
@@ -8,16 +8,16 @@ Every video must clear **all 4 QA stages** before publishing (**`N=296` `v8`** e
 
 - [ ] **Idea Greenlight:** `python scripts/idea_scorer.py --title "..." --cluster ... --hook "..." --proof "..." --min-score 75` scores `>= 75` (`GREENLIGHT`) with `0` unexplained jargon hits.
 - [ ] **4-Gate Viral Filter (`EXIT 0`):** `python scripts/preflight_audit.py <script.md> --strict` passes all 4 hard gates (`100/100`):
-  - `V01`: `bgm: none` / `bgm_volume: 0.0` (`pure-dry-voice`: `70/112 = 62.5%` viral GA Shorts, `62/81 = 76.5%` GA Longs), OR `bgm_volume <= 0.30` (target `0.19–0.24` for `<= -28 dBFS`)
+  - `V01`: `bgm: none` / `bgm_volume: 0.0` (`pure-dry-voice`: `80/123 = 65.0%` viral GA Shorts, `66/85 = 77.6%` GA Longs), OR `bgm_volume <= 0.30` (target `0.19–0.24` for `<= -28 dBFS`)
   - `V02`: `cta_mode` is `none`, `pinned-comment`, or `comment-keyword` (zero generic follow/subscribe outro)
-  - `V03`: Immediate visual proof opener + `>= 2` cuts in `0–5 s` Shorts (`+18.7 pp` differentiator) or `>= 1` cut + concrete `0–10 s` proof in `16:9` (`+13.0 pp` at `>= 2` cuts)
+  - `V03`: Immediate visual proof opener + `>= 2` cuts in `0–5 s` Shorts (`+17.2 pp` differentiator) or `>= 1` cut + concrete `0–10 s` proof in `16:9` (`+14.8 pp` at `>= 2` cuts)
   - `V04`: Primary proof shots present (`>= 24%` demo share; `43%–73%` target for `16:9` walkthroughs) + zero promo buzzword dumps
 - [ ] **Hook Tightness:** Opening shot is `<= 16` words, spoken in `< 5 s`, with zero greetings (*"Hey guys"* / *"Welcome back"*).
 - [ ] **Visual Cut Pace:**
-  - **Shorts (`9:16`):** `2.2–4.8 cuts/10s` (`avg_shot_s` ~`4.18 s`, `0` sub-1s flash cuts).
-  - **Long-Form (`16:9`):** Bimodal cadence across BOTH Intro AND Body — **`intro (0–60 s) 1.7–4.5 cuts/10s`** (`1.48×` intro-to-body ratio, **`17/25 = 68.0%` paired**), **`body (> 60 s) 1.1–2.0 cuts/10s`**, **`overall >= 1.40 cuts/10s`**, and **`avg_shot_s <= 7.1 s`** (NEVER `< 0.7/10s` static slogs).
-- [ ] **Mid-Video Re-Hook:** Explicit curiosity/payoff pivot placed around `35%–55%` (Shorts, `+7.3 pp` lift) or `35%–70%` (Long-Form).
-- [ ] **Format-Caption Match:** `captions: auto` for `9:16` Shorts (`86.9%`); `captions: none` for `16:9` `deep-tutorial-16x9` (`78/85 = 91.8%` Longs use `0` burned-in spoken captions).
+  - **Shorts (`9:16`):** `2.2–4.8 cuts/10s` (`avg_shot_s` ~`4.30 s`, `0` sub-1s flash cuts).
+  - **Long-Form (`16:9`):** Bimodal cadence across BOTH Intro AND Body — **`intro (0–60 s) 1.7–4.5 cuts/10s`** (`1.48×` intro-to-body ratio, **`19/27 = 70.4%` paired**), **`body (> 60 s) 1.1–2.0 cuts/10s`**, **`overall >= 1.40 cuts/10s`**, and **`avg_shot_s <= 7.1 s`** (NEVER `< 0.7/10s` static slogs).
+- [ ] **Mid-Video Re-Hook:** Explicit curiosity/payoff pivot placed around `35%–55%` (Shorts, `+9.6 pp` lift) or `35%–70%` (Long-Form).
+- [ ] **Format-Caption Match:** `captions: auto` for `9:16` Shorts (`88.1%`); `captions: none` for `16:9` `deep-tutorial-16x9` (`82/89 = 92.1%` Longs use `0` burned-in spoken captions).
 
 ---
 
@@ -25,10 +25,10 @@ Every video must clear **all 4 QA stages** before publishing (**`N=296` `v8`** e
 
 - [ ] **Dead Air (`0` intervals `> 600 ms`):** Run `python scripts/prosody_check.py <voice.wav|face.mp4> [--format short|long] [--timing <audio_timing.json>]`. If dead air is found, auto-trim via `npm run align -- --face=examples/face.mp4 --trim-silence` inside `library/`.
 - [ ] **Jump-Cut & Bimodal Cadence Plan:** Run `python scripts/cut_planner.py --timing <audio_timing.json> --format {short|long} --strict` to verify `>= 2` cuts in `0–5 s` and (for Long-Form) `>= 1.40/10s` overall, `avg_shot <= 7.1 s`, `>= 1.67/10s` intro, and `>= 1.13/10s` body.
-- [ ] **Immediate Speech Onset:** First spoken word lands at `70–200 ms` (`<= 350 ms` hard ceiling; `111/112 = 99.1%` of viral GA Shorts start `<= 500 ms`, med `130 ms`).
-- [ ] **Speaking Rate & Beat Cadence:** Average WPM sits cleanly in `180–225 WPM` (`170–195 WPM` beginner clarity target; `87.5%` viral Shorts in `160–265`, `95.3%` Longs in `145–255`), with crisp beat pauses (`14–22 / min`, `150–300 ms`).
+- [ ] **Immediate Speech Onset:** First spoken word lands at `70–200 ms` (`<= 350 ms` hard ceiling; `121/123 = 98.4%` of viral GA Shorts start `<= 500 ms`, med `130 ms`).
+- [ ] **Speaking Rate & Beat Cadence:** Average WPM sits cleanly in `180–225 WPM` (`170–195 WPM` beginner clarity target; `87.8%` viral Shorts in `160–265`, `95.5%` Longs in `145–255`), with crisp beat pauses (`14–22 / min`, `150–300 ms`).
 - [ ] **Vocal Headroom:** Vocal RMS `-22` to `-18 dBFS` (`-16` to `-19 LUFS` Shorts / `-15` to `-19 LUFS` Longs; `>= -20.0 LUFS` floor in `--format long`), true peak `<= -1.0 dBTP`.
-- [ ] **Static Mix Separation & Dynamic Ducking (if `--bgm` supplied):** Static separation **`vocal_over_bgm_delta_db >= +10.0 dB`** + `bgm_lufs <= -28.0 LUFS` verified by `prosody_check.py --bgm`, AND dynamic ducking **`bgm_ducking_delta_db`** (`bgm_during_pause - bgm_during_speech`) **`>= +0.7 dB`** (`+0.69` V vs `+0.44` B) when BGM is used (note: pure dry `0`-BGM voice + crisp SFX is verified in `70/112 = 62.5%` of viral GA Shorts and `62/81 = 76.5%` of GA Longs).
+- [ ] **Static Mix Separation & Dynamic Ducking (if `--bgm` supplied):** Static separation **`vocal_over_bgm_delta_db >= +10.0 dB`** + `bgm_lufs <= -28.0 LUFS` verified by `prosody_check.py --bgm`, AND dynamic ducking **`bgm_ducking_delta_db`** (`bgm_during_pause - bgm_during_speech`) **`>= +0.7 dB`** (`+0.69` V vs `+0.44` B) when BGM is used (note: pure dry `0`-BGM voice + crisp SFX is verified in `80/123 = 65.0%` of viral GA Shorts and `66/85 = 77.6%` of GA Longs).
 
 ---
 

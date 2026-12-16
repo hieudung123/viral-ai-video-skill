@@ -13,7 +13,7 @@ Outputs a research-backed Jump-Cut & Punch-In Plan (Markdown by default, or `--j
   - Audits 0-5s Hook Cuts (>= 2 target per Gate V03).
   - For `--format long`, enforces bimodal & sustained cut cadence across Intro AND Body
     (overall >= 1.40/10s, intro 0-60s >= 1.67/10s, body >60s >= 1.13/10s, avg shot <= 7.1s
-    per N=296 Suite 4b across 25 paired GA Long creators).
+    per N=319 Suite 4b across 27 paired GA Long creators).
 """
 
 from __future__ import annotations
@@ -193,7 +193,7 @@ def build_cut_plan(
         }
         if not sustained_pass:
             warnings.append(
-                f"Long-form sustained cut cadence below N=296 Suite 4b target: overall={overall_cuts_per_10s}/10s (>=1.40), "
+                f"Long-form sustained cut cadence below N=319 Suite 4b target: overall={overall_cuts_per_10s}/10s (>=1.40), "
                 f"avg_shot={avg_shot_s}s (<=7.1s), intro={intro_rate}/10s (>=1.67), body={body_rate}/10s (>=1.13)."
             )
 
@@ -229,7 +229,7 @@ def render_markdown(plan: dict[str, Any], source_label: str) -> str:
     if plan["long_bimodal"]:
         lb = plan["long_bimodal"]
         lines.append(
-            f"- **Long-Form Bimodal Cadence (N=296 Suite 4b):** Overall `{lb['overall_cuts_per_10s']}/10s` (`avg {lb['avg_shot_s']}s <= 7.1s`) | "
+            f"- **Long-Form Bimodal Cadence (N=319 Suite 4b):** Overall `{lb['overall_cuts_per_10s']}/10s` (`avg {lb['avg_shot_s']}s <= 7.1s`) | "
             f"Intro `{lb['intro_cuts_per_10s']}/10s` (`>= 1.67`) | Body `{lb['body_cuts_per_10s']}/10s` (`>= 1.13`) "
             f"-> **{'PASS' if lb['sustained_pass'] else 'BELOW SUSTAINED TARGET'}**"
         )

@@ -20,6 +20,7 @@ import {
   asNum,
   asStr,
   calmPulloutScale,
+  punchInSpringScale,
   resolveMediaSrc,
   safeVideoStartFrame,
 } from '../core';
@@ -43,7 +44,9 @@ const FullFaceShot: React.FC<{ shot: ShotItem; meta: TimelineMeta; bgColor: stri
   const { fps } = useVideoConfig();
   const face = resolveMediaSrc(meta, asStr(shot.props.faceMedia), meta.media.faceFile || 'face.mp4');
   const startFrom = safeVideoStartFrame(meta, face.fileName, shot.startFrame, shot.durationFrames, fps, true);
-  const scale = calmPulloutScale(frame, shot.durationFrames, 1.05, 1.0);
+  const scale =
+    calmPulloutScale(frame, shot.durationFrames, 1.05, 1.0) *
+    punchInSpringScale(shot.startFrame + frame, fps, meta.punchInMarkers);
   const objPos = asStr(shot.props.facePosition) || meta.faceObjectPosition?.full || 'center center';
 
   if (!face.src) {

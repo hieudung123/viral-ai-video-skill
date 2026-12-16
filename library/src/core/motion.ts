@@ -1,4 +1,5 @@
 import { Easing, interpolate, spring } from 'remotion';
+import type { PunchInMarker } from './types';
 
 export const SPRING_CONFIGS = {
   editorial: { damping: 16, stiffness: 240, mass: 0.75 },
@@ -50,4 +51,55 @@ export function subtleZoomScale(frame: number, durationFrames: number, from = 1.
 export function slideInOffset(frame: number, fps: number, distancePx = 28, delayFrames = 0): number {
   const prog = snappyPop(frame, fps, delayFrames);
   return interpolate(prog, [0, 1], [distancePx, 0]);
+}
+
+export function parseZoomTarget(zoomStr?: string): number {
+  if (!zoomStr) return 1.0;
+  const m = String(zoomStr).match(/(\d+(?:\.\d+)?)\s*x/i);
+  if (!m) return 1.0;
+  const val = Number(m[1]);
+  if (Number.isNaN(val) || val <= 1.0) return 1.0;
+  return Math.min(1.25, val);
+}
+
+/**
+ * Prosody-triggered damped spring zoom pulse (`1.0x -> targetScale`, e.g. `1.15x`)
+ * driven by `meta.punchInMarkers` injected via `npm run apply:cuts`.
+ * Strictly returns `1.0` (no-op) when `markers` is empty or undefined.
+ */
+export function punchInSpringScale(
+  absFrame: number,
+  fps: number,
+  markers?: PunchInMarker[],
+  holdSec = 1.6,
+): number {
+  if (!markers || markers.length === 0) return 1.0;
+  const holdFrames = Math.max(16, Math.round(holdSec * fps));
+  const releaseFrames = Math.max(8, Math.round(0.33 * fps));
+
+  for (const marker of markers) {
+    const target = parseZoomTarget(marker.zoom);
+    if (target <= 1.001) continue;
+    const local = absFrame - marker.frame;
+    if (local < 0 || local >= holdFrames) continue;
+
+    const enterProg = spring({
+      frame: local,
+      fps,
+      config: SPRING_CONFIGS.editorial,
+    });
+    const exitStart = holdFrames - releaseFrames;
+    const exitMult =
+      local >= exitStart
+        ? interpolate(local, [exitStart, holdFrames], [1, 0], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+            easing: Easing.out(Easing.cubic),
+          })
+        : 1.0;
+
+    return 1.0 + (target - 1.0) * enterProg * exitMult;
+  }
+
+  return 1.0;
 }

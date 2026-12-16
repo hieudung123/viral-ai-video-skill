@@ -290,7 +290,7 @@ def audit_audio(
     if fmt == "long" and duration_s >= 3.0:
         if active_speech_ratio < 0.74:
             issues.append(
-                f"Long-form active speech ratio {active_speech_ratio:.3f} is too loose (need >= 0.74 per N=296 Suite 4b)."
+                f"Long-form active speech ratio {active_speech_ratio:.3f} is too loose (need >= 0.74 per N=319 Suite 4b)."
             )
         if loudness["integrated_lufs"] < -20.0:
             issues.append(
@@ -328,7 +328,7 @@ def audit_audio(
                 if overall_c10 < 1.40 or avg_shot_s > 7.1:
                     issues.append(
                         f"Long-form cut cadence failed: {overall_c10}/10s, avg_shot={avg_shot_s}s "
-                        "(N=296 Suite 4b requires overall >= 1.40/10s and avg_shot <= 7.1s)."
+                        "(N=319 Suite 4b requires overall >= 1.40/10s and avg_shot <= 7.1s)."
                     )
                 if duration_s >= 75.0 and intro_c10 < 1.67:
                     warnings.append(f"Long-form intro (0-60s) cadence {intro_c10}/10s < 1.67/10s target.")

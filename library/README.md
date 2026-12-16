@@ -28,5 +28,9 @@ npm run render:long    # Full 16:9 render -> out/long_16x9.mp4
 npm run qa:sheet       # Generate 4x3 visual QA contact sheet via ffmpeg
 npm run e2e:smoke      # Cold-start 9:16 Short scaffold -> audit -> 3s MP4 -> ffprobe check
 npm run e2e:smoke:long # Cold-start 16:9 Long scaffold -> audit -> 3s MP4 -> ffprobe check
-npm run qa:suite       # One-command full CI suite (tsc -> audit:all -> e2e:smoke -> e2e:smoke:long)
+npm run qa:suite       # One-command full CI suite (tsc -> audit:all -> apply:cuts -> e2e:smoke -> e2e:smoke:long)
 ```
+
+## Prosody-Triggered Spring Zoom
+
+When `npm run apply:cuts` injects `meta.punchInMarkers` from `cut_planner.py --json` into a timeline, `punchInSpringScale()` in `src/core/motion.ts` automatically drives damped `1.0x -> 1.15x` spring zoom pulses with smooth ease-out returns on talking-head layers (`TalkingHeadSplit`, `FullFaceShot`, and `PiPScreencast` host cam). When `meta.punchInMarkers` is empty or absent, it is a clean `1.0x` no-op.

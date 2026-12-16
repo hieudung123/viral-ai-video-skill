@@ -5,6 +5,7 @@ import {
   EDITORIAL_FONTS,
   calmPulloutScale,
   fastOpacity,
+  punchInSpringScale,
   resolveMediaSrc,
   safeVideoStartFrame,
   snappyPop,
@@ -44,7 +45,9 @@ export const TalkingHeadSplit: React.FC<TalkingHeadSplitProps> = ({
   const faceStart = safeVideoStartFrame(meta, face.fileName, shot.startFrame, shot.durationFrames, fps, true);
   const screenStart = safeVideoStartFrame(meta, screen.fileName, 0, shot.durationFrames, fps, true);
 
-  const scale = calmPulloutScale(frame, shot.durationFrames, 1.04, 1.0);
+  const scale =
+    calmPulloutScale(frame, shot.durationFrames, 1.04, 1.0) *
+    punchInSpringScale(shot.startFrame + frame, fps, meta.punchInMarkers);
   const enter = snappyPop(frame, fps);
   const op = fastOpacity(frame, 0, 4);
   const topPct = Math.round(splitRatio * 100);

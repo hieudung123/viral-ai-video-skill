@@ -1,6 +1,6 @@
 # End-to-End Production Workflow Examples (`9:16` Short & `16:9` Long-Form)
 
-> **Copy-Pasteable Zero-to-Rendered Playbooks:** Every command below uses **Windows PowerShell 5.1** syntax (`;` chaining; on macOS/Linux replace `\` with `/` and `NUL` with `/dev/null`). All examples are calibrated to the **`N=296` (`v8`, `45` creators)** empirical baseline and pass all 4 Pre-Flight Viral Gates (`100/100`).
+> **Copy-Pasteable Zero-to-Rendered Playbooks:** Every command below uses **Windows PowerShell 5.1** syntax (`;` chaining; on macOS/Linux replace `\` with `/` and `NUL` with `/dev/null`). All examples are calibrated to the **`N=319` (`v9`, `50` distinct creators)** empirical baseline and pass all 4 Pre-Flight Viral Gates (`100/100`).
 
 ---
 
@@ -9,7 +9,7 @@
 **Goal:** Produce a high-retention `tool-replace` Short showing how one free browser AI workflow replaces three paid productivity subscriptions, using **calm ducked BGM** (`bgm_volume: 0.22`) and **burned-in phrase captions**.
 
 ### Step 1 — Score the Idea (`scripts/idea_scorer.py`)
-Verify the topic hits a Tier-1 Suite 5 organic cluster (`free_tool_hack`: `3.79x` median, `77.4%` viral hit rate), `<= 16`-word hook, concrete Frame-0 proof, and zero dev jargon:
+Verify the topic hits a Tier-1 Suite 5 organic cluster (`free_tool_hack`: `4.04x` median, `79.4%` viral hit rate), `<= 16`-word hook, concrete Frame-0 proof, and zero dev jargon:
 
 ```powershell
 python scripts/idea_scorer.py `
@@ -65,7 +65,7 @@ python scripts/prosody_check.py work/short_meeting_app/voice.wav `
 If dead air `> 600 ms` is detected, auto-trim during alignment (`npm run align -- --face=examples/face.mp4 --trim-silence`).
 
 ### Step 5 — Generate the Jump-Cut & `1.15×` Punch-In Plan (`--json`)
-Analyze your aligned `audio_timing.json` (or `.srt`) to flag any remaining dead air `> 600 ms`, confirm `>= 2` hook cuts in `0–5 s` (`+18.7 pp` Short lift), and emit `1.0× -> 1.15×` punch-in triggers on `300–600 ms` dramatic beats:
+Analyze your aligned `audio_timing.json` (or `.srt`) to flag any remaining dead air `> 600 ms`, confirm `>= 2` hook cuts in `0–5 s` (`+17.2 pp` Short lift), and emit `1.0× -> 1.15×` punch-in triggers on `300–600 ms` dramatic beats (rendered live via `punchInSpringScale` across talking-head layers):
 
 ```powershell
 python scripts/cut_planner.py `
@@ -93,10 +93,10 @@ Verify: `max_volume <= -0.1 dB`, `1080×1920` @ `30 fps`, crisp Frame-0 visual p
 
 ## Walkthrough B — 10-Minute General-AI Long-Form Tutorial (`16:9`, `1920×1080`)
 
-**Goal:** Produce a single-system `deep-tutorial-16x9` walkthrough with **pure dry voice (`bgm: none`, `bgm_volume: 0.0` — used by `76.5%` of GA Longs)**, **zero burned-in spoken captions (`captions: none` — `91.8%` of Longs)**, and **bimodal visual cadence** (`1.7–4.5 cuts/10s` in `0–60 s` intro [`1.48×` intro-to-body ratio, `17/25 = 68.0%` paired!] transitioning to calm `1.1–2.0 cuts/10s` body walkthroughs, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`).
+**Goal:** Produce a single-system `deep-tutorial-16x9` walkthrough with **pure dry voice (`bgm: none`, `bgm_volume: 0.0` — used by `77.6%` of GA Longs)**, **zero burned-in spoken captions (`captions: none` — `92.1%` of Longs)**, and **bimodal visual cadence** (`1.7–4.5 cuts/10s` in `0–60 s` intro [`1.48×` intro-to-body ratio, `19/27 = 70.4%` paired!] transitioning to calm `1.1–2.0 cuts/10s` body walkthroughs, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`).
 
 ### Step 1 — Score the Long-Form Concept (`--format long`)
-Anchor on a Tier-1 organic cluster (`free_tool_hack` `3.79x`, `prompt_trick` `3.61x`, `ai_comparison` `3.60x`, or `human_story_contrarian` `3.47x`) with a concrete `0–10 s` finished-system preview:
+Anchor on a Tier-1 organic cluster (`free_tool_hack` `4.04x`, `ai_comparison` `3.60x`, `prompt_trick` `3.59x`, `plain_english_ai_news` `3.09x`, or `human_story_contrarian` `3.08x`) with a concrete `0–10 s` finished-system preview:
 
 ```powershell
 python scripts/idea_scorer.py `
@@ -129,7 +129,7 @@ python scripts/preflight_audit.py work/long_weekly_system/script.md --strict
 ```
 
 ### Step 4 — Audit Long-Form Voice Prosody & Bimodal Pacing (`--format long`)
-Enforce **`ASR >= 0.74`** (`14/25` paired creators tighter), **lead vocals `>= -20.0 LUFS`** (target `-15` to `-19 LUFS`; avoids `-22.4` to `-27.9 LUFS` under-mastered flops), **zero dead air `> 600 ms`**, and overall cut cadence **`>= 1.40/10s` (`avg_shot <= 7.1 s`)**:
+Enforce **`ASR >= 0.74`** (`LF04`: `95.5% >= 0.65`), **lead vocals `>= -20.0 LUFS`** (target `-15` to `-19 LUFS`; avoids `-22.4` to `-27.9 LUFS` under-mastered flops), **zero dead air `> 600 ms`**, and overall cut cadence **`>= 1.40/10s` (`avg_shot <= 7.1 s`)**:
 
 ```powershell
 python scripts/prosody_check.py work/long_weekly_system/voice.wav `

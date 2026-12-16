@@ -4,6 +4,7 @@ import {
   EDITORIAL_COLORS,
   EDITORIAL_FONTS,
   fastOpacity,
+  punchInSpringScale,
   resolveMediaSrc,
   safeVideoStartFrame,
   snappyPop,
@@ -340,6 +341,7 @@ export const PiPScreencast: React.FC<PiPScreencastProps> = ({
   const face = resolveMediaSrc(meta, undefined, meta.media.faceFile || 'face.mp4');
   const screenStart = safeVideoStartFrame(meta, screen.fileName, shot.startFrame, shot.durationFrames, fps, true);
   const faceStart = safeVideoStartFrame(meta, face.fileName, shot.startFrame, shot.durationFrames, fps, true);
+  const pipPunchScale = punchInSpringScale(shot.startFrame + frame, fps, meta.punchInMarkers);
   const ringPulse = 1 + Math.sin(frame * 0.3) * 0.08;
 
   return (
@@ -421,7 +423,12 @@ export const PiPScreencast: React.FC<PiPScreencastProps> = ({
               muted
               startFrom={screenStart}
               delayRenderTimeoutInMilliseconds={120000}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transform: pipPunchScale !== 1.0 ? `scale(${pipPunchScale})` : undefined,
+              }}
             />
           ) : (
             <WorkspaceMockup16x9 mockup={mockup} chapterTitle={chapterTitle || 'Workspace Preview'} frame={frame} />
@@ -475,7 +482,12 @@ export const PiPScreencast: React.FC<PiPScreencastProps> = ({
               muted
               startFrom={faceStart}
               delayRenderTimeoutInMilliseconds={120000}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transform: pipPunchScale !== 1.0 ? `scale(${pipPunchScale})` : undefined,
+              }}
             />
           ) : (
             <div

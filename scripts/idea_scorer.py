@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, N=296 / n=270 organic).
+General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, N=319 / n=293 organic across 50 creators).
 
 Scores candidate video ideas against:
   - Verified Suite 5 organic topic-cluster performance multipliers (paid-ad outliers excluded)
@@ -22,21 +22,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# Suite 5 verified organic general-AI topic-cluster multipliers (N=296 corpus, n=270 organic, paid-ad outliers excluded)
+# Suite 5 verified organic general-AI topic-cluster multipliers (N=319 corpus / 50 creators, n=293 organic, paid-ad outliers excluded)
 CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
     "free_tool_hack": {
-        "multiplier": 3.79,
-        "viral_rate_pct": 77.4,
+        "multiplier": 4.04,
+        "viral_rate_pct": 79.4,
         "base_score": 32,
         "recommended_preset": "tool-replace",
-        "note": "Tier-1 #1 organic multiplier & win rate (3.79x, 77.4% viral); pair with live browser demo + pinned/keyword CTA.",
-    },
-    "prompt_trick": {
-        "multiplier": 3.61,
-        "viral_rate_pct": 68.2,
-        "base_score": 31,
-        "recommended_preset": "rapid-tips",
-        "note": "Tier-1 evergreen multiplier (3.61x, 68.2% viral); show clear before/after output on screen.",
+        "note": "Tier-1 #1 organic multiplier & win rate (4.04x, 79.4% viral); pair with live browser demo + pinned/keyword CTA.",
     },
     "ai_comparison": {
         "multiplier": 3.60,
@@ -45,33 +38,40 @@ CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
         "recommended_preset": "tool-replace",
         "note": "Tier-1 high-certainty comparison (3.60x, 70.0% viral); run a real side-by-side live task test.",
     },
-    "human_story_contrarian": {
-        "multiplier": 3.47,
-        "viral_rate_pct": 58.3,
-        "base_score": 30,
-        "recommended_preset": "contrarian-story",
-        "note": "Tier-1 validated contrarian/human-stakes tier (3.47x med, 58.3% viral across 10 creators); lead with split-screen + none CTA.",
+    "prompt_trick": {
+        "multiplier": 3.59,
+        "viral_rate_pct": 68.0,
+        "base_score": 31,
+        "recommended_preset": "rapid-tips",
+        "note": "Tier-1 evergreen multiplier (3.59x, 68.0% viral); show clear before/after output on screen.",
     },
     "plain_english_ai_news": {
-        "multiplier": 3.03,
-        "viral_rate_pct": 50.8,
-        "base_score": 29,
+        "multiplier": 3.09,
+        "viral_rate_pct": 52.9,
+        "base_score": 30,
         "recommended_preset": "concept-simplifier",
-        "note": "High-upside plain-English news tier (3.03x med, 50.8% viral); rescue with an everyday analogy on white canvas.",
+        "note": "High-upside plain-English news tier (3.09x med, 52.9% viral); rescue with an everyday analogy on white canvas.",
+    },
+    "human_story_contrarian": {
+        "multiplier": 3.08,
+        "viral_rate_pct": 54.8,
+        "base_score": 30,
+        "recommended_preset": "contrarian-story",
+        "note": "Tier-1 validated contrarian/human-stakes tier (3.08x med, 54.8% viral across 15 creators); lead with split-screen + none CTA.",
     },
     "non_coder_workflow": {
-        "multiplier": 1.06,
-        "viral_rate_pct": 46.0,
+        "multiplier": 1.03,
+        "viral_rate_pct": 45.1,
         "base_score": 22,
         "recommended_preset": "workflow-walkthrough",
-        "note": "Execution-sensitive workflow tier (1.06x med, 46.0% viral); show finished result at Frame 0 + crisp steps.",
+        "note": "Execution-sensitive workflow tier (1.03x med, 45.1% viral); show finished result at Frame 0 + crisp steps.",
     },
     "everyday_productivity": {
-        "multiplier": 1.00,
-        "viral_rate_pct": 47.6,
+        "multiplier": 0.98,
+        "viral_rate_pct": 45.7,
         "base_score": 22,
         "recommended_preset": "workflow-walkthrough",
-        "note": "Everyday utility tier (1.00x med, 47.6% viral); quantify exact time saved at Frame 0 with concrete proof.",
+        "note": "Everyday utility tier (0.98x med, 45.7% viral); quantify exact time saved at Frame 0 with concrete proof.",
     },
     "promo_event": {
         "multiplier": 0.81,

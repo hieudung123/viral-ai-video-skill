@@ -4,7 +4,7 @@ description: >-
   Advisor-first topic strategist, 4-Gate viral pre-flight & prosody auditor,
   and modular 6-preset Remotion production library for general-audience AI
   Short-Form (9:16) and Long-Form (16:9) videos. Evaluates raw AI topics
-  against an N=296 verified empirical corpus (45 creators), scores ideas, enforces the
+  against an N=319 verified empirical corpus (50 distinct creators), scores ideas, enforces the
   4-Gate Viral Filter and voice prosody standards, and renders Remotion
   scripts with offline alignment and visual/audio QA verification.
 ---
@@ -19,13 +19,13 @@ Use this skill whenever the user brings an AI topic, tool, workflow, article, or
 
 ## Progressive Disclosure References
 
-Load only the reference file needed for the active step (**`N=296` `v8`**: `211` Shorts + `85` Longs across **`45` creators**; `272` GA [`191`S + `81`L] + `24` DS; Suites 1–5):
+Load only the reference file needed for the active step (**`N=319` `v9`**: `230` Shorts + `89` Longs across **`50` distinct creators**; `295` GA [`210`S + `85`L] + `24` DS; Suites 1–5):
 
 | Phase | Reference | What It Covers |
 |---|---|---|
-| Idea & Clusters | [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) | 6 general-AI pillars, Suite 5 organic multipliers (`n=270`, `0` caveats), plain-English filter |
+| Idea & Clusters | [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) | 6 general-AI pillars, Suite 5 organic multipliers (`n=293`, `0` caveats), plain-English filter |
 | Hook Templates | [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) | 36 anonymized fill-in-the-blank general-AI hook templates (`<= 16w`, Frame-0 receipts) |
-| Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`91.01%`), Suite 4 (`90.56%`), Suite 4b (`25` paired Longs) |
+| Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`91.10%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, CTA) |
 | Voice & Pacing | [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) | WPM bands, pause taxonomy (`> 600 ms` ban), bimodal Long cadence (`1.48×`), LUFS, ducking |
@@ -41,8 +41,8 @@ Load only the reference file needed for the active step (**`N=296` `v8`**: `211`
 Evaluate the user's topic across 5 axes:
 1. **Plain-English Clarity:** Translate developer jargon (`RAG`, `LoRA`, `CUDA`, `MCP`, `Docker`, `API key`) into everyday user outcomes (hours saved, subscriptions replaced, concrete output).
 2. **Frame-0 Visual Proof Receipt:** Specify tangible proof at `0:00–0:03` (Shorts) or `0:00–0:10` (Longs)—live browser demo, before/after output, comparison, or primary headline.
-3. **Format Fit:** `9:16` Short (`42–60 s`) for single-payoff tools, tips, myths, or analogies; `16:9` Long-Form (`10–22 min`, `43%–73%` screen-demo share, bimodal `1.7–4.5/10s` intro [`1.48×` ratio, `17/25 = 68.0%` paired!] -> `1.1–2.0/10s` body, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`, `35%–70%` macro re-hook) for single-system workflows.
-4. **Topic Cluster Routing (`Suite 5`, `n=270` organic, `0` caveats):** `free_tool_hack` (`3.79x`, `77.4%` viral), `prompt_trick` (`3.61x`, `68.2%`), `ai_comparison` (`3.60x`, `70.0%`), `human_story_contrarian` (`3.47x`, `58.3%` across `10` creators), `plain_english_ai_news` (`3.03x`, `50.8%` — analogy rescue), `non_coder_workflow` (`1.06x`), `everyday_productivity` (`1.00x`), or `promo_event` (`0.81x`, `0/6 = 0.0%` — reframe/reject).
+3. **Format Fit:** `9:16` Short (`42–60 s`) for single-payoff tools, tips, myths, or analogies; `16:9` Long-Form (`10–22 min`, `43%–73%` screen-demo share, bimodal `1.7–4.5/10s` intro [`1.48×` ratio, `19/27 = 70.4%` paired!] -> `1.1–2.0/10s` body, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`, `35%–70%` macro re-hook) for single-system workflows.
+4. **Topic Cluster Routing (`Suite 5`, `n=293` organic, `0` caveats):** `free_tool_hack` (`4.04x`, `79.4%` viral), `ai_comparison` (`3.60x`, `70.0%`), `prompt_trick` (`3.59x`, `68.0%`), `plain_english_ai_news` (`3.09x`, `52.9%` — analogy rescue), `human_story_contrarian` (`3.08x`, `54.8%` across `15` creators), `non_coder_workflow` (`1.03x`), `everyday_productivity` (`0.98x`), or `promo_event` (`0.81x`, `0/6 = 0.0%` — reframe/reject).
 5. **Deterministic Score Check:** Run `scripts/idea_scorer.py` (`--min-score 75` for `GREENLIGHT` exit `0`):
 
 ```powershell
@@ -70,9 +70,10 @@ python scripts/preflight_audit.py path/to/script.md --strict
 python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
+python scripts/batch_audit.py --scripts-dir library/examples --strict
 ```
 
-Hard gates enforced: **`V01`** Pure Dry Voice (`bgm: none` / `bgm_volume: 0.0` — `70/112 = 62.5%` viral GA Shorts & `62/81 = 76.5%` GA Longs) OR Calm BGM (`bgm_volume <= 0.30` / `<= -28 dBFS`), **`V02`** Zero Generic Follow/Subscribe Outro (`none` | `pinned-comment` | `comment-keyword`), **`V03`** Immediate Visual Proof + Opening Rhythm (`111/112 = 99.1%` viral speech `<= 500 ms`; `>= 2` cuts in `0–5 s` lifts hits `+18.7 pp` Shorts / `+13.0 pp` Longs), **`V04`** Editorial Clarity & Primary Proof (`>= 24%` proof runtime, `0` promo dumps). Enforce `0` dead air `> 600 ms`, true peak `<= -0.1 dBFS`, static mix **`vocal_over_bgm_delta_db >= +10.0 dB`**, dynamic pause-to-speech ducking **`bgm_ducking_delta_db >= +0.7 dB`** (`+0.69` V vs `+0.44` B), and Long-Form bimodal cadence (`1.7–4.5/10s` intro [`1.48×` ratio, `17/25 = 68.0%` paired] -> `1.1–2.0/10s` body, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`, `78/85 = 91.8%` caption-free).
+Hard gates enforced: **`V01`** Pure Dry Voice (`bgm: none` / `bgm_volume: 0.0` — `80/123 = 65.0%` viral GA Shorts & `66/85 = 77.6%` GA Longs) OR Calm BGM (`bgm_volume <= 0.30` / `<= -28 dBFS`), **`V02`** Zero Generic Follow/Subscribe Outro (`none` | `pinned-comment` | `comment-keyword`), **`V03`** Immediate Visual Proof + Opening Rhythm (`121/123 = 98.4%` viral speech `<= 500 ms`; `>= 2` cuts in `0–5 s` lifts hits `+17.2 pp` Shorts / `+14.8 pp` Longs), **`V04`** Editorial Clarity & Primary Proof (`>= 24%` proof runtime, `0` promo dumps). Enforce `0` dead air `> 600 ms`, true peak `<= -0.1 dBFS`, static mix **`vocal_over_bgm_delta_db >= +10.0 dB`**, dynamic pause-to-speech ducking **`bgm_ducking_delta_db >= +0.7 dB`** (`+0.69` V vs `+0.44` B), and Long-Form bimodal cadence (`1.7–4.5/10s` intro [`1.48×` ratio, `19/27 = 70.4%` paired] -> `1.1–2.0/10s` body, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`, `82/89 = 92.1%` caption-free).
 
 ### Step 4 — Align, Render & Verify QA Demos in `library/`
 
