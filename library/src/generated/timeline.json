@@ -1,31 +1,31 @@
 {
   "meta": {
-    "title": "Replace 3 Paid Apps With 1 Free Browser AI Workflow",
+    "title": "Turn Any Long PDF Into a Study Sheet in 60 Seconds",
     "theme": "light-editorial",
-    "preset": "tool-replace",
+    "preset": "workflow-walkthrough",
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "totalFrames": 1029,
-    "durationSec": 34.29,
+    "totalFrames": 954,
+    "durationSec": 31.81,
     "voiceStartFrame": 0,
     "bgmStartFrame": 0,
-    "voiceDurationSec": null,
-    "totalWords": 98,
-    "effectiveWpm": 171.5,
+    "voiceDurationSec": 31.81,
+    "totalWords": 104,
+    "effectiveWpm": 196.2,
     "totalCuts": 7,
-    "cutsPer10s": 2.04,
-    "cutsFirst5s": 2,
-    "minShotSec": 1.77,
-    "medianShotSec": 4.37,
+    "cutsPer10s": 2.2,
+    "cutsFirst5s": 3,
+    "minShotSec": 1.17,
+    "medianShotSec": 4.65,
     "sub1sCuts": 0,
     "beatSharesPct": {
-      "HOOK": 18.5,
-      "PROOF": 61.2,
-      "CTA": 20.3
+      "HOOK": 15.2,
+      "PROOF": 69.5,
+      "CTA": 15.3
     },
-    "ctaMode": "pinned-comment",
-    "timingSource": "wpm_proportional",
+    "ctaMode": "comment-keyword",
+    "timingSource": "audio_timing.json",
     "captionSource": "auto_chunks",
     "faceObjectPosition": {
       "split": "center 30%",
@@ -34,18 +34,24 @@
     },
     "volumes": {
       "voice": 1,
-      "bgm": 0.22,
-      "sfx": 0.35
+      "bgm": 0.21,
+      "sfx": 0.34
     },
     "media": {
-      "voice": null,
-      "bgm": null,
+      "voice": "media/voice.wav",
+      "bgm": "media/bgm.wav",
       "face": null,
       "screen": null,
       "faceFile": "face.mp4",
       "screenFile": "screen.mp4",
-      "available": {},
-      "durationsSec": {},
+      "available": {
+        "voice.wav": "media/voice.wav",
+        "bgm.wav": "media/bgm.wav"
+      },
+      "durationsSec": {
+        "voice.wav": 31.81,
+        "bgm.wav": 33.81
+      },
       "sfxAvailable": [
         "click",
         "ding",
@@ -60,491 +66,479 @@
   },
   "shots": [
     {
-      "id": "S01",
+      "id": "W01",
       "index": 0,
       "beat": "HOOK",
       "type": "SPLIT",
       "props": {
-        "id": "S01",
-        "kicker": "FREE WORKFLOW",
-        "headline": "Cancel 3 Paid Apps Today",
-        "rows": "Paid Transcriber;Paid Note Sorter;Paid Slide Formatter",
-        "rowsTitle": "MONTHLY APPS REPLACED ($60/MO)",
-        "rowTag": "$20/MO",
+        "id": "W01",
+        "kicker": "60-SECOND WORKFLOW",
+        "headline": "Stop Reading 40-Page PDFs Line By Line",
+        "rows": "45 min highlighting pages;20 min typing bullet notes;15 min making quiz cards",
+        "rowsTitle": "THE OLD MANUAL ROUTINE",
         "duration_s": 1.8,
         "sfx": "pop"
       },
-      "narration": "Stop paying sixty dollars a month.",
-      "wordCount": 6,
+      "narration": "Stop reading long PDFs manually.",
+      "wordCount": 5,
       "startFrame": 0,
-      "endFrame": 63,
-      "durationFrames": 63,
+      "endFrame": 64,
+      "durationFrames": 64,
       "startSec": 0,
-      "endSec": 2.1,
+      "endSec": 2.13,
       "captionZone": "seam"
     },
     {
-      "id": "S02",
+      "id": "W02",
       "index": 1,
       "beat": "HOOK",
       "type": "HIGHLIGHT_SWEEP",
       "props": {
-        "id": "S02",
-        "source": "MONTHLY SAVINGS",
-        "headline": "One free browser workflow replaces your transcriber, note sorter, and slide formatter.",
-        "highlight": "replaces your transcriber, note sorter, and slide formatter",
-        "accent": "#FDE68A",
-        "duration_s": 2,
+        "id": "W02",
+        "source": "3-STEP AI WORKFLOW",
+        "headline": "Turn any report or textbook chapter into a clean 1-page study sheet in sixty seconds.",
+        "highlight": "clean 1-page study sheet in sixty seconds",
+        "accent": "#A7F3D0",
+        "duration_s": 1.8,
         "sfx": "highlight"
       },
-      "narration": "One free browser workflow replaces all three.",
-      "wordCount": 7,
-      "startFrame": 63,
-      "endFrame": 137,
-      "durationFrames": 74,
-      "startSec": 2.1,
-      "endSec": 4.57,
+      "narration": "Build a study sheet fast.",
+      "wordCount": 5,
+      "startFrame": 64,
+      "endFrame": 110,
+      "durationFrames": 46,
+      "startSec": 2.13,
+      "endSec": 3.67,
       "captionZone": "ui"
     },
     {
-      "id": "S03",
+      "id": "W03",
       "index": 2,
       "beat": "HOOK",
       "type": "SCREEN",
       "props": {
-        "id": "S03",
-        "mockup": "tabs",
-        "title": "Zero Install Setup",
-        "url": "notes.workspace.local/start",
-        "callout": "Runs in any tab",
+        "id": "W03",
+        "mockup": "pdf-drop",
+        "title": "Step 1: Drop Your PDF",
+        "url": "study.workspace.local/import",
+        "callout": "Step 1 of 3",
         "duration_s": 2,
         "sfx": "click"
       },
-      "narration": "Here is the two-minute setup.",
-      "wordCount": 5,
-      "startFrame": 137,
-      "endFrame": 190,
-      "durationFrames": 53,
-      "startSec": 4.57,
-      "endSec": 6.33,
+      "narration": "Drop your file here.",
+      "wordCount": 4,
+      "startFrame": 110,
+      "endFrame": 145,
+      "durationFrames": 35,
+      "startSec": 3.67,
+      "endSec": 4.83,
       "captionZone": "ui"
     },
     {
-      "id": "S04",
+      "id": "W04",
       "index": 3,
       "beat": "PROOF",
       "type": "SCREEN",
       "props": {
-        "id": "S04",
-        "mockup": "upload",
-        "title": "Step 1: Drop Any Voice Note",
-        "url": "notes.workspace.local/upload",
-        "callout": "Zero signup wall",
-        "sfx": "click"
+        "id": "W04",
+        "mockup": "outline-extract",
+        "title": "Step 2: Plain-English Outline",
+        "url": "study.workspace.local/outline",
+        "callout": "Step 2 of 3",
+        "sfx": "slide"
       },
-      "narration": "First, drop any messy meeting recording or voice memo straight into your browser workspace.",
-      "wordCount": 14,
-      "startFrame": 190,
+      "narration": "Step two: run the structured outline prompt so every section becomes three plain-English takeaways with exact page numbers.",
+      "wordCount": 18,
+      "startFrame": 145,
       "endFrame": 337,
-      "durationFrames": 147,
-      "startSec": 6.33,
+      "durationFrames": 192,
+      "startSec": 4.83,
       "endSec": 11.23,
       "captionZone": "ui"
     },
     {
-      "id": "S05",
+      "id": "W05",
       "index": 4,
       "beat": "PROOF",
-      "type": "PROOF_CARD",
+      "type": "HIGHLIGHT_SWEEP",
       "props": {
-        "id": "S05",
-        "kicker": "SPEED TEST",
-        "metric": "18 sec",
-        "title": "Full 15-minute meeting turned into clean action items",
-        "bar1Label": "MANUAL MEETING NOTES",
-        "bar1Val": "~25 MIN",
-        "bar2Label": "FREE BROWSER WORKFLOW",
-        "bar2Val": "18 SEC",
-        "subtitle": "Tested on a standard laptop with zero paid plugins.",
+        "id": "W05",
+        "source": "THE HIDDEN STEP",
+        "headline": "Always ask for 5 self-test questions so you actually remember what you read.",
+        "highlight": "5 self-test questions",
+        "accent": "#BAE6FD",
         "sfx": "pop"
       },
-      "narration": "In eighteen seconds, it extracts every decision, deadline, and owner without a single manual edit.",
-      "wordCount": 15,
+      "narration": "Here is the hidden step most people skip: generate five quick self-test questions right under the summary.",
+      "wordCount": 17,
       "startFrame": 337,
-      "endFrame": 495,
-      "durationFrames": 158,
+      "endFrame": 489,
+      "durationFrames": 152,
       "startSec": 11.23,
-      "endSec": 16.5,
+      "endSec": 16.3,
       "captionZone": "ui"
     },
     {
-      "id": "S06",
+      "id": "W06",
       "index": 5,
       "beat": "PROOF",
       "type": "SCREEN",
       "props": {
-        "id": "S06",
-        "mockup": "summary",
-        "title": "Step 2: One-Click Summary Card",
-        "url": "notes.workspace.local/cards",
-        "callout": "Plain-English output",
-        "sfx": "slide"
+        "id": "W06",
+        "mockup": "flashcard-export",
+        "title": "Step 3: 1-Click Study Sheet",
+        "url": "study.workspace.local/export",
+        "callout": "Step 3 of 3",
+        "sfx": "click"
       },
-      "narration": "Next, click the summary card button to turn those raw bullets into a crisp one-page brief you can email immediately.",
-      "wordCount": 20,
-      "startFrame": 495,
-      "endFrame": 705,
-      "durationFrames": 210,
-      "startSec": 16.5,
-      "endSec": 23.5,
+      "narration": "Step three: export the clean one-page study sheet and quiz cards to print or review on your phone before class or meetings.",
+      "wordCount": 22,
+      "startFrame": 489,
+      "endFrame": 675,
+      "durationFrames": 186,
+      "startSec": 16.3,
+      "endSec": 22.5,
       "captionZone": "ui"
     },
     {
-      "id": "S07",
+      "id": "W07",
       "index": 6,
       "beat": "PROOF",
-      "type": "HIGHLIGHT_SWEEP",
+      "type": "PROOF_CARD",
       "props": {
-        "id": "S07",
-        "source": "REAL RESULT",
-        "headline": "Save 4 hours every week without learning a single line of code.",
-        "highlight": "Save 4 hours every week",
-        "accent": "#A7F3D0",
-        "sfx": "highlight"
+        "id": "W07",
+        "kicker": "TIME SAVED",
+        "metric": "58 sec",
+        "title": "40-page report distilled into 1 page + 5 quiz cards",
+        "subtitle": "Tested on a real policy report with zero paid subscriptions.",
+        "sfx": "pop"
       },
-      "narration": "No complex settings, no monthly subscription creep, and zero coding required.",
-      "wordCount": 11,
-      "startFrame": 705,
-      "endFrame": 820,
-      "durationFrames": 115,
-      "startSec": 23.5,
-      "endSec": 27.33,
+      "narration": "Fifty-eight seconds from raw forty-page file to a finished study sheet you can review anywhere.",
+      "wordCount": 15,
+      "startFrame": 675,
+      "endFrame": 808,
+      "durationFrames": 133,
+      "startSec": 22.5,
+      "endSec": 26.93,
       "captionZone": "ui"
     },
     {
-      "id": "S08",
+      "id": "W08",
       "index": 7,
       "beat": "CTA",
       "type": "END_LOOP",
       "props": {
-        "id": "S08",
-        "ctaMode": "pinned-comment",
-        "headline": "Full free checklist is in the pinned comment",
-        "subtext": "Bookmark this workflow before your next renewal date.",
-        "items": "1. Drop any meeting recording in browser;2. Auto-extract decisions & owners in 18s;3. Export your 1-page summary brief free",
+        "id": "W08",
+        "ctaMode": "comment-keyword",
+        "headline": "Comment SHEET for the exact 3-step prompt",
+        "subtext": "Save this walkthrough for your next long report or exam.",
+        "items": "1. Drop any PDF into browser inbox;2. Extract 3 takeaways + page numbers;3. Auto-generate 5 self-test quiz cards",
         "sfx": "ding"
       },
-      "narration": "I put the exact free workflow checklist in the pinned comment so you can test it on your next meeting.",
-      "wordCount": 20,
-      "startFrame": 820,
-      "endFrame": 1029,
-      "durationFrames": 209,
-      "startSec": 27.33,
-      "endSec": 34.3,
+      "narration": "Comment the word SHEET below and I will send you the exact three-step prompt template to reuse anytime.",
+      "wordCount": 18,
+      "startFrame": 808,
+      "endFrame": 954,
+      "durationFrames": 146,
+      "startSec": 26.93,
+      "endSec": 31.8,
       "captionZone": "ui"
     }
   ],
   "captions": [
     {
-      "text": "Stop paying sixty",
+      "text": "Stop reading long",
       "startFrame": 0,
-      "endFrame": 32,
+      "endFrame": 38,
       "zone": "seam",
-      "shotId": "S01"
+      "shotId": "W01"
     },
     {
-      "text": "dollars a month.",
-      "startFrame": 32,
-      "endFrame": 63,
+      "text": "PDFs manually.",
+      "startFrame": 38,
+      "endFrame": 64,
       "zone": "seam",
-      "shotId": "S01"
+      "shotId": "W01"
     },
     {
-      "text": "One free browser",
-      "startFrame": 63,
-      "endFrame": 95,
+      "text": "Build a study",
+      "startFrame": 64,
+      "endFrame": 92,
       "zone": "ui",
-      "shotId": "S02"
+      "shotId": "W02"
     },
     {
-      "text": "workflow replaces",
-      "startFrame": 95,
-      "endFrame": 116,
+      "text": "sheet fast.",
+      "startFrame": 92,
+      "endFrame": 110,
       "zone": "ui",
-      "shotId": "S02"
+      "shotId": "W02"
     },
     {
-      "text": "all three.",
-      "startFrame": 116,
-      "endFrame": 137,
+      "text": "Drop your",
+      "startFrame": 110,
+      "endFrame": 128,
       "zone": "ui",
-      "shotId": "S02"
+      "shotId": "W03"
+    },
+    {
+      "text": "file here.",
+      "startFrame": 128,
+      "endFrame": 145,
+      "zone": "ui",
+      "shotId": "W03"
+    },
+    {
+      "text": "Step two:",
+      "startFrame": 145,
+      "endFrame": 166,
+      "zone": "ui",
+      "shotId": "W04"
+    },
+    {
+      "text": "run the",
+      "startFrame": 166,
+      "endFrame": 187,
+      "zone": "ui",
+      "shotId": "W04"
+    },
+    {
+      "text": "structured outline",
+      "startFrame": 187,
+      "endFrame": 208,
+      "zone": "ui",
+      "shotId": "W04"
+    },
+    {
+      "text": "prompt so every",
+      "startFrame": 208,
+      "endFrame": 240,
+      "zone": "ui",
+      "shotId": "W04"
+    },
+    {
+      "text": "section becomes",
+      "startFrame": 240,
+      "endFrame": 261,
+      "zone": "ui",
+      "shotId": "W04"
+    },
+    {
+      "text": "three plain-English",
+      "startFrame": 261,
+      "endFrame": 282,
+      "zone": "ui",
+      "shotId": "W04"
+    },
+    {
+      "text": "takeaways with",
+      "startFrame": 282,
+      "endFrame": 303,
+      "zone": "ui",
+      "shotId": "W04"
+    },
+    {
+      "text": "exact page numbers.",
+      "startFrame": 303,
+      "endFrame": 337,
+      "zone": "ui",
+      "shotId": "W04"
     },
     {
       "text": "Here is the",
-      "startFrame": 137,
-      "endFrame": 169,
-      "zone": "ui",
-      "shotId": "S03"
-    },
-    {
-      "text": "two-minute setup.",
-      "startFrame": 169,
-      "endFrame": 190,
-      "zone": "ui",
-      "shotId": "S03"
-    },
-    {
-      "text": "First,",
-      "startFrame": 190,
-      "endFrame": 201,
-      "zone": "ui",
-      "shotId": "S04"
-    },
-    {
-      "text": "drop any messy",
-      "startFrame": 201,
-      "endFrame": 233,
-      "zone": "ui",
-      "shotId": "S04"
-    },
-    {
-      "text": "meeting recording",
-      "startFrame": 233,
-      "endFrame": 254,
-      "zone": "ui",
-      "shotId": "S04"
-    },
-    {
-      "text": "or voice memo",
-      "startFrame": 254,
-      "endFrame": 286,
-      "zone": "ui",
-      "shotId": "S04"
-    },
-    {
-      "text": "straight into",
-      "startFrame": 286,
-      "endFrame": 307,
-      "zone": "ui",
-      "shotId": "S04"
-    },
-    {
-      "text": "your browser workspace.",
-      "startFrame": 307,
-      "endFrame": 337,
-      "zone": "ui",
-      "shotId": "S04"
-    },
-    {
-      "text": "In eighteen",
       "startFrame": 337,
-      "endFrame": 358,
+      "endFrame": 364,
       "zone": "ui",
-      "shotId": "S05"
+      "shotId": "W05"
     },
     {
-      "text": "seconds,",
-      "startFrame": 358,
-      "endFrame": 369,
+      "text": "hidden step most",
+      "startFrame": 364,
+      "endFrame": 391,
       "zone": "ui",
-      "shotId": "S05"
+      "shotId": "W05"
     },
     {
-      "text": "it extracts every",
-      "startFrame": 369,
-      "endFrame": 401,
+      "text": "people skip:",
+      "startFrame": 391,
+      "endFrame": 409,
       "zone": "ui",
-      "shotId": "S05"
+      "shotId": "W05"
     },
     {
-      "text": "decision,",
-      "startFrame": 401,
-      "endFrame": 412,
+      "text": "generate five",
+      "startFrame": 409,
+      "endFrame": 427,
       "zone": "ui",
-      "shotId": "S05"
+      "shotId": "W05"
     },
     {
-      "text": "deadline,",
-      "startFrame": 412,
-      "endFrame": 423,
+      "text": "quick self-test",
+      "startFrame": 427,
+      "endFrame": 445,
       "zone": "ui",
-      "shotId": "S05"
+      "shotId": "W05"
     },
     {
-      "text": "and owner without",
-      "startFrame": 423,
-      "endFrame": 455,
+      "text": "questions right",
+      "startFrame": 445,
+      "endFrame": 463,
       "zone": "ui",
-      "shotId": "S05"
+      "shotId": "W05"
     },
     {
-      "text": "a single",
-      "startFrame": 455,
-      "endFrame": 476,
+      "text": "under the summary.",
+      "startFrame": 463,
+      "endFrame": 489,
       "zone": "ui",
-      "shotId": "S05"
+      "shotId": "W05"
     },
     {
-      "text": "manual edit.",
-      "startFrame": 476,
-      "endFrame": 495,
+      "text": "Step three:",
+      "startFrame": 489,
+      "endFrame": 506,
       "zone": "ui",
-      "shotId": "S05"
+      "shotId": "W06"
     },
     {
-      "text": "Next, click the",
-      "startFrame": 495,
-      "endFrame": 527,
+      "text": "export the clean",
+      "startFrame": 506,
+      "endFrame": 531,
       "zone": "ui",
-      "shotId": "S06"
+      "shotId": "W06"
     },
     {
-      "text": "summary card",
-      "startFrame": 527,
+      "text": "one-page study",
+      "startFrame": 531,
       "endFrame": 548,
       "zone": "ui",
-      "shotId": "S06"
+      "shotId": "W06"
     },
     {
-      "text": "button to turn",
+      "text": "sheet and quiz",
       "startFrame": 548,
-      "endFrame": 580,
+      "endFrame": 573,
       "zone": "ui",
-      "shotId": "S06"
+      "shotId": "W06"
     },
     {
-      "text": "those raw bullets",
-      "startFrame": 580,
-      "endFrame": 612,
+      "text": "cards to print",
+      "startFrame": 573,
+      "endFrame": 598,
       "zone": "ui",
-      "shotId": "S06"
+      "shotId": "W06"
     },
     {
-      "text": "into a crisp",
-      "startFrame": 612,
-      "endFrame": 644,
+      "text": "or review on",
+      "startFrame": 598,
+      "endFrame": 623,
       "zone": "ui",
-      "shotId": "S06"
+      "shotId": "W06"
     },
     {
-      "text": "one-page brief",
-      "startFrame": 644,
-      "endFrame": 665,
+      "text": "your phone before",
+      "startFrame": 623,
+      "endFrame": 648,
       "zone": "ui",
-      "shotId": "S06"
+      "shotId": "W06"
     },
     {
-      "text": "you can",
-      "startFrame": 665,
-      "endFrame": 686,
+      "text": "class or meetings.",
+      "startFrame": 648,
+      "endFrame": 675,
       "zone": "ui",
-      "shotId": "S06"
+      "shotId": "W06"
     },
     {
-      "text": "email immediately.",
-      "startFrame": 686,
-      "endFrame": 705,
+      "text": "Fifty-eight seconds",
+      "startFrame": 675,
+      "endFrame": 693,
       "zone": "ui",
-      "shotId": "S06"
+      "shotId": "W07"
     },
     {
-      "text": "No complex",
-      "startFrame": 705,
-      "endFrame": 726,
+      "text": "from raw",
+      "startFrame": 693,
+      "endFrame": 711,
       "zone": "ui",
-      "shotId": "S07"
+      "shotId": "W07"
     },
     {
-      "text": "settings,",
-      "startFrame": 726,
-      "endFrame": 736,
+      "text": "forty-page file",
+      "startFrame": 711,
+      "endFrame": 729,
       "zone": "ui",
-      "shotId": "S07"
+      "shotId": "W07"
     },
     {
-      "text": "no monthly",
-      "startFrame": 736,
-      "endFrame": 757,
+      "text": "to a finished",
+      "startFrame": 729,
+      "endFrame": 756,
       "zone": "ui",
-      "shotId": "S07"
+      "shotId": "W07"
     },
     {
-      "text": "subscription creep,",
-      "startFrame": 757,
-      "endFrame": 778,
+      "text": "study sheet you",
+      "startFrame": 756,
+      "endFrame": 783,
       "zone": "ui",
-      "shotId": "S07"
+      "shotId": "W07"
     },
     {
-      "text": "and zero",
-      "startFrame": 778,
-      "endFrame": 799,
+      "text": "can review anywhere.",
+      "startFrame": 783,
+      "endFrame": 808,
       "zone": "ui",
-      "shotId": "S07"
+      "shotId": "W07"
     },
     {
-      "text": "coding required.",
-      "startFrame": 799,
-      "endFrame": 820,
+      "text": "Comment the word",
+      "startFrame": 808,
+      "endFrame": 832,
       "zone": "ui",
-      "shotId": "S07"
+      "shotId": "W08"
     },
     {
-      "text": "I put the",
-      "startFrame": 820,
-      "endFrame": 851,
+      "text": "SHEET below and",
+      "startFrame": 832,
+      "endFrame": 856,
       "zone": "ui",
-      "shotId": "S08"
+      "shotId": "W08"
     },
     {
-      "text": "exact free",
-      "startFrame": 851,
-      "endFrame": 872,
+      "text": "I will send",
+      "startFrame": 856,
+      "endFrame": 880,
       "zone": "ui",
-      "shotId": "S08"
+      "shotId": "W08"
     },
     {
-      "text": "workflow checklist",
-      "startFrame": 872,
-      "endFrame": 893,
+      "text": "you the exact",
+      "startFrame": 880,
+      "endFrame": 904,
       "zone": "ui",
-      "shotId": "S08"
+      "shotId": "W08"
     },
     {
-      "text": "in the pinned",
-      "startFrame": 893,
-      "endFrame": 924,
+      "text": "three-step prompt",
+      "startFrame": 904,
+      "endFrame": 920,
       "zone": "ui",
-      "shotId": "S08"
+      "shotId": "W08"
     },
     {
-      "text": "comment so you",
-      "startFrame": 924,
-      "endFrame": 955,
+      "text": "template to",
+      "startFrame": 920,
+      "endFrame": 936,
       "zone": "ui",
-      "shotId": "S08"
+      "shotId": "W08"
     },
     {
-      "text": "can test it",
-      "startFrame": 955,
-      "endFrame": 986,
+      "text": "reuse anytime.",
+      "startFrame": 936,
+      "endFrame": 954,
       "zone": "ui",
-      "shotId": "S08"
-    },
-    {
-      "text": "on your",
-      "startFrame": 986,
-      "endFrame": 1007,
-      "zone": "ui",
-      "shotId": "S08"
-    },
-    {
-      "text": "next meeting.",
-      "startFrame": 1007,
-      "endFrame": 1029,
-      "zone": "ui",
-      "shotId": "S08"
+      "shotId": "W08"
     }
   ]
 }

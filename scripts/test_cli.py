@@ -194,7 +194,7 @@ class TestIdeaScorerAndProsody(unittest.TestCase):
 
     def test_suite5_organic_cluster_ranking_and_promo_penalty(self) -> None:
         ordered_clusters = [
-            ("free_tool_hack", 3.76),
+            ("free_tool_hack", 3.63),
             ("ai_comparison", 3.73),
             ("prompt_trick", 3.61),
             ("plain_english_ai_news", 3.03),
@@ -373,6 +373,107 @@ class TestIdeaToScript(unittest.TestCase):
 
             res_missing = run_cli("idea_to_script.py", ["--bank", str(bank_path), "--id", "NO-SUCH-ID"])
             self.assertEqual(res_missing.returncode, 2)
+
+
+class TestCutPlanner(unittest.TestCase):
+    def test_cut_planner_short_timing_detects_dead_air_and_hook_cuts(self) -> None:
+        timing_doc = {
+            "duration_s": 12.0,
+            "shots": [
+                {
+                    "id": "S01",
+                    "words": [
+                        {"word": "Stop", "start_s": 0.10, "end_s": 0.50},
+                        {"word": "paying", "start_s": 0.55, "end_s": 1.10},
+                        {"word": "now", "start_s": 1.45, "end_s": 1.80},
+                        {"word": "watch", "start_s": 2.25, "end_s": 2.60},
+                        {"word": "this", "start_s": 3.05, "end_s": 3.40},
+                    ],
+                },
+                {
+                    "id": "S02",
+                    "words": [
+                        {"word": "Dead", "start_s": 4.30, "end_s": 4.70},
+                        {"word": "air", "start_s": 4.75, "end_s": 5.20},
+                        {"word": "demo", "start_s": 5.65, "end_s": 6.10},
+                    ],
+                },
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            t_path = Path(tmpdir) / "audio_timing.json"
+            t_path.write_text(json.dumps(timing_doc), encoding="utf-8")
+
+            res = run_cli("cut_planner.py", ["--timing", str(t_path), "--format", "short", "--json"])
+            self.assertEqual(res.returncode, 0, msg=res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["metrics"]["dead_air_trim_count"], 1)
+            self.assertGreaterEqual(data["metrics"]["cuts_0_5s"], 2)
+            self.assertTrue(data["metrics"]["hook_velocity_pass"])
+
+            res_strict = run_cli("cut_planner.py", ["--timing", str(t_path), "--format", "short", "--strict", "--json"])
+            self.assertEqual(res_strict.returncode, 1)
+
+    def test_cut_planner_long_srt_sustained_cadence_pass_and_body_decay_fail(self) -> None:
+        # 120s SRT: >=2 cuts in 0-5s, intro 0-60s >= 1.67/10s, AND sustained body >60s >= 1.20/10s
+        # (avg shot <= 6.9s, overall >= 1.45/10s) even without an intro/body >= 1.35x ratio!
+        def _fmt_ts(sec: float) -> str:
+            m, rem = divmod(sec, 60.0)
+            s = int(rem)
+            ms = int(round((rem - s) * 1000))
+            if ms >= 1000:
+                s += 1
+                ms -= 1000
+            return f"00:{int(m):02d}:{s:02d},{ms:03d}"
+
+        srt_lines = []
+        idx = 1
+        t = 0.10
+        for i in range(2):
+            end = t + 1.80
+            srt_lines.append(f"{idx}\n{_fmt_ts(t)} --> {_fmt_ts(end)}\nHook beat {i}\n")
+            idx += 1
+            t = end + 0.35
+        for i in range(10):
+            end = t + 5.05
+            srt_lines.append(f"{idx}\n{_fmt_ts(t)} --> {_fmt_ts(end)}\nIntro beat {i}\n")
+            idx += 1
+            t = end + 0.38
+        # 60-120s sustained body walkthrough (~9 cuts -> 1.50/10s >= 1.20/10s, 380ms pauses)
+        for i in range(10):
+            end = t + 5.60
+            srt_lines.append(f"{idx}\n{_fmt_ts(t)} --> {_fmt_ts(end)}\nBody walkthrough {i}\n")
+            idx += 1
+            t = end + 0.38
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            srt_path = Path(tmpdir) / "captions.srt"
+            srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
+
+            res = run_cli("cut_planner.py", ["--srt", str(srt_path), "--format", "long", "--strict", "--json"])
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["metrics"]["dead_air_trim_count"], 0)
+            self.assertGreaterEqual(data["metrics"]["cuts_0_5s"], 2)
+            self.assertIsNotNone(data["long_bimodal"])
+            self.assertTrue(data["long_bimodal"]["sustained_pass"])
+            self.assertGreaterEqual(data["long_bimodal"]["overall_cuts_per_10s"], 1.45)
+            self.assertGreaterEqual(data["long_bimodal"]["body_cuts_per_10s"], 1.20)
+            self.assertLessEqual(data["long_bimodal"]["avg_shot_s"], 6.9)
+
+            # Verify body-decay (<1.20/10s) fails even when intro/body ratio >= 1.35x (LF07 refuted)
+            decay_lines = list(srt_lines[:12])
+            t_d = 60.5
+            for i in range(4):
+                end = t_d + 14.0
+                decay_lines.append(f"{13 + i}\n{_fmt_ts(t_d)} --> {_fmt_ts(end)}\nSlow body {i}\n")
+                t_d = end + 0.38
+            decay_srt = Path(tmpdir) / "decay.srt"
+            decay_srt.write_text("\n".join(decay_lines), encoding="utf-8")
+            res_decay = run_cli("cut_planner.py", ["--srt", str(decay_srt), "--format", "long", "--strict", "--json"])
+            self.assertEqual(res_decay.returncode, 1)
+            decay_data = json.loads(res_decay.stdout)
+            self.assertFalse(decay_data["long_bimodal"]["sustained_pass"])
 
 
 if __name__ == "__main__":

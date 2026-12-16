@@ -1,28 +1,31 @@
 # Archetypes & Remotion Presets
 
-This reference maps the **6 general-audience video archetypes** directly to the **6 Remotion presets**, **6 bundled example scripts**, and **shot directives** implemented in `library/` (`N=182` empirical calibration: `130` Shorts across `25` creators + `52` Long-Form tutorials across `15` creators).
+This reference maps the **6 general-audience video archetypes** directly to the **6 Remotion presets**, **6 bundled example scripts**, and **shot directives** implemented in `library/` (**`N=249` `v2.3`** empirical calibration: `172` Shorts across `35` creators + `77` Long-Form tutorials across `22` creators).
 
 ---
 
 ## 1. The 6 Generalized Presets
 
-| Preset ID | Remotion Composition | Format & Resolution | Best Topic Cluster | Target Runtime | Target WPM | Captions | Default CTA Mode |
+| Preset ID | Remotion Composition | Format & Resolution | Best Topic Cluster (`Suite 5`) | Target Runtime | Target WPM | Captions | Default CTA Mode |
 |---|---|---|---|---|---|---|---|
-| `tool-replace` | `ToolReplace` | Short `9:16` (`1080×1920`) | `tool_tip_build` (`4.54x` med) | `42–54 s` | `165–185` | Sleek dark pill or pill-free (`auto`) | `pinned-comment` |
-| `workflow-walkthrough` | `WorkflowWalkthrough` | Short `9:16` (`1080×1920`) | `tool_tip_build` (`4.54x` med) | `45–58 s` | `165–185` | Sleek dark pill or pill-free (`auto`) | `comment-keyword` / `pinned-comment` |
-| `concept-simplifier` | `ConceptSimplifier` | Short `9:16` (`1080×1920`) | `model_news_breakthrough` (analogy rescue) | `48–62 s` | `165–180` | Collision-lifted pill (`auto`) | `none` |
-| `contrarian-story` | `ContrarianStory` | Short `9:16` (`1080×1920`) | `tech_drama_warning` (`2.88x` floor) / `human_story_scifi` | `50–65 s` | `170–185` | Sleek dark pill or pill-free (`auto`) | `none` |
-| `rapid-tips` | `RapidTips` | Short `9:16` (`1080×1920`) | `tool_tip_build` (3–5 tips listicle) | `40–55 s` | `165–185` | Sleek dark pill or pill-free (`auto`) | `comment-keyword` |
-| `deep-tutorial-16x9` | `DeepTutorial16x9` | Long `16:9` (`1920×1080`) | Multi-step workflow + copyable artifact | `12–21 min` *(med `13.8 m` viral)* | `175–195` | **`none` (`0` burned-in)** | `none` + description artifact |
+| `tool-replace` | `ToolReplace` | Short `9:16` (`1080×1920`) | `ai_comparison` (`3.73x`) / `free_tool_hack` (`3.63x`) | `42–60 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `pinned-comment` |
+| `workflow-walkthrough` | `WorkflowWalkthrough` | Short `9:16` (`1080×1920`) | `non_coder_workflow` / `everyday_productivity` | `45–58 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `comment-keyword` / `pinned-comment` |
+| `concept-simplifier` | `ConceptSimplifier` | Short `9:16` (`1080×1920`) | `plain_english_ai_news` (`3.03x` med, analogy rescue) | `48–62 s` | `170–190` | Collision-lifted pill (`auto`) | `none` |
+| `contrarian-story` | `ContrarianStory` | Short `9:16` (`1080×1920`) | `human_story_contrarian` (`2.88x` med) | `48–62 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `none` |
+| `rapid-tips` | `RapidTips` | Short `9:16` (`1080×1920`) | `prompt_trick` (`3.61x` med, 3–5 tips) | `40–55 s` | `170–205` | Sleek dark pill or pill-free (`auto`) | `comment-keyword` |
+| `deep-tutorial-16x9` | `DeepTutorial16x9` | Long `16:9` (`1920×1080`) | Multi-step workflow + copyable artifact | `12–21 min` *(med `12.7 m` V)* | `175–205` | **`none` (`0` burned-in)** | `none` + description artifact |
 
 > **Auto-Routing:** Rendering the default `ViralVideo` composition in `library/` automatically routes to the preset declared in your script's YAML frontmatter (`preset: ...`). For `16:9` renders, pass `--composition=DeepTutorial16x9` (or use `npm run render:long`).
 
-### Verified QA Showcase Demos & Example Scripts (`library/examples/`)
-- `library/examples/short_tool_replace.md` -> `tool-replace` (`short_demo` QA **`9.2/10`**)
-- `library/examples/long_deep_tutorial.md` -> `deep-tutorial-16x9` (`long_demo` QA **`9.4/10`**)
-- `library/examples/short_workflow_walkthrough.md` -> `workflow-walkthrough` (`short_workflow_demo` QA **`9.5/10`**)
-- `library/examples/short_concept_simplifier.md` -> `concept-simplifier` (`short_concept_demo` QA **`9.6/10`**, verified in `library/out/qa_concept_scorecard.json`)
-- Additional verified example scripts in `library/examples/`: `short_contrarian_story.md` (`contrarian-story`) and `short_rapid_tips.md` (`rapid-tips`) — all `6/6` pass `preflight_audit.py --strict` (`100/100`).
+### All `6/6` Verified QA Showcase Demos (`9.5–9.6/10`) & Example Scripts (`library/examples/`)
+- `library/examples/short_concept_simplifier.md` -> `concept-simplifier` (`short_concept_demo.mp4` QA **`9.6/10`**, scorecard `library/out/qa_concept_scorecard.json`)
+- `library/examples/short_contrarian_story.md` -> `contrarian-story` (`short_contrarian_demo.mp4` QA **`9.6/10`**)
+- `library/examples/long_deep_tutorial.md` -> `deep-tutorial-16x9` (`long_demo.mp4` QA **`9.6/10`**)
+- `library/examples/short_workflow_walkthrough.md` -> `workflow-walkthrough` (`short_workflow_demo.mp4` QA **`9.5/10`**)
+- `library/examples/short_rapid_tips.md` -> `rapid-tips` (`short_rapid_tips_demo.mp4` QA **`9.5/10`**)
+- `library/examples/short_tool_replace.md` -> `tool-replace` (`short_demo.mp4` QA **`9.5/10`**)
+
+All `6/6` pass `preflight_audit.py --strict` (`100/100`) and `npm run audit:all`.
 
 ---
 
@@ -37,7 +40,7 @@ preset: "tool-replace"          # tool-replace | workflow-walkthrough | concept-
 theme: "light-editorial"        # light-editorial | pure-white
 captions: "auto"                # auto (Shorts) | none (required for deep-tutorial-16x9)
 fps: 30
-target_wpm: 174                 # 165-185 Shorts | 175-195 Long-Form
+target_wpm: 174                 # 170-195 Shorts | 175-205 Long-Form
 cta_mode: "pinned-comment"      # pinned-comment | comment-keyword | none (NEVER follow/subscribe)
 bgm: "auto"                     # auto | none (set "none" or bgm_volume: 0.0 for pure dry voice)
 bgm_volume: 0.22                # <= 0.30 hard gate (0.19-0.24 for <= -28 dBFS, or 0.0 for dry voice)
@@ -79,13 +82,13 @@ Attach via `sfx=<name>` on any shot directive:
 ## 4. Archetype-Specific Structural Blueprints
 
 ### Short-Form (`9:16`) Standard 4-Beat Flow (`42–60 s`)
-1. **`## [HOOK]` (`0:00–0:05`, `>= 2` cuts lifts hit rate `+22.8 pp`):** Open immediately (`<= 350 ms` TTFW) with `SPLIT` (`<= 16` words, zero greeting) -> `HIGHLIGHT_SWEEP` or `PROOF_CARD` confirming the tangible payoff.
+1. **`## [HOOK]` (`0:00–0:05`, `>= 2` cuts lifts hit rate `+19.7 pp`):** Open immediately (`<= 350 ms` TTFW) with `SPLIT` (`<= 16` words, zero greeting) -> `HIGHLIGHT_SWEEP` or `PROOF_CARD` confirming the tangible payoff.
 2. **`## [PROOF]` (`0:05–0:20`):** Live `SCREEN` or `CONCEPT_DIAGRAM` showing the exact first action + `PROOF_CARD` quantifying the result (time/money/effort saved).
-3. **`## [DEMO]` / `## [PAYOFF]` (`0:20–0:44`):** Mid-video re-hook (`~35%–55%` runtime, mandatory hygiene floor) + 2–3 calm `SCREEN` / `HIGHLIGHT_SWEEP` / `CONCEPT_DIAGRAM` beats removing objections.
+3. **`## [DEMO]` / `## [PAYOFF]` (`0:20–0:44`):** Mid-video re-hook (`~35%–55%` runtime, `92.0%` viral floor) + 2–3 calm `SCREEN` / `HIGHLIGHT_SWEEP` / `CONCEPT_DIAGRAM` beats (`2.2–4.5 cuts/10s`, `3.49 s` viral med shot).
 4. **`## [CTA]` (`0:44–0:52`):** `END_LOOP` with `ctaMode="pinned-comment"`, `"comment-keyword"`, or `"none"`.
 
-### Long-Form (`16:9`) Screen-First Chapter Blueprint (`deep-tutorial-16x9`, `N=52` Verified Longs)
-1. **Zone 1 — Outcome Hook & Roadmap (`0:00–0:60`, `1.8–2.5 cuts/10s` in minute `1`, concrete `0–10 s` proof):** `PIP_SCREENCAST` showing the finished result on Frame 0 (never sit on a static intro slide or embed a first-minute sponsor read over a weak hook) -> `RADIAL_ROADMAP` overview (`activeStep=0`) setting expectations (`6–10` chapters).
-2. **Zone 2 — Screen-First Teaching Chapters (`43%–73%` screen-demo share; `1.2–2.5 cuts/10s`, avg shot `<= 6.6 s`, `0` burned-in captions):** Repeat per chapter: `RADIAL_ROADMAP` (`activeStep=N`) -> calm `PIP_SCREENCAST` (`pip=true` with copyable prompt/template callout) -> full-width `PIP_SCREENCAST` (`pip=false`) showing live output. Two-speed intro (`1.3×` body) is optional (`58.33%` `LF07`), while keeping shot rhythm brisk (`1.50` vs `1.11` baseline) and inserting a **mid-video macro re-hook around `45%–60%` runtime** (`48/48 = 100%` GA Longs) sustains watch time.
-3. **Audio Posture (BGM Optional):** Set `bgm: "none"` / `bgm_volume: 0.0` for pure dry voice (`70.8%` of GA Longs run `0` BGM), OR `bgm_volume: 0.24` with `TwoZoneAudioMixer` (drops `-30` to `-34 dB` into `-56` to `-61 dBFS` body silence after `0:60`).
+### Long-Form (`16:9`) Screen-First Chapter Blueprint (`deep-tutorial-16x9`, `N=77` Verified Longs)
+1. **Zone 1 — Outcome Hook & Roadmap (`0:00–0:60`, `>= 1.67 cuts/10s`, concrete `0–10 s` proof):** `PIP_SCREENCAST` showing the finished result on Frame 0 (never sit on a static intro slide or embed a first-minute sponsor read over a weak hook) -> `RADIAL_ROADMAP` overview (`activeStep=0`) setting expectations (`6–10` chapters).
+2. **Zone 2 — Sustained Screen-First Chapters (`43%–73%` demo share; `overall >= 1.45/10s`, `avg_shot <= 6.9 s`, `body >60s >= 1.20/10s`, `0` burned-in captions):** Repeat per chapter: `RADIAL_ROADMAP` (`activeStep=N`) -> calm `PIP_SCREENCAST` (`pip=true` with copyable prompt/template callout) -> full-width `PIP_SCREENCAST` (`pip=false`) showing live output. Note: `LF07` (`intro >= 1.3x body` ratio) is dropped — keep **both** intro (`>= 1.67/10s`) and body (`>= 1.20/10s`) visually dynamic, plus a **mid-video macro re-hook at `45%–60%`** (`73/73` GA Longs).
+3. **Audio Posture (Dry Voice Default):** Set `bgm: "none"` / `bgm_volume: 0.0` for pure dry voice (`74.0%` of GA Longs run `0` BGM), OR quiet `-22` to `-33 dB` / `TwoZoneAudioMixer` (`27.8%` viral Longs, dropping `>= 25 dB` after `0:60`).
 4. **Outro:** `END_CREDITS` (`ctaMode="none"`) pointing to the free copyable template in the description (`0 s` needy end-slate).

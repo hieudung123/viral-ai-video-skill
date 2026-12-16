@@ -254,6 +254,16 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
     cut_times = [s["start_s"] for s in shots[1:]]
     cuts_first_5s = sum(1 for t in cut_times if t <= 5.0)
     cuts_per_10s = round((len(cut_times) / max(1.0, total_s)) * 10.0, 2)
+    avg_shot_s = round(total_s / max(1, len(shots)), 2)
+    intro_window_s = min(60.0, total_s)
+    intro_cuts = sum(1 for t in cut_times if t <= 60.0)
+    intro_cuts_per_10s = round((intro_cuts / max(1.0, intro_window_s)) * 10.0, 2)
+    body_window_s = max(0.0, total_s - 60.0)
+    body_cuts_per_10s = (
+        round((sum(1 for t in cut_times if t > 60.0) / body_window_s) * 10.0, 2)
+        if body_window_s >= 10.0
+        else None
+    )
     sub_1s_cuts = sum(1 for s in shots if s["duration_s"] < 1.0)
     min_shot_s = round(min(s["duration_s"] for s in shots), 2)
 
@@ -273,7 +283,7 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
         v01_pass = True
         v01_note = (
             "Pure dry voice mode (bgm=none / bgm_volume=0.0) — valid PASS "
-            "(clean dry voice + SFX matches 42.6% viral Shorts & 5/12 viral Longs)"
+            "(clean dry voice + SFX matches 54.5% [48/88] viral GA Shorts & 74.0% [54/73] GA Longs)"
         )
     else:
         bgm_dbfs_est = round(20.0 * math.log10(max(1e-5, bgm_vol)) - 16.0, 1)  # assumes -16 dBFS normalized bed
@@ -363,6 +373,24 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
     dead_air_gaps = [g for g in pauses_ms if g > 600.0]
     if dead_air_gaps:
         warnings.append(f"Detected {len(dead_air_gaps)} dead-air gap(s) > 600ms in timing JSON: {dead_air_gaps[:5]}")
+    if is_long and len(shots) >= 4 and total_s >= 25.0:
+        # Sustained absolute cut cadence across Intro AND Body (refutes LF07 1.3x intro/body ratio gate)
+        if cuts_per_10s < 1.45:
+            warnings.append(
+                f"Long-form overall cut cadence {cuts_per_10s}/10s is below N=249 Suite 4b target (>= 1.45 cuts/10s vs 0.82 baseline)."
+            )
+        if avg_shot_s > 6.9:
+            warnings.append(
+                f"Long-form average shot length {avg_shot_s}s exceeds N=249 Suite 4b target (<= 6.9s vs 11.97s baseline)."
+            )
+        if total_s >= 75.0 and intro_cuts_per_10s < 1.67:
+            warnings.append(
+                f"Long-form intro (0-60s) cut cadence {intro_cuts_per_10s}/10s is below Suite 4b target (>= 1.67/10s)."
+            )
+        if body_cuts_per_10s is not None and body_window_s >= 30.0 and body_cuts_per_10s < 1.20:
+            warnings.append(
+                f"Long-form body (>60s) cut cadence {body_cuts_per_10s}/10s decayed below Suite 4b sustained floor (>= 1.20/10s)."
+            )
     if is_long and str(config.get("captions", "auto")).lower() not in {"none", "off", "false"}:
         warnings.append("Long-form 16:9 preset should set `captions: none` (0 burned-in captions).")
     jargon_hits = sorted(t for t in JARGON_TERMS if re.search(rf"\b{re.escape(t)}\b", full_lower))
@@ -390,6 +418,9 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
             "effective_wpm": effective_wpm,
             "cuts_first_5s": cuts_first_5s,
             "cuts_per_10s": cuts_per_10s,
+            "avg_shot_s": avg_shot_s,
+            "intro_cuts_per_10s": intro_cuts_per_10s,
+            "body_cuts_per_10s": body_cuts_per_10s,
             "min_shot_s": min_shot_s,
             "sub_1s_cuts": sub_1s_cuts,
             "opening_shot_words": opening_shot_words,
@@ -411,7 +442,7 @@ def print_human_report(report: dict[str, Any]) -> None:
     m = report["metrics"]
     print(
         f"Pacing : {m['duration_s']}s | {m['total_words']}w ({m['effective_wpm']} WPM) | "
-        f"{m['shots']} shots | {m['cuts_per_10s']}/10s | 0-5s cuts={m['cuts_first_5s']} | min={m['min_shot_s']}s"
+        f"{m['shots']} shots | {m['cuts_per_10s']}/10s | avg={m['avg_shot_s']}s | 0-5s cuts={m['cuts_first_5s']} | min={m['min_shot_s']}s"
     )
     print("\n4-Gate Viral Filter:")
     for name, info in report["gates"].items():

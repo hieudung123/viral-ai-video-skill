@@ -16,6 +16,7 @@ Data-driven Remotion production library supporting 6 generalized presets across 
 ```powershell
 npm install --no-audit --no-fund
 npm run audit          # Run 4-Gate pre-flight audit on active script
+npm run audit:all      # Run --strict 4-Gate audit across all 6 bundled examples
 npm run prepare        # Compile script.md -> src/generated/timeline.json + seek-safe proxies
 npm run prepare:long   # Compile 16:9 script -> src/generated/timeline_long.json
 npm run align          # Offline voice/face alignment (faster_whisper + DP word match)
@@ -24,4 +25,7 @@ npm run render:preview # Fast 5-second preview render -> out/preview_5s.mp4
 npm run render         # Full Shorts render -> out/short.mp4
 npm run render:long    # Full 16:9 render -> out/long_16x9.mp4
 npm run qa:sheet       # Generate 4x3 visual QA contact sheet via ffmpeg
+npm run e2e:smoke      # Cold-start 9:16 Short scaffold -> audit -> 3s MP4 -> ffprobe check
+npm run e2e:smoke:long # Cold-start 16:9 Long scaffold -> audit -> 3s MP4 -> ffprobe check
+npm run qa:suite       # One-command full CI suite (tsc -> audit:all -> e2e:smoke -> e2e:smoke:long)
 ```

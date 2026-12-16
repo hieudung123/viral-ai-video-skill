@@ -237,6 +237,7 @@ def audit_audio(
     silence_db: float = -36.0,
     max_dead_air_ms: float = 600.0,
     fmt: str = "short",
+    timing_path: Path | None = None,
 ) -> dict[str, Any]:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_wav = Path(tmpdir) / "voice_mono.wav"
@@ -289,12 +290,50 @@ def audit_audio(
     if fmt == "long" and duration_s >= 3.0:
         if active_speech_ratio < 0.74:
             issues.append(
-                f"Long-form active speech ratio {active_speech_ratio:.3f} is too loose (need >= 0.74 per Suite 4b)."
+                f"Long-form active speech ratio {active_speech_ratio:.3f} is too loose (need >= 0.74 per N=249 Suite 4b)."
             )
         if loudness["integrated_lufs"] < -20.0:
             issues.append(
                 f"Long-form vocal loudness {loudness['integrated_lufs']} LUFS is too quiet (need >= -20.0 LUFS)."
             )
+    cut_cadence: dict[str, Any] | None = None
+    if timing_path and timing_path.exists():
+        tdata = json.loads(timing_path.read_text(encoding="utf-8-sig"))
+        raw_shots = tdata.get("shots") or []
+        if isinstance(raw_shots, list) and len(raw_shots) >= 2:
+            cut_starts = []
+            for s in raw_shots[1:]:
+                if isinstance(s, dict):
+                    st = s.get("start_s", s.get("start"))
+                    if st is None and s.get("startFrame") is not None:
+                        st = float(s["startFrame"]) / float(tdata.get("fps", 30))
+                    if st is not None:
+                        cut_starts.append(float(st))
+            overall_c10 = round((len(cut_starts) / max(1.0, duration_s)) * 10.0, 2)
+            avg_shot_s = round(duration_s / max(1, len(raw_shots)), 2)
+            intro_c10 = round((sum(1 for t in cut_starts if t <= 60.0) / max(1.0, min(60.0, duration_s))) * 10.0, 2)
+            body_c10 = (
+                round((sum(1 for t in cut_starts if t > 60.0) / (duration_s - 60.0)) * 10.0, 2)
+                if duration_s >= 70.0
+                else None
+            )
+            cut_cadence = {
+                "overall_cuts_per_10s": overall_c10,
+                "avg_shot_s": avg_shot_s,
+                "intro_cuts_per_10s": intro_c10,
+                "body_cuts_per_10s": body_c10,
+                "sustained_pass": (overall_c10 >= 1.45 and avg_shot_s <= 6.9) if fmt == "long" else True,
+            }
+            if fmt == "long" and duration_s >= 25.0:
+                if overall_c10 < 1.45 or avg_shot_s > 6.9:
+                    issues.append(
+                        f"Long-form sustained cut cadence failed: {overall_c10}/10s, avg_shot={avg_shot_s}s "
+                        "(N=249 Suite 4b requires overall >= 1.45/10s and avg_shot <= 6.9s)."
+                    )
+                if duration_s >= 75.0 and intro_c10 < 1.67:
+                    warnings.append(f"Long-form intro (0-60s) cadence {intro_c10}/10s < 1.67/10s target.")
+                if body_c10 is not None and duration_s >= 90.0 and body_c10 < 1.20:
+                    warnings.append(f"Long-form body (>60s) cadence {body_c10}/10s < 1.20/10s sustained floor.")
     if bgm_ducking and not bgm_ducking["ducking_pass"]:
         if fmt == "long":
             issues.append(
@@ -333,6 +372,7 @@ def audit_audio(
             "segments": wpm_curve,
         },
         "bgm_ducking": bgm_ducking,
+        "cut_cadence": cut_cadence,
         "issues": issues,
         "warnings": warnings,
     }
@@ -362,6 +402,14 @@ def print_human(report: dict[str, Any]) -> None:
             f"BGM Duck : BGM={b['bgm_lufs']} LUFS | delta=+{b['vocal_over_bgm_delta_db']} dB "
             f"({'PASS' if b['ducking_pass'] else 'FAIL'})"
         )
+    if report.get("cut_cadence"):
+        c = report["cut_cadence"]
+        body_str = f"{c['body_cuts_per_10s']}/10s" if c.get("body_cuts_per_10s") is not None else "n/a (<70s)"
+        print(
+            f"Cadence  : overall={c['overall_cuts_per_10s']}/10s (avg={c['avg_shot_s']}s) | "
+            f"intro={c['intro_cuts_per_10s']}/10s | body={body_str} "
+            f"({'PASS' if c['sustained_pass'] else 'FAIL'})"
+        )
     if report["issues"]:
         print("\nHard Issues:")
         for item in report["issues"]:
@@ -376,6 +424,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Audit voice.wav or face.mp4 for prosody, dead air, WPM, and LUFS.")
     parser.add_argument("input", type=Path, help="Path to voice.wav or face.mp4")
     parser.add_argument("--bgm", type=Path, default=None, help="Optional BGM wav/mp3 to verify ducking delta")
+    parser.add_argument("--timing", type=Path, default=None, help="Optional timeline/timing JSON to verify sustained Long-Form cut cadence")
     parser.add_argument("--format", default="short", choices=["short", "long"], help="Target format thresholds (default: short)")
     parser.add_argument("--whisper", action="store_true", help="Use faster_whisper for exact word-level WPM curve")
     parser.add_argument("--silence-db", type=float, default=-36.0, help="Silence threshold in dBFS (default: -36.0)")
@@ -390,6 +439,9 @@ def main() -> int:
     if args.bgm is not None and not args.bgm.exists():
         print(f"Error: BGM file not found: {args.bgm}", file=sys.stderr)
         return 2
+    if args.timing is not None and not args.timing.exists():
+        print(f"Error: timing JSON not found: {args.timing}", file=sys.stderr)
+        return 2
 
     try:
         report = audit_audio(
@@ -399,6 +451,7 @@ def main() -> int:
             silence_db=args.silence_db,
             max_dead_air_ms=args.max_dead_air_ms,
             fmt=args.format,
+            timing_path=args.timing,
         )
     except RuntimeError as exc:
         print(f"Error: {exc}", file=sys.stderr)

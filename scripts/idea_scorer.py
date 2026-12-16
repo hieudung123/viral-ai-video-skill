@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, n=190).
+General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, N=249 / n=223 organic).
 
 Scores candidate video ideas against:
   - Verified Suite 5 organic topic-cluster performance multipliers (paid-ad outliers excluded)
@@ -22,14 +22,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# Suite 5 verified organic general-AI topic-cluster multipliers (N=246 corpus, n=220 organic, paid-ad outliers excluded)
+# Suite 5 verified organic general-AI topic-cluster multipliers (N=249 corpus, n=223 organic, paid-ad outliers excluded)
 CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
     "free_tool_hack": {
-        "multiplier": 3.76,
-        "viral_rate_pct": 76.0,
+        "multiplier": 3.63,
+        "viral_rate_pct": 73.1,
         "base_score": 32,
         "recommended_preset": "tool-replace",
-        "note": "Highest organic median (3.76x, 76.0% viral); pair with live browser demo + pinned/keyword CTA.",
+        "note": "Top-tier organic median (3.63x, 73.1% viral); pair with live browser demo + pinned/keyword CTA.",
     },
     "ai_comparison": {
         "multiplier": 3.73,
