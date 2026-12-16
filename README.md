@@ -29,8 +29,8 @@ viral-ai-video-skill/
 ├── SKILL.md                          # Open Agent Skills entrypoint (Advisor-First workflow)
 ├── README.md                         # Overview, installation, QA demos & CLI reference
 ├── LICENSE                           # MIT License
-├── references/                       # Progressive-disclosure playbooks (N=149 synced)
-│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suite 1 (93.74%) & Suite 4 (97.35%)
+├── references/                       # Progressive-disclosure playbooks (N=160 synced)
+│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suite 1 (93.72%) & Suite 4 (95.17%)
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
 │   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, LUFS, static separation & ducking
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes

@@ -1,61 +1,69 @@
 # Secret Sauce & 4-Gate Viral Filter
 
-> **Evidence Baseline (`N=149` Verified Corpus — `125` Shorts across `25` Creators + `24` Long-Form Tutorials across `12` Creators; `100%` Audio Prosody Telemetry):**
-> - **Clean Cohort Separation (`0` untagged):** All laws below are validated strictly on the **`general_ai` cohort (`N=126`: `105` Shorts [`62` Viral `>= 3.0x`, `3` Mid `1.2–3.0x`, `40` Baseline `<= 1.2x` incl. `29` non-primary baselines across `16` creators] + `21` General-AI Longs [`18` Viral + `3` Contrast Baselines])**, excluding `23` developer-specialized videos (`20` Shorts + `3` Longs).
-> - **Suite 1 & Suite 4 Validation:** Suite 1 (`7` Universal General-AI Shorts Invariants, `n=105`) validates at **`689/735 = 93.74%`** (`Suite 1b` Viral `n=62`: **`402/434 = 92.63%`**; `GA03` immediate speech `<= 500 ms` = **`62/62 = 100.0%`**). Suite 4 (`24` Long-Form Tutorials across `12` creators) validates at **`147/151 = 97.35%`** (`21` GA Longs: `126/130 = 96.92%`; `19` non-primary Longs: `112/116 = 96.55%`).
-> - **House Styles Separated (`Suite 1c`):** Has BGM (`57.14%`), 50/50 split-screen (`64.76%`), and custom motion graphics (`61.90%`) are deliberate style choices (`193/315 = 61.27%`), not universal prerequisites—**`45.2%` (`28/62`)** of viral GA Shorts and **`66.7%` (`12/18`)** of viral GA Longs run **pure dry voice (`0` BGM)**.
-> - **Notation:** Causal inferences and beginner-clarity overrides are explicitly tagged `[guess]` or `[best-practice]`.
+> **Evidence Baseline (`N=160` Cross-Creator Verified Corpus — `100%` Prosody Telemetry across `33` Creators):**
+> - **Paired Same-Creator Proofs for BOTH `9:16` Shorts AND `16:9` Long-Form:**
+>   - **`general_ai` Shorts (`N=107`):** `64` Viral (`>= 3.0x`) + **`40` Same-Creator Contrast Baselines (`<= 1.2x`)** + `3` Mid, spanning **`17` paired creators**.
+>   - **`general_ai` Long-Form (`N=29` across `13` Long creators; `33` total Longs):** `19` Viral (`>= 3.0x`) + **`10` Same-Creator Contrast Baselines (`<= 1.2x`)**, spanning **`6` paired General-AI Long creators**.
+>   - Developer-specialized videos (`20` Shorts + `4` Longs) are cleanly excluded from General-AI laws.
+> - **Epistemic Rigor:** All ratios use medians and binary prevalence rates; small-subsample caveats (e.g. `n=4` viral vs `n=1` baseline for Long-Form `intro_cuts_per_10s`) are explicitly disclosed, and causal inferences / beginner calibrations are tagged `[guess]`.
 
 ---
 
 ## 1. The 4-Gate Viral Pre-Flight Filter (Hard Gates)
 
-Enforced deterministically by `scripts/preflight_audit.py` before any script is rendered across the `N=149` (`126` GA / `23` DS) corpus:
+Enforced deterministically by `scripts/preflight_audit.py` before any script is rendered:
 
-| Gate | Rule | Cross-Creator `general_ai` Evidence (`105` Shorts + `21` Longs) | Implementation Target |
+| Gate | Rule | Verified `N=160` Cross-Creator Evidence | Implementation Target |
 |---|---|---|---|
-| **`V01`** | **Pure Dry Voice (`0` BGM) OR Calm Ducked Bed (`<= -28.0 dBFS`)** | **`45.2%` (`28/62`)** of viral GA Shorts and **`66.7%` (`12/18`)** of viral GA Longs use **`0` BGM** (`pure-dry-voice`). When BGM is used in Shorts, viral hits hold `-27.9` to `-29.5 LUFS` with dynamic ducking **`bgm_ducking_delta_db >= +0.7 dB`** (`bgm_during_pause - bgm_during_speech`: `+0.755 dB` viral med vs `+0.345 dB` baseline, `r = +0.154`). | `bgm: none` / `bgm_volume: 0.0` (dry voice), OR `bgm_volume <= 0.30` (target `0.19–0.24` for `<= -28 dBFS`) with static mix separation **`vocal_over_bgm_delta_db >= +10.0 dB`**. |
-| **`V02`** | **Avoid Generic Follow/Subscribe Outro (`-6.2 pp` Pooled Drag)** | Generic `follow/subscribe` CTAs appear in `11.3%` (`7/62`) viral GA Shorts vs `17.5%` (`7/40`) baseline (`-6.2 pp` pooled drag; `0/6` broke `1.50x` in a `20`-video chronological window). Winners favor `none`/`soft-loop` (`54.8%` viral), `link-in-bio`/`pinned-comment` (`19.4%`), or `comment-keyword` (`11.3%` vs `5.0%` baseline, `+6.3 pp`). | `cta_mode` MUST be `none`, `pinned-comment`, or `comment-keyword` (checked across frontmatter, shot props, and outro copy). |
-| **`V03`** | **Immediate Visual Proof & Opening Rhythm (`0–5 s`)** | **`62/62` (`100.0%`)** viral GA Shorts start speaking `<= 500 ms` (`GA03`: `104/105 = 99.05%` overall, viral med `115.0 ms`), and **`>= 2` hook cuts in `0–5 s`** is the `#1` differentiating lever (**`50.0%` [`31/62`]** viral vs **`27.5%` [`11/40`]** baseline, **`+22.5 pp`**, `r = +0.283`; `+18.0 pp` across `15` paired creators). | Open on Frame 0 with visual proof (`SPLIT`, `SCREEN`, `PROOF_CARD`, `PIP_SCREENCAST`) and `>= 2` purposeful cuts in `0–5 s` (`>= 1` for `16:9` intro). |
-| **`V04`** | **Editorial Clarity & Primary Proof Receipt (`>= 24%` Runtime)** | `56.5%` (`35/62`) of viral GA Shorts show real visual receipts vs `47.5%` (`19/40`) baseline (`+9.0 pp`); `61.9%` use custom graphics/UI callouts; `16:9` walkthrough tutorials sustain `43.3%–73.0%` screen-demo share + immediate `0–10 s` outcome proof. | `>= 1` primary proof shot, `>= 24%` proof/demo runtime, `0` promo buzzword dumps, and projected vocal loudness (`-17` to `-20 LUFS` Shorts / `-14` to `-20 LUFS` Longs). |
+| **`V01`** | **Pure Dry Voice (`bgm_volume: 0` / `bgm: none`) OR Calm Ducked BGM (`<= -28 dBFS`)** | **`> 40%`** of viral GA Shorts and **`73.7%` (`14/19`)** of viral GA Longs run **pure dry voice (`0` BGM)**! When BGM is used on Shorts, active ducking lifts **`+0.76` vs `+0.35 dB`** (`r = +0.139`). `0/33` Longs run continuous loud body BGM. | `bgm: none` / `bgm_volume: 0` (pure dry voice PASS) OR `bgm_volume <= 0.30` (target `<= 0.28` / `<= -28 dBFS`) with `>= +10 dB` vocal clearance. |
+| **`V02`** | **Avoid Generic Follow/Subscribe Outro (`-6.6 pp` Short Drag)** | `follow/subscribe` drags (`10.9%` viral vs `17.5%` baseline Shorts). Winning Short CTAs: `none`/`soft-loop`, `pinned-comment` (`20.3%`, `+2.8 pp`), or `comment-keyword` (`10.9%` vs `5.0%`, `+5.9 pp` — doubling baseline share!). | `cta_mode` MUST be `none`, `pinned-comment`, or `comment-keyword` (audited across frontmatter, shot props, and outro narration). |
+| **`V03`** | **Immediate Voice + Hook Velocity (`0–5 s` `>= 2` Cuts)** | **`64/64` (`100%`)** of viral GA Shorts start speaking `<= 500 ms` (med **`120 ms`**). **`>= 2` cuts in `0–5 s`** is the **`#1` binary discriminator** on BOTH Shorts (**`+20.9 pp`**: `48.4%` vs `27.5%`) AND Long-Form (**`+22.1 pp`**: `42.1%` vs `20.0%`)! | Open on Frame 0 with visual proof (`SPLIT`, `SCREEN`, `PROOF_CARD`) + `>= 2` cuts in `0–5 s` (`>= 1` minimum for `16:9` intro). |
+| **`V04`** | **Editorial Clarity & Primary Proof Receipt (`>= 24%` Runtime)** | Real visual receipts lift Shorts (`+7.2 pp`), and tight vocal presence (`-16..-19 LUFS`) avoids the weak `-24..-28 LUFS` flop cluster seen in both Short and Long baselines. | `>= 1` primary proof shot, `>= 24%` proof/demo runtime, `0` promo buzzword dumps, and crisp `-16` to `-19 LUFS` vocals. |
 
 ---
 
-## 2. Seven Universal General-AI Shorts Invariants (`Suite 1`: `93.74%` Across `22` Creators)
+## 2. General-AI Shorts (`9:16`): 7 Universal Invariants (`702/749 = 93.72%`, `N=107`)
 
-1. **Law 1 — Immediate Voice Entry (`GA03`: `104/105 = 99.05%`; `62/62 = 100.0%` Viral):** First spoken word lands at `<= 500 ms` (viral median **`115.0 ms`**), with zero greetings.
-2. **Law 2 — Native Vertical `1080×1920` (`GA01`: `102/105 = 97.14%`):** Full `9:16` vertical framing (`105/105`).
-3. **Law 3 — Spoken Filler Hygiene (`GA07`: `102/105 = 97.14%`):** Fillers stay `<= 4.0 / min` (median `0.00 / min`).
-4. **Law 4 — Brisk Conversational Tempo (`GA04`: `98/105 = 93.33%`):** `160–265 WPM` overall (viral median **`207.4 WPM`**, active-speech **`260.5 WPM`**; beginner clarity target `170–195 WPM` `[guess]`).
-5. **Law 5 — Tight Silence Trimming & Low Dead Air (`GA05`: `97/105 = 92.38%`; `GA06`: `94/105 = 89.52%`):** `active_speech_ratio >= 0.65` (viral median **`0.798`**) and `dead_air (> 600 ms) <= 2.0 / min` (viral median **`0.00 / min`**).
-6. **Law 6 — Burned-In Phrase-Chunk Captions (`GA02`: `92/105 = 87.62%`):** Phrase-chunk captions (dark charcoal pill `53.8%` or **pill-free editorial `34.3%`**) in safe zones (`60%–80%` Y full-frame, `44%–51%` Y split seam); rare caption-free exceptions rely on strong physical/screen context.
-7. **Law 7 — Mandatory Mid-Video Re-Hook Floor + Calm Engagement Pacing:** `88.7%` (`55/62`) viral vs `80.0%` (`32/40`) baseline (`+8.7 pp`) include a `35%–55%` curiosity reset; calm **`2.0–4.8 cuts/10s`** (viral med `2.64` vs `2.04` baseline, `r = +0.144`) avoids static `< 0.85 cuts/10s` stalls and hyper-cut `11+ cuts/10s` slop.
+1. **Immediate Voice Entry (`106/107 = 99.1%`; `64/64 = 100.0%` Viral):** First spoken word lands in `70–200 ms` (`<= 500 ms` ceiling, viral med `120 ms`), zero greetings.
+2. **Spoken Filler Hygiene (`104/107 = 97.2%`):** Keep fillers `<= 4.0/min` (median `0.00/min`).
+3. **Native `1080×1920` Vertical (`103/107 = 96.3%`):** Clean full-HD `9:16` vertical framing.
+4. **Brisk Conversational Tempo (`100/107 = 93.5%`; `95.3%` Viral):** `160–265 WPM` overall (`180–225 WPM` sweet spot; `170–195 WPM` beginner clarity band `[guess]`).
+5. **Tight Silence Trimming (`92.5%` ASR `>= 0.65` / `89.7%` Low Dead Air):** Hold `active_speech_ratio 0.75–0.85` and `dead_air (> 600 ms) = 0/min`.
+6. **Burned-In Phrase-Chunk Captions (`94/107 = 87.9%`):** Non-karaoke phrase chunks in safe zones (`60%–80%` Y full-frame / `44%–51%` Y split seam `+9.1 pp`).
+7. **Hook Velocity (`+20.9 pp`) + Mid-Video Re-Hook Floor (`89.1%` Viral vs `80.0%` Baseline, `+9.1 pp`):** Combine `>= 2` cuts in `0–5 s` with a curiosity/stakes reset at `35%–55%` runtime.
 
----
-
-## 3. Long-Form (`16:9`) Cross-Creator Invariants (`Suite 4`: `97.35%` Across `12` Creators, `24` Longs)
-
-Validated across `24` Longs (`21` General-AI [`18` Viral + `3` Contrast Baselines] + `3` Dev-Specialized; `19` non-primary Longs):
-
-| Long-Form Pillar | Empirical Evidence (`N=24` Longs) | Design Rule |
-|---|---|---|
-| **Zero Burned-In Captions (`LF01`)** | **`23/24` (`95.83%`)** overall (`20/21 = 95.24%` GA) `caption_presence: none` | Set `captions: none` in frontmatter; reserve on-screen text for chapter wheels/bumpers and copyable prompt cards. |
-| **Dry Voice (`0` BGM) or Two-Zone Mix** | **`15/24` (`62.5%`)** pure dry voice (`12/18 = 66.7%` viral GA Longs); `7/24` Two-Zone (`-23 LUFS` intro -> `-56` to `-61 dBFS` body, `-32.3 dB` drop) | Set `bgm_volume: 0.0` for dry screen walkthroughs (`0` listener fatigue), or use `TwoZoneAudioMixer` (`0.24` intro -> quiet body). |
-| **Screen-Demo Dominance + Corner PiP** | `21/24` screen/canvas + PiP; `43.3%–73.0%` screen-demo share in walkthroughs vs `15.0%–53.2%` talking-head | Lead with rounded screencast bezel (`~90%` width) + corner PiP (`~20%`); shift/hide PiP when UI edges need clearance. |
-| **Vocal Presence & Filler Control** | Viral (`n=18`) med **`-19.35 LUFS`** vs baseline (`n=3`) **`-23.80 LUFS`** (`+4.45 LUFS`, `r = +0.426`); fillers **`0.55/min`** vs **`1.74/min`** (`r = -0.407`) | Project firm close-mic vocals (`-14` to `-20 LUFS`) and trim verbal fillers `<= 1.0/min`. |
-| **Two-Speed or Steady Calm Pacing (`LF05`/`LF07`)** | `24/24` (`100%`) in `145–255 WPM` (med `208.95`; `165–188` clarity or `198–235` brisk); `7/7` (`100%`) segmented intro >= `1.3×` body; overall `1.52/10s` med | Open with concrete `0–10 s` outcome proof (`<= 260 ms` TTFW in `20/21` GA), then hold `0.6–2.3 cuts/10s` (`45–70 s` demo holds). |
-| **Chapters, Mid-Re-Hook & Artifact** | `6–10` official chapters (med `8`); **`21/21` (`100%`)** GA Longs have mid-re-hooks (`45%–60%`); `16/24` (`66.7%`) attach free description resources | Structure `6–10` chapters, insert a `45%–60%` macro re-hook, and attach a free copyable template in the description (`10–20 min` viral depth, med `13.0 m`). |
+### Optional Creator House-Style Levers (`~58%–67%` — Style Amplifiers, NOT Prerequisites)
+- **BGM (`~58%`) vs Pure Dry Voice (`> 40%` Viral):** Clean dry voice + crisp SFX matches or beats BGM.
+- **`50/50` Split-Screen (`67.2%` Viral, `+7.2 pp`) vs Full-Frame ↔ Screen Demo.**
+- **Custom Motion Graphics (`~67%`) vs Raw Zoomed UI / Physical Props.**
 
 ---
 
-## 4. Fatal Flop Traps & Honest Boundary Conditions (`N=149`)
+## 3. Multi-Creator Long-Form (`16:9`): Suite 4 Invariants (`197/207 = 95.17%`, `N=33`) & Paired Contrast (`6` Paired Creators)
 
-### 4 Verified Flop Traps (Even When Basic Hygiene Passes)
-1. **Passive / Low-Cut Openings (`0–1` cut in `0–5 s`, `23/28` non-primary paired Short baselines; static `>5 s` Long intros):** Routine openers or `0`-cut static openings fail to establish visual stakes early `[guess]`.
-2. **Static / Starved Visual Pacing (`<= 0.85 cuts/10s`) OR Hyper-Cut Promo Slop (`11+ cuts/10s`):** Near-static talking-head reels (`0.00–0.85/10s`) and coral-pill `promo_event` ads (`0.45x–0.57x`, `970 ms` TTFW, `-24 dBFS` ad BGM) consistently underperform.
-3. **Under-Projected Vocals (`-23` to `-28 LUFS`):** Quiet, unprojected narration drains authority in both Shorts and Longs (`-23.80 LUFS` Long baseline med vs `-19.35 LUFS` viral).
-4. **Abstract Model/Math News Without Everyday Stakes:** Un-translated benchmarks flop unless reframed via a `6–7 s` plain-English analogy (`concept-simplifier`) `[guess]`.
+### Universal Long-Form Invariants (`33` Longs across `13` Creators)
+- `16:9` framing (`100%`), low fillers `<= 4/min` (`100%`), `145–255 WPM` (`97.0%`), TTFW `<= 1500 ms` (`93.9%`), Active Speech Ratio `>= 0.65` (`93.9%`), **Zero Burned-In Captions (`30/33 = 90.9%`)**, and **Pure Dry Voice (`22/29 = 75.9%` GA Longs) OR Two-Zone BGM Drop (`-9` to `-34 dB` after intro; `0/33` loud body BGM)**.
 
-### Honest Boundary Conditions
-- **Hygiene is a floor, not a guarantee:** Passing `Suite 1` / `Suite 4` and mid-video re-hooks cannot rescue weak `0–10 s` visual proof or low-urgency topics (e.g., `0.72x` Short and `0.91x` Long baselines that passed all structural rules).
-- **Low-cut or caption-free outliers succeed when visual/story proof is unmistakable:** `31/62` (`50.0%`) viral GA Shorts win with `0–1` hook cuts and `9/62` (`14.5%`) omit captions when physical/screen context carries comprehension `[guess]`.
+### Paired Same-Creator Long-Form Viral (`n=19`) vs. Baseline (`n=10`) Discriminators
+| Long-Form Signal | Viral GA (`n=19`) | Baseline GA (`n=10`) | Lift / Effect | Rule |
+|---|---:|---:|---:|---|
+| **Active Speech Ratio (ASR)** | **`0.778`** | `0.715` | **`+0.063` (`r = +0.421`)** | **#1 Prosody Driver:** Edit pauses tightly (`>= 0.75`); never leave `loose` silence trim. |
+| **Overall Narration WPM** | **`206.1 WPM`** | `191.1 WPM` | **`+15.0 WPM` (`r = +0.347`)** | Keep sustained energy (`185–222 WPM`); avoid sluggish `< 155 WPM` delivery. |
+| **Hook Cuts `0–5 s >= 2`** | **`42.1%` (`8/19`)** | `20.0%` (`2/10`) | **`+22.1 pp` (`r = +0.263`)** | **#1 Binary Driver:** Show rapid visual proof in the first `5 s` (no `0`-cut cold opens). |
+| **Bimodal Two-Speed Pacing** *(caveat: `n=4` V vs `n=1` B)* | Intro `3.38` → Body `1.51/10s` | Intro `1.50` → Body `1.87/10s` | `r = +0.500` / `-0.500` | Fast visual proof intro (`3.0–5.0/10s`) → calm walkthrough body (`1.2–2.2/10s`). |
+| **TTFW & Dead Air** | `160 ms` / `0.71/min` | `185 ms` / `0.84/min` | `-25 ms` / `-0.13/min` | Enter `<= 250 ms`; keep dead air `<= 0.8/min`. |
+| **Complete System Depth** | **`14.4 min`** | `11.6 min` | **`+2.9 min` (`r = +0.179`)** | Complete A-to-Z systems (`10–22 min`, `8–17` chapters) beat shallow `6–11 min` recaps `[guess]`. |
+
+### 4 Proven Long-Form Flop Traps (`0.48x–0.91x`)
+1. **`0`-Cut Static `0–10 s` Openings + `loose` Silence Trim + Sub-`150 WPM` Sluggishness (`0.59x–0.79x`).**
+2. **Delayed Silent Cold Opens (`> 1,500–2,500 ms` TTFW) + Early Ad Bloat (`0.73x`).**
+3. **Under-Mastered Quiet Vocals (`-23.8` to `-27.9 LUFS`) + Low Active Speech (`0.63–0.70`, `0.71x–0.91x`).**
+4. **Bloated Unfocused Listicles (*"40 Hacks"*, `0.48x`) or Shallow News Recaps (`6.8 min`, `0.83x`)** instead of structured step-by-step systems with a `35%–70%` macro re-hook (`100%` of viral Longs) and a copyable description resource.
+
+---
+
+## 4. Honest Boundary Conditions (`N=160`)
+
+- **World-class visual choreography or physical props** can transcend speed/TTFW floors (e.g. a tactile typing cold-open at `165 WPM` hitting `20x` Long-Form, or a `5`-cut visual-proof Short at `158 WPM` hitting `142x`).
+- **Extreme topic novelty** can override burned-in captions or generic `follow` CTA drags (`-6.6 pp` average drag, not an absolute impossibility).
+- **Rare captioned Long-Form tutorials (`3/33 = 9.1%`)** only succeed when captions stay strictly clear of UI text.
