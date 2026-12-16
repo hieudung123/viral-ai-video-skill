@@ -7,6 +7,10 @@ export interface ConceptDiagramProps {
   title: string;
   subtitle?: string;
   diagram?: string; // 'desk-full' | 'before-after' | 'three-rules'
+  beforeTitle?: string;
+  beforeBody?: string;
+  afterTitle?: string;
+  afterBody?: string;
 }
 
 const StickyNoteSvg: React.FC<{
@@ -279,7 +283,34 @@ const DeskFullSvg: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) =
   );
 };
 
-const BeforeAfterSvg: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
+const BeforeAfterSvg: React.FC<{
+  frame: number;
+  fps: number;
+  beforeTitle?: string;
+  beforeBody?: string;
+  afterTitle?: string;
+  afterBody?: string;
+}> = ({ frame, fps, beforeTitle, beforeBody, afterTitle, afterBody }) => {
+  const isCustom = Boolean(beforeTitle || afterTitle);
+  const topBadge = beforeTitle || '✗ ONE GIANT 40+ MSG CHAT';
+  const topLines = beforeBody ? beforeBody.split(';').map((s) => s.trim()).filter(Boolean) : [];
+  const topHead = isCustom ? (topLines[0] || 'Conflicting buzzwords') : 'Old rules get buried';
+  const topB1 = isCustom ? (topLines[1] || 'Stiff corporate clichés') : 'AI forgets your earliest format';
+  const topB2 = isCustom ? (topLines[2] || 'Generic rewrite needed') : 'Answers drift & repeat mistakes';
+
+  const botBadge = afterTitle || '✓ FRESH TAB + 3-LINE RECAP';
+  const botLines = afterBody ? afterBody.split(';').map((s) => s.trim()).filter(Boolean) : [];
+  const botHead = isCustom ? (botLines[0] || 'Clear 3-line brief') : 'Clean desk, sharp AI';
+  const botB1 = isCustom ? (botLines[1] || 'Matches your real voice') : 'Zero buried conversation clutter';
+  const botB2 = isCustom ? (botLines[2] || 'Ready on draft #1') : 'Accurate on the very first reply';
+
+  const centerBadge = isCustom ? '3-LINE SWAP' : '10-SECOND DESK RESET';
+  const stackTop = isCustom ? '250-Word Template' : '40+ Messages piled';
+  const stackMid = isCustom ? '10 Buzzwords...' : 'Reply #24...';
+  const stackBot = isCustom ? 'VOICE LOST' : '#1 RULE (BURIED)';
+  const pin1 = isCustom ? '✓ 1. Audience' : '✓ 1. Main Goal';
+  const pin2 = isCustom ? '✓ 2. Your Sample' : '✓ 2. Tone Rule';
+  const pin3 = isCustom ? '✓ 3. Word Limit' : '✓ 3. Exact Format';
   const topPop = snappyPop(frame, fps, 0);
   const arrowProgress = interpolate(frame, [10, 26], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -307,35 +338,35 @@ const BeforeAfterSvg: React.FC<{ frame: number; fps: number }> = ({ frame, fps }
         <g transform="rotate(-6 127 166)">
           <rect x={42} y={142} width={170} height={48} rx={8} fill="#FEE2E2" stroke="#EF4444" strokeWidth={2} strokeDasharray="4 3" />
           <text x={127} y={171} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={14} fontWeight={800} fill="#B91C1C">
-            #1 RULE (BURIED)
+            {stackBot}
           </text>
         </g>
         <g transform="rotate(4 150 120)">
           <rect x={68} y={98} width={160} height={42} rx={8} fill="#FEF9C3" stroke={EDITORIAL_COLORS.borderInk} strokeWidth={2} />
           <text x={148} y={125} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={15} fontWeight={700} fill={EDITORIAL_COLORS.ink}>
-            Reply #24...
+            {stackMid}
           </text>
         </g>
         <g transform="rotate(-3 145 78)">
           <rect x={54} y={50} width={180} height={44} rx={8} fill="#E2E8F0" stroke={EDITORIAL_COLORS.borderInk} strokeWidth={2} />
           <text x={144} y={78} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={15} fontWeight={700} fill={EDITORIAL_COLORS.ink}>
-            40+ Messages piled
+            {stackTop}
           </text>
         </g>
 
         {/* Right Copy */}
-        <rect x={290} y={32} width={286} height={34} rx={17} fill="#FEE2E2" stroke="#EF4444" strokeWidth={2} />
-        <text x={433} y={55} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={17} fontWeight={800} fill="#B91C1C">
-          ✗ ONE GIANT 40+ MSG CHAT
+        <rect x={290} y={32} width={356} height={34} rx={17} fill="#FEE2E2" stroke="#EF4444" strokeWidth={2} />
+        <text x={468} y={55} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={16} fontWeight={800} fill="#B91C1C">
+          {topBadge}
         </text>
-        <text x={290} y={110} fontFamily={EDITORIAL_FONTS.display} fontSize={31} fontWeight={800} fill={EDITORIAL_COLORS.ink}>
-          Old rules get buried
+        <text x={290} y={110} fontFamily={EDITORIAL_FONTS.display} fontSize={30} fontWeight={800} fill={EDITORIAL_COLORS.ink}>
+          {topHead}
         </text>
         <text x={290} y={154} fontFamily={EDITORIAL_FONTS.caption} fontSize={22} fontWeight={600} fill={EDITORIAL_COLORS.inkMuted}>
-          • AI forgets your earliest format
+          • {topB1}
         </text>
         <text x={290} y={188} fontFamily={EDITORIAL_FONTS.caption} fontSize={22} fontWeight={600} fill={EDITORIAL_COLORS.inkMuted}>
-          • Answers drift &amp; repeat mistakes
+          • {topB2}
         </text>
       </g>
 
@@ -369,7 +400,7 @@ const BeforeAfterSvg: React.FC<{ frame: number; fps: number }> = ({ frame, fps }
           fontWeight={800}
           fill={EDITORIAL_COLORS.ink}
         >
-          10-SECOND DESK RESET
+          {centerBadge}
         </text>
       </g>
 
@@ -383,35 +414,35 @@ const BeforeAfterSvg: React.FC<{ frame: number; fps: number }> = ({ frame, fps }
         <g opacity={note1Active}>
           <rect x={46} y={362} width={204} height={42} rx={10} fill="#FEF9C3" stroke={EDITORIAL_COLORS.borderInk} strokeWidth={2} />
           <text x={62} y={389} fontFamily={EDITORIAL_FONTS.mono} fontSize={17} fontWeight={800} fill={EDITORIAL_COLORS.ink}>
-            ✓ 1. Main Goal
+            {pin1}
           </text>
         </g>
         <g opacity={note2Active}>
           <rect x={46} y={415} width={204} height={42} rx={10} fill="#DBEAFE" stroke={EDITORIAL_COLORS.borderInk} strokeWidth={2} />
           <text x={62} y={442} fontFamily={EDITORIAL_FONTS.mono} fontSize={17} fontWeight={800} fill={EDITORIAL_COLORS.ink}>
-            ✓ 2. Tone Rule
+            {pin2}
           </text>
         </g>
         <g opacity={note3Active}>
           <rect x={46} y={468} width={204} height={42} rx={10} fill="#DCFCE7" stroke={EDITORIAL_COLORS.borderInk} strokeWidth={2} />
           <text x={62} y={495} fontFamily={EDITORIAL_FONTS.mono} fontSize={17} fontWeight={800} fill={EDITORIAL_COLORS.ink}>
-            ✓ 3. Exact Format
+            {pin3}
           </text>
         </g>
 
         {/* Right Copy */}
-        <rect x={290} y={346} width={286} height={34} rx={17} fill="#D1FAE5" stroke="#059669" strokeWidth={2} />
-        <text x={433} y={369} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={17} fontWeight={800} fill="#047857">
-          ✓ FRESH TAB + 3-LINE RECAP
+        <rect x={290} y={346} width={356} height={34} rx={17} fill="#D1FAE5" stroke="#059669" strokeWidth={2} />
+        <text x={468} y={369} textAnchor="middle" fontFamily={EDITORIAL_FONTS.mono} fontSize={16} fontWeight={800} fill="#047857">
+          {botBadge}
         </text>
-        <text x={290} y={424} fontFamily={EDITORIAL_FONTS.display} fontSize={31} fontWeight={800} fill={EDITORIAL_COLORS.ink}>
-          Clean desk, sharp AI
+        <text x={290} y={424} fontFamily={EDITORIAL_FONTS.display} fontSize={30} fontWeight={800} fill={EDITORIAL_COLORS.ink}>
+          {botHead}
         </text>
         <text x={290} y={468} fontFamily={EDITORIAL_FONTS.caption} fontSize={22} fontWeight={600} fill={EDITORIAL_COLORS.inkMuted}>
-          • Zero buried conversation clutter
+          • {botB1}
         </text>
         <text x={290} y={502} fontFamily={EDITORIAL_FONTS.caption} fontSize={22} fontWeight={600} fill={EDITORIAL_COLORS.inkMuted}>
-          • Accurate on the very first reply
+          • {botB2}
         </text>
       </g>
     </svg>
@@ -587,6 +618,10 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({
   title,
   subtitle,
   diagram = 'desk-full',
+  beforeTitle,
+  beforeBody,
+  afterTitle,
+  afterBody,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -663,7 +698,16 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({
           }}
         >
           {diagram === 'desk-full' && <DeskFullSvg frame={frame} fps={fps} />}
-          {diagram === 'before-after' && <BeforeAfterSvg frame={frame} fps={fps} />}
+          {diagram === 'before-after' && (
+            <BeforeAfterSvg
+              frame={frame}
+              fps={fps}
+              beforeTitle={beforeTitle}
+              beforeBody={beforeBody}
+              afterTitle={afterTitle}
+              afterBody={afterBody}
+            />
+          )}
           {diagram === 'three-rules' && <ThreeRulesSvg frame={frame} fps={fps} />}
         </div>
 

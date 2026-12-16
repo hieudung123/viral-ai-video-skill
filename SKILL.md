@@ -64,18 +64,21 @@ Present a concise brief before scripting:
 2. **3 Sharp Hook Variants** (`<= 16` words, `< 5 s`, zero greeting, hybrid 2+ angles) with exact `0:00–0:03` visual proof.
 3. Production Spec Card (runtime, `165–185 WPM` Shorts / `175–195 WPM` Longs, mid-video re-hook, cut cadence, caption mode, dry voice or BGM `<= -28 dBFS`, CTA mode) + filming checklist (`face.mp4` + light-mode `screen.mp4`).
 
-Author `script.md` with YAML frontmatter and shot directives (`SPLIT`, `CONTRARIAN_SPLIT`, `SCREEN`, `HIGHLIGHT_SWEEP`, `PROOF_CARD`, `CONCEPT_DIAGRAM`, `RADIAL_ROADMAP`, `PIP_SCREENCAST`, `END_LOOP`, `END_CREDITS`, `FACE`), then run the **Mandatory 4-Gate Viral Pre-Flight Audit** (must exit `0`):
+Scaffold a `100/100` 4-Gate-compliant starter script for any of the 6 presets (or author `script.md` manually with shot directives `SPLIT`, `CONTRARIAN_SPLIT`, `SCREEN`, `HIGHLIGHT_SWEEP`, `PROOF_CARD`, `CONCEPT_DIAGRAM`, `RADIAL_ROADMAP`, `PIP_SCREENCAST`, `END_LOOP`, `END_CREDITS`, `FACE`), then run the **Mandatory 4-Gate Viral Pre-Flight Audit** (must exit `0`):
 
 ```powershell
+python scripts/scaffold_script.py --preset tool-replace --title "<Working Title>" --bgm-mode calm --out path/to/script.md
 python scripts/preflight_audit.py path/to/script.md
 ```
 
-Hard gates enforced: **`V01`** Pure Dry Voice (`bgm: none` / `bgm_volume: 0.0` — used in `45.2%` viral GA Shorts & `66.7%` viral GA Longs) OR Calm BGM (`bgm_volume <= 0.30` / `<= -28 dBFS`), **`V02`** Zero Generic Follow/Subscribe Outro (`none` | `pinned-comment` | `comment-keyword`), **`V03`** Immediate Visual Proof + Opening Rhythm (`62/62 = 100%` viral speech `<= 500 ms`; `>= 2` cuts in `0–5 s` Shorts lifts hits `+22.5 pp`), **`V04`** Editorial Clarity & Primary Proof Receipt (`>= 24%` proof runtime, `0` promo dumps).
+Hard gates enforced: **`V01`** Pure Dry Voice (`bgm: none` / `bgm_volume: 0.0` — used in `> 40%` viral GA Shorts & `73.8%` GA Longs) OR Calm BGM (`bgm_volume <= 0.30` / `<= -28 dBFS`), **`V02`** Zero Generic Follow/Subscribe Outro (`none` | `pinned-comment` | `comment-keyword`), **`V03`** Immediate Visual Proof + Opening Rhythm (`64/64 = 100%` viral speech `<= 500 ms`; `>= 2` cuts in `0–5 s` lifts hits `+22.8 pp` Shorts / `+11.7 pp` Longs), **`V04`** Editorial Clarity & Primary Proof Receipt (`>= 24%` proof runtime, `0` promo dumps).
 
 When voice/talking-head media is recorded, verify `0` dead-air gaps `> 600 ms`, true peak `<= -0.1 dBFS`, vocal projection `-17` to `-20 LUFS` (RMS `-22` to `-18 dBFS`), static mix separation **`vocal_over_bgm_delta_db >= +10.0 dB`** (verified by `prosody_check.py --bgm`), and dynamic pause-to-speech ducking **`bgm_ducking_delta_db >= +0.7 dB`** (`bgm_during_pause - bgm_during_speech`):
 
 ```powershell
 python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav
+# For 16:9 Long-Form (enforces Suite 4b ASR >= 0.74, vocal >= -20 LUFS, Two-Zone >= 25 dB drop or dry voice):
+python scripts/prosody_check.py path/to/voice.wav --format long
 ```
 
 ### Step 4 — Align, Render & Verify QA Demos in `library/`
@@ -93,11 +96,13 @@ npm run qa:sheet                 # -> out/qa_contact_sheet.jpg
 ffmpeg -hide_banner -i out/short.mp4 -af volumedetect -f null NUL
 ```
 
-**4 Verified Showcase QA Demos (All Passed):**
-- **`short_demo` (`9.2/10`, `tool-replace`):** `examples/short_tool_replace.md` -> `out/short_demo.mp4`
-- **`long_demo` (`9.4/10`, `deep-tutorial-16x9`):** `examples/long_deep_tutorial.md` -> `out/long_demo.mp4`
+**All 6/6 Verified Showcase QA Demos (All Passed `9.4–9.6/10`):**
+- **`short_contrarian_demo` (`9.6/10`, `contrarian-story`):** `examples/short_contrarian_story.md` -> `out/short_contrarian_demo.mp4`
+- **`short_concept_demo` (`9.5/10`, `concept-simplifier`):** `examples/short_concept_simplifier.md` -> `out/short_concept_demo.mp4` (`out/qa_concept_scorecard.json`)
+- **`short_demo` (`9.5/10`, `tool-replace`):** `examples/short_tool_replace.md` -> `out/short_demo.mp4`
 - **`short_workflow_demo` (`9.5/10`, `workflow-walkthrough`):** `examples/short_workflow_walkthrough.md` -> `out/short_workflow_demo.mp4`
-- **`short_concept_demo` (`9.6/10`, `concept-simplifier`):** `examples/short_concept_simplifier.md` -> `out/short_concept_demo.mp4` (`out/qa_concept_scorecard.json`)
+- **`short_rapid_tips_demo` (`9.5/10`, `rapid-tips`):** `examples/short_rapid_tips.md` -> `out/short_rapid_tips_demo.mp4`
+- **`long_demo` (`9.4/10`, `deep-tutorial-16x9`):** `examples/long_deep_tutorial.md` -> `out/long_demo.mp4`
 
 Reproduce `short_concept_demo` (`9.6/10`) inside `library/`:
 

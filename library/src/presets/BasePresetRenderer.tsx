@@ -153,6 +153,10 @@ export const ShotDispatcher: React.FC<{
           title={asStr(shot.props.title) || shot.narration.slice(0, 64)}
           subtitle={asStr(shot.props.subtitle)}
           diagram={asStr(shot.props.diagram) || 'desk-full'}
+          beforeTitle={asStr(shot.props.beforeTitle)}
+          beforeBody={asStr(shot.props.beforeBody)}
+          afterTitle={asStr(shot.props.afterTitle)}
+          afterBody={asStr(shot.props.afterBody)}
         />
       );
 

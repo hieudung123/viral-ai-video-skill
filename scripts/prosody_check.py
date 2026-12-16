@@ -149,10 +149,12 @@ def detect_pauses(
             breath_pauses.append(entry)
         i = j
 
+    active_speech_ratio = round(float(np.mean(~silent)), 3) if n_frames else 0.0
     return {
         "dead_air_gt_600ms": dead_air,
         "dramatic_beat_pauses_350_600ms": beat_pauses,
         "breath_pauses_180_350ms": breath_pauses,
+        "active_speech_ratio": active_speech_ratio,
     }
 
 
@@ -234,6 +236,7 @@ def audit_audio(
     use_whisper: bool = False,
     silence_db: float = -36.0,
     max_dead_air_ms: float = 600.0,
+    fmt: str = "short",
 ) -> dict[str, Any]:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_wav = Path(tmpdir) / "voice_mono.wav"
@@ -243,6 +246,7 @@ def audit_audio(
 
         loudness = measure_lufs_and_peak(input_path, samples)
         pauses = detect_pauses(samples, sr, threshold_db=silence_db, max_dead_air_ms=max_dead_air_ms)
+        active_speech_ratio = float(pauses.get("active_speech_ratio", 0.0))
         wpm_curve, avg_wpm, wpm_method = estimate_segmented_wpm(
             tmp_wav, samples, sr, segment_sec=10.0, use_whisper=use_whisper
         )
@@ -251,14 +255,29 @@ def audit_audio(
         if bgm_path and bgm_path.exists():
             bgm_wav = Path(tmpdir) / "bgm_mono.wav"
             extract_mono_wav(bgm_path, bgm_wav, sr=16000)
-            bgm_samples, _ = load_wav_mono(bgm_wav)
+            bgm_samples, bgm_sr = load_wav_mono(bgm_wav)
             bgm_loud = measure_lufs_and_peak(bgm_path, bgm_samples)
             delta_db = round(loudness["integrated_lufs"] - bgm_loud["integrated_lufs"], 2)
+            two_zone_drop_db: float | None = None
+            is_dry_bgm = bgm_loud["integrated_lufs"] <= -55.0
+            if fmt == "long":
+                intro_end = min(int(bgm_sr * 45.0), max(1, len(bgm_samples) // 3))
+                if len(bgm_samples) > intro_end + bgm_sr:
+                    intro_rms = float(np.sqrt(np.mean(bgm_samples[:intro_end] ** 2)))
+                    body_rms = float(np.sqrt(np.mean(bgm_samples[intro_end:] ** 2)))
+                    intro_db = 20.0 * math.log10(max(1e-6, intro_rms))
+                    body_db = 20.0 * math.log10(max(1e-6, body_rms))
+                    two_zone_drop_db = round(intro_db - body_db, 2)
+                duck_pass = is_dry_bgm or (two_zone_drop_db is not None and two_zone_drop_db >= 25.0) or (delta_db >= 25.0)
+            else:
+                duck_pass = is_dry_bgm or (delta_db >= 10.0 and bgm_loud["integrated_lufs"] <= -28.0)
             bgm_ducking = {
                 "bgm_lufs": bgm_loud["integrated_lufs"],
                 "bgm_rms_dbfs": bgm_loud["rms_dbfs"],
                 "vocal_over_bgm_delta_db": delta_db,
-                "ducking_pass": delta_db >= 10.0 and bgm_loud["integrated_lufs"] <= -28.0,
+                "two_zone_drop_db": two_zone_drop_db,
+                "pure_dry_voice": is_dry_bgm,
+                "ducking_pass": duck_pass,
             }
 
     issues: list[str] = []
@@ -267,11 +286,26 @@ def audit_audio(
         issues.append(f"Found {len(pauses['dead_air_gt_600ms'])} dead-air interval(s) > {max_dead_air_ms:.0f}ms.")
     if loudness["true_peak_dbfs"] > -0.1:
         issues.append(f"Audio clipping risk: true peak {loudness['true_peak_dbfs']} dBFS (> -0.1 dBFS).")
+    if fmt == "long" and duration_s >= 3.0:
+        if active_speech_ratio < 0.74:
+            issues.append(
+                f"Long-form active speech ratio {active_speech_ratio:.3f} is too loose (need >= 0.74 per Suite 4b)."
+            )
+        if loudness["integrated_lufs"] < -20.0:
+            issues.append(
+                f"Long-form vocal loudness {loudness['integrated_lufs']} LUFS is too quiet (need >= -20.0 LUFS)."
+            )
     if bgm_ducking and not bgm_ducking["ducking_pass"]:
-        issues.append(
-            f"BGM ducking insufficient: delta={bgm_ducking['vocal_over_bgm_delta_db']} dB "
-            f"(need >= 10 dB and BGM <= -28 LUFS)."
-        )
+        if fmt == "long":
+            issues.append(
+                f"Long-form BGM gate failed: two_zone_drop={bgm_ducking['two_zone_drop_db']} dB, "
+                f"delta={bgm_ducking['vocal_over_bgm_delta_db']} dB (need >= 25 dB Two-Zone drop or pure dry voice)."
+            )
+        else:
+            issues.append(
+                f"BGM ducking insufficient: delta={bgm_ducking['vocal_over_bgm_delta_db']} dB "
+                f"(need >= 10 dB and BGM <= -28 LUFS)."
+            )
     if duration_s >= 5.0 and (avg_wpm < 140.0 or avg_wpm > 225.0):
         warnings.append(f"Average speaking rate {avg_wpm} WPM is outside calm general-audience band (165-195 WPM).")
     if duration_s >= 3.0 and (loudness["rms_dbfs"] < -26.0 or loudness["rms_dbfs"] > -16.0):
@@ -280,11 +314,14 @@ def audit_audio(
     passed = len(issues) == 0
     return {
         "input": str(input_path),
+        "format": fmt,
         "duration_s": duration_s,
         "pass": passed,
+        "active_speech_ratio": active_speech_ratio,
         "loudness": loudness,
         "pauses": {
             "max_dead_air_ms": max_dead_air_ms,
+            "active_speech_ratio": active_speech_ratio,
             "dead_air_count": len(pauses["dead_air_gt_600ms"]),
             "dramatic_beat_count": len(pauses["dramatic_beat_pauses_350_600ms"]),
             "breath_pause_count": len(pauses["breath_pauses_180_350ms"]),
@@ -303,8 +340,8 @@ def audit_audio(
 
 def print_human(report: dict[str, Any]) -> None:
     tag = "PASS" if report["pass"] else "WARN/FAIL"
-    print(f"=== Prosody & Loudness Audit [{tag}] ===")
-    print(f"Input    : {report['input']} ({report['duration_s']}s)")
+    print(f"=== Prosody & Loudness Audit [{tag}] ({report.get('format', 'short')}) ===")
+    print(f"Input    : {report['input']} ({report['duration_s']}s | ASR={report.get('active_speech_ratio', 0.0):.3f})")
     l = report["loudness"]
     print(
         f"Loudness : {l['integrated_lufs']} LUFS | RMS {l['rms_dbfs']} dBFS | Peak {l['true_peak_dbfs']} dBFS"
@@ -339,6 +376,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Audit voice.wav or face.mp4 for prosody, dead air, WPM, and LUFS.")
     parser.add_argument("input", type=Path, help="Path to voice.wav or face.mp4")
     parser.add_argument("--bgm", type=Path, default=None, help="Optional BGM wav/mp3 to verify ducking delta")
+    parser.add_argument("--format", default="short", choices=["short", "long"], help="Target format thresholds (default: short)")
     parser.add_argument("--whisper", action="store_true", help="Use faster_whisper for exact word-level WPM curve")
     parser.add_argument("--silence-db", type=float, default=-36.0, help="Silence threshold in dBFS (default: -36.0)")
     parser.add_argument("--max-dead-air-ms", type=float, default=600.0, help="Dead-air threshold in ms (default: 600.0)")
@@ -360,6 +398,7 @@ def main() -> int:
             use_whisper=args.whisper,
             silence_db=args.silence_db,
             max_dead_air_ms=args.max_dead_air_ms,
+            fmt=args.format,
         )
     except RuntimeError as exc:
         print(f"Error: {exc}", file=sys.stderr)

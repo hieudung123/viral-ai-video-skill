@@ -16,11 +16,15 @@ Verifies:
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import sys
 import tempfile
 import unittest
+import wave
 from pathlib import Path
+
+import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -193,6 +197,81 @@ class TestIdeaScorerAndProsody(unittest.TestCase):
         if sfx.exists():
             res = run_cli("prosody_check.py", [str(sfx), "--bgm", "nonexistent_bgm.wav"])
             self.assertEqual(res.returncode, 2)
+
+    def test_prosody_long_format_pass_and_fail(self) -> None:
+        sr = 16000
+        with tempfile.TemporaryDirectory() as tmpdir:
+            good_wav = Path(tmpdir) / "good_long.wav"
+            bad_wav = Path(tmpdir) / "bad_long.wav"
+            t_good = np.linspace(0, 4.0, int(sr * 4.0), endpoint=False)
+            # Clean ~ -16 LUFS, continuous active speech (ASR ~ 1.0), zero dead air
+            pcm_good = (0.22 * np.sin(2 * math.pi * 440 * t_good) * 32767).astype(np.int16)
+            with wave.open(str(good_wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(pcm_good.tobytes())
+
+            # Quiet (-28 dBFS) + loose silence (50% active speech -> ASR ~ 0.50 < 0.74)
+            tone = (0.04 * np.sin(2 * math.pi * 440 * np.linspace(0, 0.5, int(sr * 0.5), endpoint=False)) * 32767).astype(np.int16)
+            sil = np.zeros(int(sr * 0.5), dtype=np.int16)
+            pcm_bad = np.concatenate([tone, sil, tone, sil, tone, sil, tone, sil])
+            with wave.open(str(bad_wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(pcm_bad.tobytes())
+
+            res_ok = run_cli("prosody_check.py", [str(good_wav), "--format", "long", "--json"])
+            self.assertEqual(res_ok.returncode, 0, msg=res_ok.stdout + res_ok.stderr)
+            ok_data = json.loads(res_ok.stdout)
+            self.assertEqual(ok_data["format"], "long")
+            self.assertGreaterEqual(ok_data["active_speech_ratio"], 0.74)
+
+            res_bad = run_cli("prosody_check.py", [str(bad_wav), "--format", "long", "--json"])
+            self.assertEqual(res_bad.returncode, 1, msg=res_bad.stdout + res_bad.stderr)
+            bad_data = json.loads(res_bad.stdout)
+            self.assertLess(bad_data["active_speech_ratio"], 0.74)
+            self.assertTrue(any("active speech ratio" in msg.lower() for msg in bad_data["issues"]))
+            self.assertTrue(any("too quiet" in msg.lower() for msg in bad_data["issues"]))
+
+
+class TestScaffoldScript(unittest.TestCase):
+    def test_scaffold_all_6_presets_pass_preflight_100(self) -> None:
+        presets = [
+            "tool-replace",
+            "workflow-walkthrough",
+            "concept-simplifier",
+            "contrarian-story",
+            "rapid-tips",
+            "deep-tutorial-16x9",
+        ]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for preset in presets:
+                for bgm_mode in ("calm", "dry"):
+                    out_md = Path(tmpdir) / f"{preset}_{bgm_mode}.md"
+                    res_scaf = run_cli(
+                        "scaffold_script.py",
+                        [
+                            "--preset", preset,
+                            "--title", f"Free AI Workflow Test ({preset})",
+                            "--bgm-mode", bgm_mode,
+                            "--out", str(out_md),
+                        ],
+                    )
+                    self.assertEqual(res_scaf.returncode, 0, msg=res_scaf.stderr)
+                    self.assertTrue(out_md.exists())
+
+                    res_aud = run_cli("preflight_audit.py", [str(out_md), "--strict", "--json"])
+                    self.assertEqual(
+                        res_aud.returncode,
+                        0,
+                        msg=f"{preset} ({bgm_mode}) failed strict audit: {res_aud.stdout}\n{res_aud.stderr}",
+                    )
+                    data = json.loads(res_aud.stdout)
+                    self.assertEqual(data["score"], 100, msg=f"{preset} ({bgm_mode}) score != 100: {data}")
+                    expected_bgm = "pure-dry-voice" if bgm_mode == "dry" else "calm-ducked-bgm"
+                    self.assertEqual(data["metrics"]["bgm_mode"], expected_bgm)
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ Three clear lines beat a two-hundred-word template.
 
 ## [PROOF]
 
-### [CONCEPT_DIAGRAM | id=K04 | kicker="THE REAL DIFFERENCE" | diagram=before-after | title="Stuffed Templates vs. One Real Example" | subtitle="Showing one real sample beats ten paragraphs of buzzwords." | sfx=slide]
+### [CONCEPT_DIAGRAM | id=K04 | kicker="THE REAL DIFFERENCE" | diagram=before-after | title="Stuffed Templates vs. One Real Example" | beforeTitle="✗ 250-WORD MEGA PROMPT PACK" | beforeBody="Conflicting buzzwords;Stiff corporate clichés;Heavy manual rewrite needed" | afterTitle="✓ 3-LINE BRIEF + 1 REAL SAMPLE" | afterBody="Clear 3-line brief;Matches your exact voice;Ready to send on draft #1" | subtitle="Showing one real sample beats ten paragraphs of buzzwords." | sfx=slide]
 When you paste ten contradictory adjectives into one giant prompt, the model plays it safe and defaults to bland corporate clichés.
 
 ### [HIGHLIGHT_SWEEP | id=K05 | source="THE BETTER RULE" | headline="Give AI just three things: your exact audience, one real sample you wrote, and the word limit." | highlight="one real sample you wrote" | accent="#FDE68A" | sfx=pop]

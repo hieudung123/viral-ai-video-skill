@@ -29,18 +29,19 @@ viral-ai-video-skill/
 ├── SKILL.md                          # Open Agent Skills entrypoint (Advisor-First workflow)
 ├── README.md                         # Overview, installation, QA demos & CLI reference
 ├── LICENSE                           # MIT License
-├── references/                       # Progressive-disclosure playbooks (N=160 synced)
-│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suite 1 (93.72%) & Suite 4 (95.17%)
+├── references/                       # Progressive-disclosure playbooks (N=176 synced)
+│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suite 1 (93.25%) & Suite 4 (95.45%)
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
 │   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, LUFS, static separation & ducking
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
 │   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, cluster multipliers & hook engineering
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
-├── scripts/                          # Portable Python CLI auditors & test suite
+├── scripts/                          # Portable Python CLI auditors, scaffolder & test suite
 │   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer
-│   ├── preflight_audit.py            # 4-Gate Viral Filter + pacing/prosody script auditor
-│   ├── prosody_check.py              # Standalone voice.wav / face.mp4 prosody & LUFS auditor
-│   └── test_cli.py                   # Portable unittest regression suite for all CLI auditors
+│   ├── scaffold_script.py            # Zero-dependency 6-preset 4-Gate-compliant script.md scaffolder
+│   ├── preflight_audit.py            # 4-Gate Viral Filter + dry-voice & prosody script auditor
+│   ├── prosody_check.py              # Standalone voice.wav / face.mp4 prosody & Long-Form Suite 4b auditor
+│   └── test_cli.py                   # Portable unittest regression suite (10 tests, all 6 presets)
 └── library/                          # Modular Remotion production library
     ├── src/
     │   ├── core/                     # Timeline engine, prosody cuts, safe zones, motion tokens
@@ -140,12 +141,22 @@ python scripts/generate_demo_audio.py --script examples/short_workflow_walkthrou
 npm run render -- --script=examples/short_workflow_walkthrough.md --media-dir=out/demo_workflow --timing=out/demo_workflow/audio_timing.json --out=out/short_workflow_demo.mp4
 npm run qa:sheet -- out/short_workflow_demo.mp4
 
-# C. short_demo (9.2/10 — tool-replace)
+# C. short_contrarian_demo (9.6/10 — contrarian-story)
+python scripts/generate_demo_audio.py --script examples/short_contrarian_story.md --voice-out out/demo_contrarian/voice.wav --bgm-out out/demo_contrarian/bgm.wav --timing-out out/demo_contrarian/audio_timing.json
+npm run render -- --script=examples/short_contrarian_story.md --media-dir=out/demo_contrarian --timing=out/demo_contrarian/audio_timing.json --out=out/short_contrarian_demo.mp4
+npm run qa:sheet -- out/short_contrarian_demo.mp4
+
+# D. short_rapid_tips_demo (9.5/10 — rapid-tips)
+python scripts/generate_demo_audio.py --script examples/short_rapid_tips.md --voice-out out/demo_rapid_tips/voice.wav --bgm-out out/demo_rapid_tips/bgm.wav --timing-out out/demo_rapid_tips/audio_timing.json
+npm run render -- --script=examples/short_rapid_tips.md --media-dir=out/demo_rapid_tips --timing=out/demo_rapid_tips/audio_timing.json --out=out/short_rapid_tips_demo.mp4
+npm run qa:sheet -- out/short_rapid_tips_demo.mp4
+
+# E. short_demo (9.5/10 — tool-replace)
 python scripts/generate_demo_audio.py --script examples/short_tool_replace.md --voice-out out/demo_short/voice.wav --bgm-out out/demo_short/bgm.wav --timing-out out/demo_short/audio_timing.json
 npm run render -- --script=examples/short_tool_replace.md --media-dir=out/demo_short --timing=out/demo_short/audio_timing.json --out=out/short_demo.mp4
 npm run qa:sheet -- out/short_demo.mp4
 
-# D. long_demo (9.4/10 — deep-tutorial-16x9, zero burned-in captions)
+# F. long_demo (9.4/10 — deep-tutorial-16x9, zero burned-in captions)
 python scripts/generate_demo_audio.py --script examples/long_deep_tutorial.md --voice-out out/demo_long/voice.wav --bgm-out out/demo_long/bgm.wav --timing-out out/demo_long/audio_timing.json
 npm run render -- --script=examples/long_deep_tutorial.md --media-dir=out/demo_long --timing=out/demo_long/audio_timing.json --timeline-out=src/generated/timeline_long.json --composition=DeepTutorial16x9 --out=out/long_demo.mp4
 npm run qa:sheet -- out/long_demo.mp4
@@ -160,9 +171,10 @@ npm run qa:sheet -- out/long_demo.mp4
 | Command | Purpose | Key Flags | Exit Codes |
 |---|---|---|---|
 | `python scripts/idea_scorer.py` | Scores single idea or batch JSON against cluster multipliers, hook length (`<= 16w`), visual proof, and jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
+| `python scripts/scaffold_script.py` | Scaffolds a `100/100` 4-Gate-compliant `script.md` skeleton for any of the 6 presets | `--preset`, `--title`, `--out`, `--bgm-mode {calm,dry}`, `--cta`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`, incl. `pure-dry-voice`) + prosody/jargon checks | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
-| `python scripts/prosody_check.py <media>` | Measures dead air (`> 600ms`), breath/beat pauses, segmented WPM, LUFS/RMS/true peak, and static mix separation | `--bgm <file>`, `--whisper`, `--silence-db`, `--max-dead-air-ms`, `--strict`, `--json` | `0` pass / `1` issue fail / `2` error |
-| `python scripts/test_cli.py` | Runs portable `unittest` regression suite across all CLI auditors & `library/examples/*.md` | `-v` | `0` pass / `1` fail |
+| `python scripts/prosody_check.py <media>` | Measures dead air (`> 600ms`), ASR, breath/beat pauses, WPM, LUFS/peak, and BGM ducking / Long-Form Suite 4b gates | `--bgm <file>`, `--format {short,long}`, `--whisper`, `--silence-db`, `--max-dead-air-ms`, `--strict`, `--json` | `0` pass / `1` issue fail / `2` error |
+| `python -m unittest -v scripts/test_cli.py` | Runs portable `unittest` regression suite across all CLI auditors, 6-preset scaffolder & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
 
@@ -182,7 +194,7 @@ npm run qa:sheet -- out/long_demo.mp4
 ## Presets & Documentation
 
 - [SKILL.md](./SKILL.md) — Agent entrypoint and 4-step Advisor-First workflow
-- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suite 1 (`93.74%`) & Suite 4 (`97.35%`) invariants
+- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suite 1 (`93.25%`) & Suite 4 (`95.45%`) invariants
 - [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) — 6 presets (`tool-replace`, `workflow-walkthrough`, `concept-simplifier`, `contrarian-story`, `rapid-tips`, `deep-tutorial-16x9`) & shot directive reference
 - [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) — WPM, pause taxonomy, LUFS, static separation & dynamic ducking guide
 - [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) — Anonymized editorial style archetypes
