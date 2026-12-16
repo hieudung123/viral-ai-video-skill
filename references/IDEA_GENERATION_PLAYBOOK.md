@@ -17,24 +17,26 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 
 ---
 
-## 2. Suite 5 Organic Topic-Cluster Multipliers (`N=249` Corpus, `n=223` Organic General-AI Videos, Paid-Ad Outliers Excluded)
+## 2. Suite 5 Organic Topic-Cluster Multipliers (`N=272` Corpus Across `40` Creators, `n=246` Organic General-AI Videos, `0` Paid Ads, `0` Small-Sample Caveats!)
 
-| Cluster Key (`--cluster`) | `N` (`Creators`) | Organic Median | Viral Hit Rate | Recommended Preset | Strategy & Risk Profile |
+Excluding paid-amplification outliers, organic topic selection drives a **`5.4×` median multiplier spread**:
+
+| Cluster Key (`--cluster`) | Organic `n` (`Creators`) | Organic Median | Viral Hit Rate | Recommended Preset | Strategy & Risk Profile |
 |---|---:|---:|---:|---|---|
-| `ai_comparison` | `26` (`16`) | **`3.73x`** | **`76.9%`** (`20/26`) | `tool-replace` | Highest viral hit rate (`76.9%`). Run a real head-to-head task test between two mainstream tools. |
-| `free_tool_hack` *(legacy: `tool_tip_build`)* | `26` (`14`) | **`3.63x`** | **`73.1%`** (`19/26`) | `tool-replace` | Top-tier organic utility median (`3.63x`). Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` / `comment-keyword`. |
-| `prompt_trick` | `16` (`13`) | **`3.61x`** | **`62.5%`** (`10/16`) | `rapid-tips` | Concrete before/after prompt upgrades with visible side-by-side output. |
-| `plain_english_ai_news` *(legacy: `model_news_breakthrough`)* | `65` (`24`) | **`3.03x`** | **`50.8%`** (`33/65`) | `concept-simplifier` | High-upside plain-English news tier. Rescue with an everyday analogy on a clean white canvas. |
-| `human_story_contrarian` *(legacy: `tech_drama_warning` / `human_story_scifi`)* | `7` (`2`) | **`2.88x`** | `42.9%` (`3/7`) | `contrarian-story` | High ceiling (`39.3x`) when grounded in relatable stakes; split opener + `none` CTA. |
-| `non_coder_workflow` | `43` (`19`) | `1.10x` | `46.5%` (`20/43`) | `workflow-walkthrough` | Execution-sensitive (`51.2x` max). Show finished output at `0:00` and keep steps crystal clear. |
-| `everyday_productivity` | `36` (`14`) | `1.00x` | `47.2%` (`17/36`) | `workflow-walkthrough` | Quantify exact time/effort saved at Frame 0 with concrete screen proof. |
-| `promo_event` | `4` (`2`) | **`0.69x`** | **`0.0%`** (`0/4`) | Reframe to `free_tool_hack` | Reject/reframe tier (`0.0%` viral). Convert announcements into a concrete free user workflow. |
+| `ai_comparison` | `27` (`17`) | **`3.71x`** | **`74.1%`** (`20/27`) | `tool-replace` | **Tier 1 Top Multiplier (`3.71x`).** Run a real head-to-head live task test between two mainstream tools. |
+| `free_tool_hack` *(legacy: `tool_tip_build`)* | `28` (`16`) | **`3.63x`** | **`75.0%`** (`21/28`) | `tool-replace` | **Tier 1 Highest Win Rate (`75.0%`).** Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` / `comment-keyword`. |
+| `prompt_trick` | `18` (`14`) | **`3.61x`** | **`66.7%`** (`12/18`) | `rapid-tips` | **Tier 1 Evergreen (`3.61x`).** Concrete before/after prompt rule viewers can copy in 10 seconds. |
+| `human_story_contrarian` *(legacy: `tech_drama_warning` / `human_story_scifi`)* | **`20` (`8`)** | **`3.20x`** | **`55.0%`** (`11/20`) | `contrarian-story` | **Tier 1 Validated (`8` Creators, caveat eliminated!).** Real human stakes or contrarian myth-busting; split opener + `none` CTA. |
+| `plain_english_ai_news` *(legacy: `model_news_breakthrough`)* | `65` (`25`) | **`3.03x`** | `50.8%` (`33/65`) | `concept-simplifier` | High ceiling / coin-flip floor (`50.8%`). Only wins with visual metaphor or clear consumer stakes on a clean white canvas. |
+| `non_coder_workflow` | `47` (`22`) | `1.10x` | `46.8%` (`22/47`) | `workflow-walkthrough` | Execution-sensitive. Show tangible Frame-0 finished artifact + brisk `0–60 s` intro to avoid `<= 1x`. |
+| `everyday_productivity` | `37` (`15`) | `1.00x` | `45.9%` (`17/37`) | `workflow-walkthrough` | Generic tips flop (`0.7–1.0x`); pair with a free tool or live comparison and quantify exact time saved at Frame 0 `[guess]`. |
+| `promo_event` | `4` (`2`) | **`0.69x`** | **`0.0%`** (`0/4`) | Reframe to `free_tool_hack` | **Fatal Flop Trap (`0.0%` viral).** Never disguise a workshop/event/product pitch as organic content! |
 
 ---
 
 ## 3. Hook Engineering Rules (`<= 16` Words, `< 5 s`, Zero Greeting)
 
-In the **`N=249` (`v2.3`)** corpus (`35` Short creators & `22` Long creators), **`100.0%` (`88/88`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `130.0 ms`), **`>= 2` hook cuts in `0–5 s`** lifts Short hit rate by **`+19.7 pp`** (`44.3%` vs `24.6%`) and Long-Form hit rate by **`+11.7 pp`** (`33.3%` vs `21.6%`), and **`21/21` paired Long-Form creators** confirm sustained cut cadence (`1.45` vs `0.82/10s`, `6.865 s` vs `11.97 s` avg shot) and single-system depth beat static slogs and weekly news recaps. See [HOOK_FORMULAS_AND_TEMPLATES.md](./HOOK_FORMULAS_AND_TEMPLATES.md) for 36 ready-to-use fill-in-the-blank templates. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
+In the **`N=272` (`v7`)** corpus across **`40` creators** (`32` paired Short creators & `23` paired General-AI Long creators), **`99.0%` (`99/100`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `130 ms`), **`>= 2` hook cuts in `0–5 s`** lifts Short hit rate by **`+18.9 pp`** (`41.0%` vs `22.1%`, `r=+0.235`) and Long-Form hit rate by **`+13.7 pp`** (`36.8%` vs `23.1%`), and **`23` paired Long-Form creators** confirm front-loaded `0–60 s` intro momentum (**`1.67` vs `1.00 cuts/10s`**, **`17/23 = 73.9%` paired**, **`1.42×` intro-to-body ratio**) plus brisk overall cadence (**`1.42` vs `0.80/10s`**, `7.00 s` vs `12.20 s` avg shot) beat static `< 0.7/10s` slogs and generic tool-lists. See [HOOK_FORMULAS_AND_TEMPLATES.md](./HOOK_FORMULAS_AND_TEMPLATES.md) for 36 ready-to-use fill-in-the-blank templates. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
 
 ### High-Converting Hybrid Hook Formulas
 1. **Cost Pain + Free Replacement:** *"Stop paying $60 a month for three separate apps when one free browser tool does it."* (`16` words)
@@ -44,15 +46,15 @@ In the **`N=249` (`v2.3`)** corpus (`35` Short creators & `22` Long creators), *
 5. **Analogy Rescue (for AI News):** *"Imagine an assistant that reads every manual on your shelf before answering—that just became free."* (`16` words)
 
 ### Frame-0 Visual Proof Receipt
-Every idea MUST specify what appears on screen at **`0:00–0:03`** (and `0–10 s` for Longs — avoid static/silent `> 5 s` slides, grab-bag *"weekly roundup"* disclaimers, or first-minute sponsor reads over weak hooks):
+Every idea MUST specify what appears on screen at **`0:00–0:03`** (and `0–10 s` for Longs — avoid static/silent `> 5 s` slides, generic tool-list dumps, or first-minute sponsor reads over weak hooks):
 - Good: *"Live side-by-side browser split: raw voice memo on left, formatted action-item table on right."*
 - Bad: *"Me talking to camera about productivity."* (Fails `Gate V03` and `idea_scorer.py` proof check.)
 
-### Long-Form (`16:9`) Framing Add-On (`N=73` GA Longs, `21/21` Paired Creators)
+### Long-Form (`16:9`) Framing Add-On (`N=77` GA Longs, `23` Paired Creators)
 When pitching a `16:9` tutorial (`--format long`), pair the single-thesis outcome hook with:
-- **`12–21 min` complete depth** (`12.7 min` viral med; `+33.8 s` paired depth edge) with **`43%–73%` live screen-demo share**,
-- **Sustained visual cadence across Intro AND Body:** `overall >= 1.45 cuts/10s` (`avg_shot <= 6.9 s`), `0–60 s >= 1.67/10s`, **`> 60 s >= 1.20/10s`** + `6–10` clear chapters and a **mid-video macro re-hook at `45%–60%`**, and
-- **1 copyable free description artifact** (prompt doc, checklist, or template).
+- **`10–22 min` single-system A-to-Z masterclass depth** with **`43%–73%` live screen-demo share**,
+- **Bimodal visual cadence:** `0–60 s` intro at **`1.7–4.5 cuts/10s`** (**`1.42×` intro-to-body ratio**, `17/23 = 73.9%` paired!) transitioning into calm **`1.1–2.0 cuts/10s`** body walkthroughs (`overall >= 1.42/10s`, `avg_shot <= 7.0 s`; NEVER `< 0.7/10s` static slogs) + a **macro re-hook at `35%–70%`**, and
+- **1 copyable free description artifact** (prompt doc, checklist, or template) with a `< 15 s` `watch-next` / `link-in-bio` / `comment-keyword` outro.
 
 ---
 

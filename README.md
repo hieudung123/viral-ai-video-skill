@@ -2,7 +2,7 @@
 
 An open, portable **Agent Skill + Pre-Flight Audit CLI Suite + Modular 6-Preset Remotion Library** for planning, auditing, and rendering high-retention, general-audience AI videos in both **Vertical Short-Form (`9:16`, `1080×1920`)** and **Horizontal Long-Form (`16:9`, `1920×1080`)**.
 
-Calibrated against an **`N=249` (`v2.3`)** verified empirical corpus (`172` Shorts across `35` creators + `77` Long-Form tutorials across `22` creators; **`225` General-AI** [`152` Shorts + `73` Longs across `21/21` paired creators] / **`24` Dev-Specialized**; `92.11%` Suite 1 Short invariants, `95.45%` Core 6 Long-Form invariants [`90.69%` pooled], and `100%` [`249/249`] audio prosody telemetry), with zero developer jargon, zero third-party brand leaks, and zero hardcoded paths.
+Calibrated against an **`N=272` (`v7`)** verified empirical corpus across **`40` creators** (`191` Shorts + `81` Long-Form tutorials; **`248` General-AI** [`171` Shorts across `32` paired creators + `77` Longs across `23` paired creators, `80/81` bimodal] / **`24` Dev-Specialized**; `91.40%` Suite 1 Short invariants, `90.81%` Suite 4 Long-Form invariants [`74/81 = 91.4%` caption-free, `58/77 = 75.3%` pure dry GA Longs], `17/23 = 73.9%` paired Long intro velocity [`1.67` vs `1.00/10s`, `1.42×` ratio], `n=246` organic Suite 5 multipliers with **`0` small-sample caveats**, and `100%` [`272/272`] audio prosody telemetry), with zero developer jargon, zero third-party brand leaks, and zero hardcoded paths.
 
 ---
 
@@ -29,16 +29,16 @@ viral-ai-video-skill/
 ├── SKILL.md                          # Open Agent Skills entrypoint (Advisor-First workflow)
 ├── README.md                         # Overview, installation, QA demos & CLI reference
 ├── LICENSE                           # MIT License
-├── references/                       # Progressive-disclosure playbooks (N=249 v2.3 synced)
-│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suites 1–5 (92.11% Shorts / 95.45% Long Core 6)
+├── references/                       # Progressive-disclosure playbooks (N=272 v7 synced)
+│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suites 1–5 (91.40% Shorts / 90.81% Longs)
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
-│   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, sustained Long cadence, LUFS & ducking
+│   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, bimodal Long cadence (1.42x), LUFS & ducking
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
-│   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=223) & hook engineering
+│   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=246, 0 caveats) & hook engineering
 │   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 36 anonymized fill-in-the-blank general-AI hook templates
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
 ├── scripts/                          # Portable Python CLI auditors, compiler, planner & tests
-│   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer (Suite 5 n=223)
+│   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer (Suite 5 n=246)
 │   ├── idea_to_script.py             # Compiles any video_ideas.json idea into a 100/100 script.md
 │   ├── scaffold_script.py            # Zero-dependency 6-preset 4-Gate-compliant script.md scaffolder
 │   ├── preflight_audit.py            # 4-Gate Viral Filter + dry-voice & sustained-cadence auditor
@@ -129,7 +129,7 @@ python scripts/test_cli.py -v
 python scripts/prosody_check.py path/to/voice.wav
 # Static mix separation (vocal_over_bgm_delta_db >= +10.0 dB) & Whisper WPM curve:
 python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav --whisper --json
-# Long-Form sustained cadence & loudness audit (no LF07 1.3x ratio trap):
+# Long-Form bimodal cadence & loudness audit (1.7-4.5/10s intro -> 1.1-2.0/10s body):
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format long --strict
 ```
@@ -183,7 +183,7 @@ npm run qa:sheet -- out/short_demo.mp4
 
 | Command | Purpose | Key Flags | Exit Codes |
 |---|---|---|---|
-| `python scripts/idea_scorer.py` | Scores single idea or batch JSON against Suite 5 multipliers (`n=223`), hook length (`<= 16w`), proof & jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
+| `python scripts/idea_scorer.py` | Scores single idea or batch JSON against Suite 5 multipliers (`n=246`, `0` caveats), hook length (`<= 16w`), proof & jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
 | `python scripts/idea_to_script.py` | Compiles any idea from `video_ideas.json` by `--id` into a `100/100` 4-Gate-compliant `script.md` | `--bank`, `--id`, `--out`, `--hook-index {1,2,3}`, `--bgm-mode {calm,dry}`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/scaffold_script.py` | Scaffolds a `100/100` 4-Gate-compliant `script.md` skeleton for any of the 6 presets | `--preset`, `--title`, `--out`, `--bgm-mode {calm,dry}`, `--cta`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`, incl. `pure-dry-voice`) + Long-Form sustained cadence (`>= 1.45/10s`, `<= 6.9 s`) | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
@@ -212,7 +212,7 @@ npm run qa:sheet -- out/short_demo.mp4
 ## Presets & Documentation
 
 - [SKILL.md](./SKILL.md) — Agent entrypoint and 4-step Advisor-First workflow
-- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suites 1–5 (`N=249` `v2.3`: `92.11%` Shorts / `95.45%` Long Core 6, `21/21` paired Long creators, Suite 5 `n=223`)
+- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suites 1–5 (`N=272` `v7` across `40` creators: `91.40%` Shorts / `90.81%` Longs, `23` paired Long creators, Suite 5 `n=246` with `0` caveats)
 - [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) — 6 presets (`tool-replace`, `workflow-walkthrough`, `concept-simplifier`, `contrarian-story`, `rapid-tips`, `deep-tutorial-16x9`) & shot directive reference
 - [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) — WPM, pause taxonomy, sustained Long-Form cut cadence, LUFS, static separation & dynamic ducking guide
 - [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) — Anonymized editorial style archetypes

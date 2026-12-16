@@ -11,9 +11,9 @@ Outputs a research-backed Jump-Cut & Punch-In Plan (Markdown by default, or `--j
   - Identifies 300-600 ms dramatic pauses & emphasis boundaries as 1.0x -> 1.15x punch-in
     or B-roll/screen cut triggers.
   - Audits 0-5s Hook Cuts (>= 2 target per Gate V03).
-  - For `--format long`, enforces sustained absolute cut cadence across Intro AND Body
-    (overall >= 1.45/10s, intro 0-60s >= 1.67/10s, body >60s >= 1.20/10s, avg shot <= 6.9s
-    per N=249 Suite 4b; drops the refuted LF07 intro >= 1.3x body ratio gate).
+  - For `--format long`, enforces bimodal & sustained cut cadence across Intro AND Body
+    (overall >= 1.42/10s, intro 0-60s >= 1.67/10s, body >60s >= 1.18/10s, avg shot <= 7.0s
+    per N=272 Suite 4b across 23 paired GA Long creators).
 """
 
 from __future__ import annotations
@@ -137,7 +137,7 @@ def build_cut_plan(
             cut_triggers.append({
                 "time_s": cur_seg["start_s"],
                 "pause_ms": gap_ms,
-                "trigger_type": "BROLL_OR_SCREEN_CUT" if is_broll else ("PUNCH_IN_115X" if punched_in else "WIDE_RESET_100X"),
+                "trigger_type": "BROLL_OR_SCREEN_CUT" if is_broll else ("PUNCH_IN_115PCT" if punched_in else "WIDE_RESET_100PCT"),
                 "zoom": "1.00x (B-roll)" if is_broll else ("1.15x" if punched_in else "1.00x"),
                 "cue_text": cur_seg["text"][:48],
             })
@@ -176,10 +176,10 @@ def build_cut_plan(
         avg_shot_s = round(dur / max(1, len(cut_triggers) + 1), 2)
         ratio = round(intro_rate / max(0.05, body_rate), 2) if body_dur >= 10.0 and body_rate > 0 else 0.0
         sustained_pass = (
-            (overall_cuts_per_10s >= 1.45)
-            and (avg_shot_s <= 6.9)
+            (overall_cuts_per_10s >= 1.42)
+            and (avg_shot_s <= 7.0)
             and (intro_rate >= 1.67)
-            and (body_dur < 10.0 or body_rate >= 1.20)
+            and (body_dur < 10.0 or body_rate >= 1.18)
         )
         long_bimodal = {
             "intro_cuts_0_60s": intro_cuts,
@@ -193,8 +193,8 @@ def build_cut_plan(
         }
         if not sustained_pass:
             warnings.append(
-                f"Long-form sustained cut cadence below N=249 Suite 4b target: overall={overall_cuts_per_10s}/10s (>=1.45), "
-                f"avg_shot={avg_shot_s}s (<=6.9s), intro={intro_rate}/10s (>=1.67), body={body_rate}/10s (>=1.20)."
+                f"Long-form sustained cut cadence below N=272 Suite 4b target: overall={overall_cuts_per_10s}/10s (>=1.42), "
+                f"avg_shot={avg_shot_s}s (<=7.0s), intro={intro_rate}/10s (>=1.67), body={body_rate}/10s (>=1.18)."
             )
 
     return {
@@ -229,8 +229,8 @@ def render_markdown(plan: dict[str, Any], source_label: str) -> str:
     if plan["long_bimodal"]:
         lb = plan["long_bimodal"]
         lines.append(
-            f"- **Long-Form Sustained Cadence (N=249 Suite 4b):** Overall `{lb['overall_cuts_per_10s']}/10s` (`avg {lb['avg_shot_s']}s <= 6.9s`) | "
-            f"Intro `{lb['intro_cuts_per_10s']}/10s` (`>= 1.67`) | Body `{lb['body_cuts_per_10s']}/10s` (`>= 1.20`) "
+            f"- **Long-Form Bimodal Cadence (N=272 Suite 4b):** Overall `{lb['overall_cuts_per_10s']}/10s` (`avg {lb['avg_shot_s']}s <= 7.0s`) | "
+            f"Intro `{lb['intro_cuts_per_10s']}/10s` (`>= 1.67`) | Body `{lb['body_cuts_per_10s']}/10s` (`>= 1.18`) "
             f"-> **{'PASS' if lb['sustained_pass'] else 'BELOW SUSTAINED TARGET'}**"
         )
 

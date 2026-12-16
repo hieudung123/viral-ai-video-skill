@@ -290,7 +290,7 @@ def audit_audio(
     if fmt == "long" and duration_s >= 3.0:
         if active_speech_ratio < 0.74:
             issues.append(
-                f"Long-form active speech ratio {active_speech_ratio:.3f} is too loose (need >= 0.74 per N=249 Suite 4b)."
+                f"Long-form active speech ratio {active_speech_ratio:.3f} is too loose (need >= 0.74 per N=272 Suite 4b)."
             )
         if loudness["integrated_lufs"] < -20.0:
             issues.append(
@@ -322,18 +322,18 @@ def audit_audio(
                 "avg_shot_s": avg_shot_s,
                 "intro_cuts_per_10s": intro_c10,
                 "body_cuts_per_10s": body_c10,
-                "sustained_pass": (overall_c10 >= 1.45 and avg_shot_s <= 6.9) if fmt == "long" else True,
+                "sustained_pass": (overall_c10 >= 1.42 and avg_shot_s <= 7.0) if fmt == "long" else True,
             }
             if fmt == "long" and duration_s >= 25.0:
-                if overall_c10 < 1.45 or avg_shot_s > 6.9:
+                if overall_c10 < 1.42 or avg_shot_s > 7.0:
                     issues.append(
-                        f"Long-form sustained cut cadence failed: {overall_c10}/10s, avg_shot={avg_shot_s}s "
-                        "(N=249 Suite 4b requires overall >= 1.45/10s and avg_shot <= 6.9s)."
+                        f"Long-form cut cadence failed: {overall_c10}/10s, avg_shot={avg_shot_s}s "
+                        "(N=272 Suite 4b requires overall >= 1.42/10s and avg_shot <= 7.0s)."
                     )
                 if duration_s >= 75.0 and intro_c10 < 1.67:
                     warnings.append(f"Long-form intro (0-60s) cadence {intro_c10}/10s < 1.67/10s target.")
-                if body_c10 is not None and duration_s >= 90.0 and body_c10 < 1.20:
-                    warnings.append(f"Long-form body (>60s) cadence {body_c10}/10s < 1.20/10s sustained floor.")
+                if body_c10 is not None and duration_s >= 90.0 and body_c10 < 1.18:
+                    warnings.append(f"Long-form body (>60s) cadence {body_c10}/10s < 1.18/10s floor.")
     if bgm_ducking and not bgm_ducking["ducking_pass"]:
         if fmt == "long":
             issues.append(

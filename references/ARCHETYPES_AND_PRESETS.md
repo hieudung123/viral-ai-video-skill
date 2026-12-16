@@ -1,6 +1,6 @@
 # Archetypes & Remotion Presets
 
-This reference maps the **6 general-audience video archetypes** directly to the **6 Remotion presets**, **6 bundled example scripts**, and **shot directives** implemented in `library/` (**`N=249` `v2.3`** empirical calibration: `172` Shorts across `35` creators + `77` Long-Form tutorials across `22` creators).
+This reference maps the **6 general-audience video archetypes** directly to the **6 Remotion presets**, **6 bundled example scripts**, and **shot directives** implemented in `library/` (**`N=272` `v7`** empirical calibration across **`40` creators**: `191` Shorts + `81` Long-Form tutorials).
 
 ---
 
@@ -8,12 +8,12 @@ This reference maps the **6 general-audience video archetypes** directly to the 
 
 | Preset ID | Remotion Composition | Format & Resolution | Best Topic Cluster (`Suite 5`) | Target Runtime | Target WPM | Captions | Default CTA Mode |
 |---|---|---|---|---|---|---|---|
-| `tool-replace` | `ToolReplace` | Short `9:16` (`1080×1920`) | `ai_comparison` (`3.73x`) / `free_tool_hack` (`3.63x`) | `42–60 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `pinned-comment` |
+| `tool-replace` | `ToolReplace` | Short `9:16` (`1080×1920`) | `ai_comparison` (`3.71x`) / `free_tool_hack` (`3.63x`) | `42–60 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `pinned-comment` |
 | `workflow-walkthrough` | `WorkflowWalkthrough` | Short `9:16` (`1080×1920`) | `non_coder_workflow` / `everyday_productivity` | `45–58 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `comment-keyword` / `pinned-comment` |
 | `concept-simplifier` | `ConceptSimplifier` | Short `9:16` (`1080×1920`) | `plain_english_ai_news` (`3.03x` med, analogy rescue) | `48–62 s` | `170–190` | Collision-lifted pill (`auto`) | `none` |
-| `contrarian-story` | `ContrarianStory` | Short `9:16` (`1080×1920`) | `human_story_contrarian` (`2.88x` med) | `48–62 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `none` |
+| `contrarian-story` | `ContrarianStory` | Short `9:16` (`1080×1920`) | `human_story_contrarian` (`3.20x` med, `8` creators) | `48–62 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `none` |
 | `rapid-tips` | `RapidTips` | Short `9:16` (`1080×1920`) | `prompt_trick` (`3.61x` med, 3–5 tips) | `40–55 s` | `170–205` | Sleek dark pill or pill-free (`auto`) | `comment-keyword` |
-| `deep-tutorial-16x9` | `DeepTutorial16x9` | Long `16:9` (`1920×1080`) | Multi-step workflow + copyable artifact | `12–21 min` *(med `12.7 m` V)* | `175–205` | **`none` (`0` burned-in)** | `none` + description artifact |
+| `deep-tutorial-16x9` | `DeepTutorial16x9` | Long `16:9` (`1920×1080`) | Single-system workflow + copyable artifact | `10–22 min` | `175–205` | **`none` (`0` burned-in)** | `none` + description artifact |
 
 > **Auto-Routing:** Rendering the default `ViralVideo` composition in `library/` automatically routes to the preset declared in your script's YAML frontmatter (`preset: ...`). For `16:9` renders, pass `--composition=DeepTutorial16x9` (or use `npm run render:long`).
 
@@ -82,13 +82,13 @@ Attach via `sfx=<name>` on any shot directive:
 ## 4. Archetype-Specific Structural Blueprints
 
 ### Short-Form (`9:16`) Standard 4-Beat Flow (`42–60 s`)
-1. **`## [HOOK]` (`0:00–0:05`, `>= 2` cuts lifts hit rate `+19.7 pp`):** Open immediately (`<= 350 ms` TTFW) with `SPLIT` (`<= 16` words, zero greeting) -> `HIGHLIGHT_SWEEP` or `PROOF_CARD` confirming the tangible payoff.
+1. **`## [HOOK]` (`0:00–0:05`, `>= 2` cuts lifts hit rate `+18.9 pp`):** Open immediately (`<= 350 ms` TTFW) with `SPLIT` (`<= 16` words, zero greeting) -> `HIGHLIGHT_SWEEP` or `PROOF_CARD` confirming the tangible payoff.
 2. **`## [PROOF]` (`0:05–0:20`):** Live `SCREEN` or `CONCEPT_DIAGRAM` showing the exact first action + `PROOF_CARD` quantifying the result (time/money/effort saved).
-3. **`## [DEMO]` / `## [PAYOFF]` (`0:20–0:44`):** Mid-video re-hook (`~35%–55%` runtime, `92.0%` viral floor) + 2–3 calm `SCREEN` / `HIGHLIGHT_SWEEP` / `CONCEPT_DIAGRAM` beats (`2.2–4.5 cuts/10s`, `3.49 s` viral med shot).
+3. **`## [DEMO]` / `## [PAYOFF]` (`0:20–0:44`):** Mid-video re-hook (`~35%–55%` runtime) + 2–3 calm `SCREEN` / `HIGHLIGHT_SWEEP` / `CONCEPT_DIAGRAM` beats (`2.2–4.8 cuts/10s`, `3.97 s` viral med shot).
 4. **`## [CTA]` (`0:44–0:52`):** `END_LOOP` with `ctaMode="pinned-comment"`, `"comment-keyword"`, or `"none"`.
 
-### Long-Form (`16:9`) Screen-First Chapter Blueprint (`deep-tutorial-16x9`, `N=77` Verified Longs)
-1. **Zone 1 — Outcome Hook & Roadmap (`0:00–0:60`, `>= 1.67 cuts/10s`, concrete `0–10 s` proof):** `PIP_SCREENCAST` showing the finished result on Frame 0 (never sit on a static intro slide or embed a first-minute sponsor read over a weak hook) -> `RADIAL_ROADMAP` overview (`activeStep=0`) setting expectations (`6–10` chapters).
-2. **Zone 2 — Sustained Screen-First Chapters (`43%–73%` demo share; `overall >= 1.45/10s`, `avg_shot <= 6.9 s`, `body >60s >= 1.20/10s`, `0` burned-in captions):** Repeat per chapter: `RADIAL_ROADMAP` (`activeStep=N`) -> calm `PIP_SCREENCAST` (`pip=true` with copyable prompt/template callout) -> full-width `PIP_SCREENCAST` (`pip=false`) showing live output. Note: `LF07` (`intro >= 1.3x body` ratio) is dropped — keep **both** intro (`>= 1.67/10s`) and body (`>= 1.20/10s`) visually dynamic, plus a **mid-video macro re-hook at `45%–60%`** (`73/73` GA Longs).
-3. **Audio Posture (Dry Voice Default):** Set `bgm: "none"` / `bgm_volume: 0.0` for pure dry voice (`74.0%` of GA Longs run `0` BGM), OR quiet `-22` to `-33 dB` / `TwoZoneAudioMixer` (`27.8%` viral Longs, dropping `>= 25 dB` after `0:60`).
-4. **Outro:** `END_CREDITS` (`ctaMode="none"`) pointing to the free copyable template in the description (`0 s` needy end-slate).
+### Long-Form (`16:9`) Screen-First Chapter Blueprint (`deep-tutorial-16x9`, `N=81` Verified Longs / `23` Paired GA Creators)
+1. **Zone 1 — Outcome Hook & Roadmap (`0:00–0:60`, `1.7–4.5 cuts/10s`, `1.42×` intro-to-body ratio, `17/23 = 73.9%` paired!):** `PIP_SCREENCAST` showing the finished result on Frame 0 (never sit on a static intro slide or embed a first-minute sponsor read over a weak hook) -> `RADIAL_ROADMAP` overview (`activeStep=0`) setting expectations (`6–10` chapters).
+2. **Zone 2 — Screen-First Chapters (`43%–73%` demo share; `overall >= 1.42/10s`, `avg_shot <= 7.0 s`, `body >60s 1.1–2.0/10s`, `0` burned-in captions in `74/81 = 91.4%`):** Repeat per chapter: `RADIAL_ROADMAP` (`activeStep=N`) -> calm `PIP_SCREENCAST` (`pip=true` with copyable prompt/template callout) -> full-width `PIP_SCREENCAST` (`pip=false`) showing live output. Keep **both** intro (`1.7–4.5/10s`) and body (`1.1–2.0/10s`) visually dynamic (NEVER `< 0.7/10s` static slogs), plus a **mid-video macro re-hook at `35%–70%`**.
+3. **Audio Posture (Dry Voice Default):** Set `bgm: "none"` / `bgm_volume: 0.0` for pure dry voice (`58/77 = 75.3%` of GA Longs run `0` BGM), OR **Two-Zone** `TwoZoneAudioMixer` (`19/77 = 24.7%`, dropping `-9` to `-34 dB` after `0:60`; `0/81` loud body BGM).
+4. **Outro:** `END_CREDITS` (`ctaMode="none"`) pointing to the free copyable template in the description (`< 15 s` clean handoff).
