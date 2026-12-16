@@ -13,7 +13,8 @@
     "render:preview": "node scripts/render.mjs --frames=0-150 --out=out/preview_5s.mp4",
     "render": "node scripts/render.mjs --out=out/short.mp4",
     "render:long": "node scripts/render.mjs --script=examples/long_deep_tutorial.md --timeline-out=src/generated/timeline_long.json --composition=DeepTutorial16x9 --out=out/long_16x9.mp4",
-    "qa:sheet": "node scripts/qa-contact-sheet.mjs"
+    "qa:sheet": "node scripts/qa-contact-sheet.mjs",
+    "e2e:smoke": "node scripts/e2e-smoke.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",

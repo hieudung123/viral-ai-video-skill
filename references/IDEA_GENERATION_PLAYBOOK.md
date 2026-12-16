@@ -31,7 +31,7 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 
 ## 3. Hook Engineering Rules (`<= 16` Words, `< 5 s`, Zero Greeting)
 
-In the **`N=149`** corpus, **`79%` (`19/24`)** of verified Longs combine **2+ hook angles**, **`100%` (`62/62`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `115 ms`), and **`>= 2` hook cuts in `0–5 s`** lifts viral hit rate by **`+22.5 pp`** (`50.0%` viral vs `27.5%` baseline). Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
+In the **`N=182`** corpus, **`100%` (`64/64`)** of viral General-AI Shorts across `22/22` creators begin speaking `<= 500 ms` (median `120 ms`), **`>= 2` hook cuts in `0–5 s`** lifts Short hit rate by **`+22.8 pp`** (`48.4%` vs `25.6%`) and Long-Form hit rate by **`+17.0 pp`** (`42.9%` vs `25.9%`), and **`13`-creator paired Long-Form baselines** show single-thesis outcome framing beats grab-bag weekly news recaps. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
 
 ### High-Converting Hybrid Hook Formulas
 1. **Cost Pain + Free Replacement:** *"Stop paying $60 a month for three separate apps when one free browser tool does it."* (`16` words)
@@ -41,15 +41,15 @@ In the **`N=149`** corpus, **`79%` (`19/24`)** of verified Longs combine **2+ ho
 5. **Analogy Rescue (for AI News):** *"Imagine an assistant that reads every manual on your shelf before answering—that just became free."* (`16` words)
 
 ### Frame-0 Visual Proof Receipt
-Every idea MUST specify what appears on screen at **`0:00–0:03`** (and `0–10 s` for Longs — avoid static `> 5 s` slides or *"weekly roundup"* disclaimers):
+Every idea MUST specify what appears on screen at **`0:00–0:03`** (and `0–10 s` for Longs — avoid static/silent `> 5 s` slides, grab-bag *"weekly roundup"* disclaimers, or first-minute sponsor reads over weak hooks):
 - Good: *"Live side-by-side browser split: raw voice memo on left, formatted action-item table on right."*
 - Bad: *"Me talking to camera about productivity."* (Fails `Gate V03` and `idea_scorer.py` proof check.)
 
-### Long-Form (`16:9`) Framing Add-On (`N=24` Verified Longs)
-When pitching a `16:9` tutorial (`--format long`), pair the hook with:
-- **`10–20 min` complete depth** (`13.0 m` viral med vs `8.9 m` baseline) with **`43%–73%` live screen-demo share**,
-- **`6–10` clear chapters** (med `8`) with a **mid-video macro re-hook at `45%–60%`**, and
-- **1 copyable free description artifact** (prompt doc, checklist, or template — `16/24 = 66.7%` overall).
+### Long-Form (`16:9`) Framing Add-On (`N=52` Verified Longs)
+When pitching a `16:9` tutorial (`--format long`), pair the single-thesis outcome hook with:
+- **`12–21 min` complete depth** (`13.8 m` viral med; `+2.3 m` deeper within paired creators) with **`43%–73%` live screen-demo share**,
+- **`1.2–2.5 cuts/10s`** overall visual movement (`6.61 s` viral avg shot vs `8.89 s` baseline) + **`6–10` clear chapters** and a **mid-video macro re-hook at `45%–60%`**, and
+- **1 copyable free description artifact** (prompt doc, checklist, or template).
 
 ---
 

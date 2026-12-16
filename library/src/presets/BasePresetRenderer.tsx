@@ -181,6 +181,7 @@ export const ShotDispatcher: React.FC<{
       return (
         <RadialRoadmap
           title={asStr(shot.props.title) || 'Workflow Roadmap'}
+          chapterLabel={shot.beat.replace(/_/g, ' ')}
           steps={steps}
           activeStep={asNum(shot.props.activeStep, 0)}
           detailText={shot.narration}

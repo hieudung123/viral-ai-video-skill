@@ -274,5 +274,73 @@ class TestScaffoldScript(unittest.TestCase):
                     self.assertEqual(data["metrics"]["bgm_mode"], expected_bgm)
 
 
+class TestIdeaToScript(unittest.TestCase):
+    def test_compile_short_and_long_ideas_pass_preflight_100(self) -> None:
+        sample_bank = {
+            "ideas": [
+                {
+                    "id": "DEMO-S01",
+                    "pillar": "Everyday Productivity Hacks",
+                    "working_title": "Turn Messy Voice Notes Into Clean Action Lists",
+                    "format": "Short",
+                    "remotion_preset": "workflow-walkthrough",
+                    "hook_variants": [
+                        {"formula": "Time Savings", "text": "Turn a messy voice memo into a clean action list in twenty seconds."},
+                        {"formula": "Cost Pain", "text": "Stop paying for meeting apps when this free browser tool works faster."},
+                    ],
+                    "frame_0_visual_proof": "Split screen showing raw voice memo converting into a clean 3-column task list.",
+                    "mid_video_rehook": "At 45% runtime: 'Here is the one click that formats your Friday summary'",
+                    "expected_cta": "comment-keyword ('Comment NOTES for the free checklist')",
+                },
+                {
+                    "id": "DEMO-L01",
+                    "pillar": "Non-Coder AI Workflows",
+                    "working_title": "Build a Calm Personal Reading Workspace in 10 Minutes",
+                    "format": "Long-form",
+                    "remotion_preset": "deep-tutorial-16x9",
+                    "hook_variants": [
+                        {"formula": "Result Preview", "text": "If fifty saved articles sit unread in your tabs, this calm setup fixes it."},
+                    ],
+                    "frame_0_visual_proof": "Finished weekly reading digest dashboard running in a clean browser window.",
+                    "mid_video_rehook": "At 50% runtime: 'Now turn those single summaries into an automatic Sunday digest'",
+                    "expected_cta": "cta_mode: none (free copyable template in description)",
+                },
+            ]
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank_path = Path(tmpdir) / "ideas.json"
+            bank_path.write_text(json.dumps(sample_bank, indent=2), encoding="utf-8")
+
+            for idea_id, bgm_mode, expected_fmt in [
+                ("DEMO-S01", "calm", "short-9x16"),
+                ("DEMO-S01", "dry", "short-9x16"),
+                ("DEMO-L01", "dry", "long-16x9"),
+            ]:
+                out_md = Path(tmpdir) / f"{idea_id}_{bgm_mode}.md"
+                res_comp = run_cli(
+                    "idea_to_script.py",
+                    [
+                        "--bank", str(bank_path),
+                        "--id", idea_id,
+                        "--hook-index", "1",
+                        "--bgm-mode", bgm_mode,
+                        "--out", str(out_md),
+                    ],
+                )
+                self.assertEqual(res_comp.returncode, 0, msg=res_comp.stderr)
+                res_aud = run_cli("preflight_audit.py", [str(out_md), "--strict", "--json"])
+                self.assertEqual(
+                    res_aud.returncode,
+                    0,
+                    msg=f"{idea_id} ({bgm_mode}) failed strict audit: {res_aud.stdout}\n{res_aud.stderr}",
+                )
+                data = json.loads(res_aud.stdout)
+                self.assertEqual(data["score"], 100)
+                self.assertEqual(data["format"], expected_fmt)
+
+            res_missing = run_cli("idea_to_script.py", ["--bank", str(bank_path), "--id", "NO-SUCH-ID"])
+            self.assertEqual(res_missing.returncode, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

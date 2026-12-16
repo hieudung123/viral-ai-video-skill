@@ -386,15 +386,32 @@ export const PiPScreencast: React.FC<PiPScreencastProps> = ({
           </div>
           <div
             style={{
+              padding: '5px 16px',
+              borderRadius: 999,
+              backgroundColor: EDITORIAL_COLORS.bgWhite,
+              border: `1.5px solid ${EDITORIAL_COLORS.borderInk}`,
               fontFamily: EDITORIAL_FONTS.mono,
-              fontSize: 20,
-              fontWeight: 600,
-              color: EDITORIAL_COLORS.inkMuted,
+              fontSize: 18,
+              fontWeight: 800,
+              color: EDITORIAL_COLORS.ink,
             }}
           >
-            {chapterTitle || 'Live Walkthrough'}
+            {shot.beat.replace(/_/g, ' ')} • {chapterTitle || 'Live Walkthrough'}
           </div>
-          <div style={{ width: 60 }} />
+          <div
+            style={{
+              padding: '4px 14px',
+              borderRadius: 999,
+              backgroundColor: '#DBEAFE',
+              border: '1.5px solid #2563EB',
+              fontFamily: EDITORIAL_FONTS.mono,
+              fontSize: 15,
+              fontWeight: 800,
+              color: '#1E40AF',
+            }}
+          >
+            16:9 HD
+          </div>
         </div>
 
         <div style={{ flex: 1, position: 'relative', overflow: 'hidden', backgroundColor: '#FFFFFF' }}>
@@ -497,9 +514,26 @@ export const PiPScreencast: React.FC<PiPScreencastProps> = ({
                 </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#22C55E' }} />
-                  <span style={{ fontFamily: EDITORIAL_FONTS.mono, fontSize: 16, color: '#94A3B8' }}>
+                  <span style={{ fontFamily: EDITORIAL_FONTS.mono, fontSize: 15, color: '#94A3B8', fontWeight: 700 }}>
                     LIVE VOICEOVER
                   </span>
+                </div>
+                {/* Animated equalizer micro-bars */}
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 5, height: 22, marginTop: 4 }}>
+                  {[0.6, 1.0, 0.75, 0.9, 0.5, 0.85].map((amp, i) => {
+                    const h = Math.max(6, Math.round(8 + amp * 12 * Math.abs(Math.sin(frame * 0.28 + i * 0.9))));
+                    return (
+                      <span
+                        key={i}
+                        style={{
+                          width: 6,
+                          height: h,
+                          borderRadius: 3,
+                          backgroundColor: '#60A5FA',
+                        }}
+                      />
+                    );
+                  })}
                 </div>
               </div>
             </div>

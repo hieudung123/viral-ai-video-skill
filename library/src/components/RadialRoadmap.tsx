@@ -4,6 +4,7 @@ import { EDITORIAL_COLORS, EDITORIAL_FONTS, PASTEL_SWATCHES, fastOpacity, snappy
 
 export interface RadialRoadmapProps {
   title?: string;
+  chapterLabel?: string;
   steps?: string[];
   activeStep?: number; // 1-indexed, 0 = overview
   detailText?: string;
@@ -13,6 +14,7 @@ const DEFAULT_STEPS = ['Capture Input', 'Clean Structure', 'Run Prompt', 'Verify
 
 export const RadialRoadmap: React.FC<RadialRoadmapProps> = ({
   title = 'Workflow Roadmap',
+  chapterLabel,
   steps = DEFAULT_STEPS,
   activeStep = 0,
   detailText,
@@ -31,6 +33,7 @@ export const RadialRoadmap: React.FC<RadialRoadmapProps> = ({
   const nodeW = isHorizontal ? 310 : 270;
 
   const activeLabel = activeStep > 0 ? steps[Math.min(steps.length - 1, activeStep - 1)] : '';
+  const glowPulse = 0.55 + 0.45 * Math.sin(frame * 0.2);
 
   return (
     <AbsoluteFill
@@ -42,6 +45,32 @@ export const RadialRoadmap: React.FC<RadialRoadmapProps> = ({
         opacity: op,
       }}
     >
+      {/* Top chapter-progress indicator pill */}
+      {isHorizontal && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 38,
+            right: 64,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            padding: '10px 22px',
+            borderRadius: 999,
+            backgroundColor: EDITORIAL_COLORS.bgWhite,
+            border: `2.5px solid ${EDITORIAL_COLORS.borderInk}`,
+            boxShadow: '4px 4px 0px rgba(24, 22, 17, 0.85)',
+            fontFamily: EDITORIAL_FONTS.mono,
+            fontSize: 18,
+            fontWeight: 800,
+            color: EDITORIAL_COLORS.ink,
+          }}
+        >
+          <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: EDITORIAL_COLORS.accentBlue }} />
+          <span>{chapterLabel || (activeStep > 0 ? `STEP ${activeStep} OF ${steps.length}` : 'SYSTEM OVERVIEW')}</span>
+        </div>
+      )}
+
       <div
         style={{
           position: 'absolute',
@@ -89,7 +118,7 @@ export const RadialRoadmap: React.FC<RadialRoadmapProps> = ({
         })}
       </svg>
 
-      {/* Center hub */}
+      {/* Center hub with subtle active glow ring */}
       <div
         style={{
           position: 'absolute',
@@ -101,7 +130,7 @@ export const RadialRoadmap: React.FC<RadialRoadmapProps> = ({
           backgroundColor: EDITORIAL_COLORS.ink,
           color: EDITORIAL_COLORS.inkLight,
           border: `5px solid ${EDITORIAL_COLORS.bgWhite}`,
-          boxShadow: '0 14px 36px rgba(24, 22, 17, 0.28)',
+          boxShadow: `0 0 0 ${Math.round(8 + glowPulse * 6)}px rgba(37, 99, 235, ${(0.14 + glowPulse * 0.14).toFixed(2)}), 0 14px 36px rgba(24, 22, 17, 0.28)`,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -116,12 +145,13 @@ export const RadialRoadmap: React.FC<RadialRoadmapProps> = ({
         <span>{activeStep > 0 ? `STEP ${activeStep}` : `${steps.length} STEPS`}</span>
       </div>
 
-      {/* Step nodes (inactive nodes stay cleanly readable at 0.54 opacity) */}
+      {/* Step nodes (active node gets subtle emerald/blue glow ring; inactive stays 0.54 readable) */}
       {steps.map((label, idx) => {
         const angle = (idx / steps.length) * Math.PI * 2 - Math.PI / 2;
         const x = cx + Math.cos(angle) * radius;
         const y = cy + Math.sin(angle) * radius;
         const isActive = activeStep === 0 || activeStep === idx + 1;
+        const isHighlightedSingle = activeStep > 0 && activeStep === idx + 1;
         const nodeEnter = snappyPop(frame, fps, idx * 2);
         const bg = isActive ? PASTEL_SWATCHES[idx % PASTEL_SWATCHES.length] : EDITORIAL_COLORS.surfaceMuted;
 
@@ -138,7 +168,11 @@ export const RadialRoadmap: React.FC<RadialRoadmapProps> = ({
               borderRadius: 20,
               backgroundColor: bg,
               border: `3.5px solid ${isActive ? EDITORIAL_COLORS.borderInk : '#94A3B8'}`,
-              boxShadow: isActive ? '8px 8px 0px rgba(24, 22, 17, 0.88)' : 'none',
+              boxShadow: isHighlightedSingle
+                ? `0 0 0 ${Math.round(6 + glowPulse * 5)}px rgba(37, 99, 235, ${(0.22 + glowPulse * 0.16).toFixed(2)}), 8px 8px 0px rgba(24, 22, 17, 0.9)`
+                : isActive
+                  ? '8px 8px 0px rgba(24, 22, 17, 0.88)'
+                  : 'none',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
