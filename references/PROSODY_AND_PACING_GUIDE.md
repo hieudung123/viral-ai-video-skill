@@ -1,54 +1,45 @@
 # Prosody, Pacing & Audio Engineering Guide
 
-> **Audit Tool:** Run `python scripts/prosody_check.py <voice.wav|face.mp4> [--bgm <bgm.wav>] [--whisper]` on every voice track before rendering.
-> **Evidence Baseline:** Calibrated from **`182/182` (`100%`)** verified `audio_metrics.json` telemetry (`130` Shorts across `25` creators [`110` `general_ai`] + `52` `16:9` Long-Form tutorials across `15` creators [`48` `general_ai`]).
+> **Audit Tool:** Run `python scripts/prosody_check.py <voice.wav|face.mp4> [--format short|long] [--bgm <bgm.wav>] [--whisper]` on every voice track before rendering.
+> **Evidence Baseline:** Calibrated from `210/210` (`100%`) verified `audio_metrics.json` telemetry across `30+` distinct creators (`128` `general_ai` Shorts [`22` paired creators] + `58` `general_ai` Longs [`16` paired creators, `60/62` full-sample bimodal backfilled]).
 
 ---
 
-## 1. Speaking Rate (WPM), Tempo Variance (`CV`) & Vocal Headroom
+## 1. Speaking Rate (WPM), Active Speech Ratio (`ASR`) & Pause Rhythm
 
-| Format | Empirical Viral Band (`N=182`) | General-Audience Clarity Target `[guess]` | Active Speech Ratio | Vocal Loudness Target (`LUFS`) |
+| Format | Empirical Viral Band (`N=210`) | General-Audience Clarity Target `[guess]` | Active Speech Ratio (`ASR`) | Pause Rhythm & Dead Air (`> 600 ms`) |
 |---|---|---|---|---|
-| **Vertical Shorts (`9:16`)** | `160–245 WPM` (viral GA med `206.55`; active `259.85 WPM`) | **`170–195 WPM`** (`target_wpm: 174`) | **`0.75–0.85`** (viral GA med `0.798`) | **`-17` to `-20 LUFS`** (viral GA med `-17.60`; avoid `-24..-32 LUFS` quiet flops) |
-| **Long-Form (`16:9`)** | `165–235 WPM` (all `52` med `208.35`; viral GA med `211.9` vs `195.0` base; active `263.85 WPM`) | **`175–195 WPM`** (`target_wpm: 185`) | **`0.75–0.85`** (all `52` med `0.781`) | **`-14` to `-22 LUFS`** (all `52` med `-19.0`; viral GA `-19.1` vs `-19.4` base — hygiene floor) |
+| **Vertical Shorts (`9:16`)** | `180–225 WPM` overall (`92.0%` viral in `160–265`; active `245–285 WPM`) | **`170–195 WPM`** (`target_wpm: 174`) | **`0.75–0.85`** (`92.2% >= 0.65`) | Beat (`150–300 ms`): `14–22 / min` \| Dead air: **`0.00 / min`** target (`<= 2/min` ceiling) |
+| **Long-Form (`16:9`)** | **`185–225 WPM`** overall (viral **`206.1`** vs baseline `194.1`, **`+12.0 WPM`**; `96.8%` in `145–255`) | **`175–205 WPM`** (`target_wpm: 185`) | **`>= 0.74`** (viral `0.782`, `95.2% >= 0.65`, enforced by `--format long`) | Med pause: `250–265 ms` \| Dead air: `<= 0.8 / min` |
 
-### Validated Delivery Curve & Hygiene (`N=182`)
-- **Opening Hook (`0–5 s`):** Immediate speech onset at **`40–200 ms`** (`<= 350 ms` ceiling; **`64/64 = 100.0%`** of viral GA Shorts across `22/22` creators start `<= 500 ms`, med **`120.0 ms`**; `50/52 = 96.15%` Longs `<= 1500 ms`, med `160 ms`). Zero greetings (*"Hey guys"* / *"Welcome back"*).
-- **Mid-Video Re-Hook (`35%–55%` Shorts / `45%–60%` Longs):** Brief micro-pause (`200–350 ms`) + vocal emphasis reset (`89.1%` viral GA Shorts, `48/48 = 100%` GA Longs — mandatory hygiene floor).
-- **Spoken Filler Hygiene:** Shorts `<= 4.0 / min` (`107/110 = 97.27%`, med `0.00/min`); Longs `<= 2.5 / min` (`52/52 = 100% <= 4.0/min`, med `0.65/min`; conversational `0.59` vs `0.60` neutral between viral & baseline).
-- **Tempo Modulation (`CV`):** Target `0.15–0.24` (`0.170` viral GA Shorts, `0.184` all `52` Longs).
+### Opening Entry & Pause Taxonomy
+- **Time to First Word (`TTFW`):**
+  - **Shorts (`9:16`):** **`70–200 ms`** (`<= 350 ms` ceiling; **`75/75 = 100%`** of viral GA Shorts start `<= 500 ms`, med **`120 ms`**). Zero greetings.
+  - **Long-Form (`16:9`):** **`<= 250 ms`** (`95.2% <= 1,500 ms`; zero silent cold opens or early ad/sponsor bloat).
+- **Pause Taxonomy:**
+  - **Micro-Rhythm Beat Pause (`150–300 ms`):** `14–22 / min` natural clause boundaries.
+  - **Dramatic / Emphasis Beat (`300–600 ms`):** `2–10 / min` (Shorts) · `5–13 / min` (Longs).
+  - **Dead Air (`> 600 ms`):** **HARD FAIL (`exit 1`)** in `prosody_check.py`. Auto-trim via `npm run align -- --face=examples/face.mp4 --trim-silence`.
 
 ---
 
-## 2. Pause Taxonomy & Dead-Air Elimination
+## 2. Cut Cadence & Full-Sample Bimodal Two-Speed Pacing
 
-| Pause Type | Duration | Verified Viral Rate (`N=182`) | Purpose & Audit Rule |
+- **Shorts (`9:16` — `22` Paired Creators):**
+  - **Opening `0–5 s`:** **`>= 2` visual cuts** (**`+16.7 pp` lift**: `42.7%` viral vs `26.0%` baseline, `r = +0.243`; `Gate V03`).
+  - **Overall Cadence:** **`2.2–4.8 cuts/10s`** (viral med **`2.55/10s`** [`3.69 s` avg shot] vs baseline `2.04/10s` [`4.37 s` avg shot], `r = +0.165`). Avoid both static `<= 0.85/10s` droning AND hyper-cut `> 8/10s` flash slop (`min_shot_s >= 1.2 s`).
+- **Long-Form (`16:9` — `16` Paired Creators, Full-Sample Bimodal):**
+  - **Intro Velocity (`0–60 s` — `#1` Long-Form Driver!):** Viral med **`1.67 cuts/10s`** vs baseline `1.00/10s` (**`+0.67/10s`**, `r = +0.324`, **`12/16 = 75%` paired creators faster!**), targeting **`1.7–4.5 cuts/10s`** in `0–60 s` (**`1.39×–1.48×` intro-to-body ratio**) plus `>= 2` cuts in `0–5 s` (`+10.4 pp`).
+  - **Walkthrough Body (`> 60 s`) & Overall Cadence:** Viral overall **`1.47 cuts/10s`** (`6.75 s` shot) vs baseline `0.86/10s` (`11.47 s` shot, `10/16` paired, `r = +0.296`); hold calm **`1.1–2.0 cuts/10s`** body walkthroughs (med `1.20`) and **NEVER collapse into `< 0.7/10s` static screen slogs**.
+
+---
+
+## 3. Loudness, True Peak & Dry-Voice vs. BGM Ducking Standards
+
+| Audio Parameter | Shorts `9:16` Target (`N=128`) | Long-Form `16:9` Target (`N=58` GA / `62` Total) | Verification Command |
 |---|---|---|---|
-| **Micro-Rhythm Beat Pause** | `150–300 ms` (`180–350 ms` breath) | **`14–22 / min`** (Shorts med `15.43`; **Longs `16.99` viral vs `13.32` baseline, `r = +0.261`**, `8/13` paired) | Natural clause boundaries & snappy cadence. Distinguishes crisp Long-Form teaching from sluggish rambling. |
-| **Dramatic / Emphasis Beat** | `300–600 ms` | `2–10 / min` (Shorts med `3.95`) · `6–12 / min` (Longs) | Intentional emphasis beat before a twist, metric reveal, chapter change, or key UI click. |
-| **Dead Air (Hard Ban)** | **`> 600 ms`** | **`0.00 / min`** Short med (`98/110 = 89.09% <= 2/min`) · `< 1.5 / min` Longs | **HARD FAIL (`exit 1`)** in `prosody_check.py`. Avoid `2.6–6.1/min` waiting gaps in Longs; auto-trim via `npm run align -- --face=examples/face.mp4 --trim-silence` inside `library/`. |
-
----
-
-## 3. Cut Cadence & Minimum Shot Hold (`N=182`)
-
-- **Shorts (`9:16`):**
-  - **Opening `0–5 s` (`#1` Differentiator):** `>= 2` purposeful visual cuts (`48.4%` viral GA vs `25.6%` baseline = **`+22.8 pp`**, `r = +0.293`; `+18.5 pp` in `16`-creator paired `Suite 2b`).
-  - **Overall Cadence:** **`2.0–4.5 cuts/10s`** (viral GA med **`2.565`** vs **`2.13`** baseline, `r = +0.140`; `10/16` non-primary paired `V>B`). Avoid near-static `< 0.85/10s` reels and hyper-cut `11+/10s` slop.
-  - **Zero Sub-1s Flash Cuts:** Keep `min_shot_s >= 1.2–1.5 s` (viral GA avg shot `3.65 s` vs `4.34 s` baseline, `r = -0.129`).
-- **Long-Form (`16:9` — Top Viral Separator in `Suite 4b`):**
-  - **Overall Cadence (`#1` Long Separator):** **`1.2–2.5 cuts/10s`** (viral GA med **`1.50`** vs **`1.11`** baseline, **`r = +0.384`**, **`9/13` paired `V>B`**; avg shot length **`6.61 s`** vs **`8.89 s`**, **`r = -0.386`**).
-  - **Intro Rhythm (`0–60 s`):** **`1.8–2.5 cuts/10s`** (`1.83` viral med vs `1.17` baseline, **`r = +0.284`**, `8/12` paired `V>B`; `0–5 s >= 2` cuts `42.9%` vs `25.9%`, `+17.0 pp`).
-  - **Two-Speed Intro Optional (`LF07` = `58.33%`):** Front-loading intro cuts `>= 1.3×` body is one valid style (`28/48`), while steady-to-rising demo pacing (`1.4–2.3 cuts/10s` across chapters) also wins cleanly.
-
----
-
-## 4. Loudness, True Peak, Static Mix Separation & Dynamic Ducking
-
-| Audio Parameter | Shorts `9:16` Target | Long-Form `16:9` Target | Verification Command |
-|---|---|---|---|
-| **Lead Vocals (Integrated)** | **`-17` to `-20 LUFS`** (viral GA med `-17.60`; RMS `-22` to `-18 dBFS`) | **`-14` to `-22 LUFS`** (`52`-Long med `-19.0`; viral GA `-19.1`) | `python scripts/prosody_check.py voice.wav` |
+| **Lead Vocals (Integrated)** | **`-16` to `-19 LUFS`** (`med -17.8 LUFS`, RMS `-22` to `-18 dBFS`) | **`-15` to `-19 LUFS`** (`10/16` paired clearer; `>= -20 LUFS` enforced by `--format long`; avoid `-23..-28 LUFS` flops!) | `python scripts/prosody_check.py voice.wav --format long` |
 | **Master Output True Peak** | **`<= -1.0 dBTP`** (`<= -0.1 dBFS` hard ceiling, zero clipping) | **`<= -1.0 dBTP`** (`<= -0.1 dBFS` hard ceiling) | `ffmpeg -hide_banner -i out.mp4 -af volumedetect -f null NUL` |
-| **BGM Posture (`Gate V01`)** | **Pure dry voice (`bgm: none` / `0.0`)** (`43.8%` viral GA), OR **`-28` to `-38 LUFS`** bed (`bgm_volume: 0.19–0.24`) | **BGM Optional:** **`70.8%` (`34/48`)** GA Longs (`66.7%` viral) use **dry voice (`0` BGM)**; OR **Two-Zone** (`-23.2 LUFS` intro -> `-56` to `-61 dBFS` body, `-32.32 dB` drop) | `python scripts/prosody_check.py voice.wav --bgm bgm.wav` |
-| **Static Mix Separation vs. Dynamic Ducking** | **Static mix:** `vocal_over_bgm_delta_db >= +10.0 dB` (verified by `prosody_check.py --bgm`) · **Dynamic ducking:** `bgm_ducking_delta_db` (`bgm_during_pause - bgm_during_speech`) **`>= +0.7 dB`** (`+0.755` viral med vs `+0.390` baseline, `r = +0.124`) | Automated via `TwoZoneAudioMixer` when intro BGM is enabled (`bgm_volume: 0.0` for dry walkthroughs) | `prosody_check.py --bgm` (`ducking_pass: true`) |
-| **Tactile SFX Level** | `sfx_volume: 0.30–0.36` (`click`, `pop`, `highlight`, `slide`, `ding`, `tick`, `whoosh`) | Optional light UI/transition SFX in intro (`0` distracting SFX during deep code/UI teaching) | Audition via `npm run render:preview` |
+| **BGM Strategy (`Gate V01`)** | **Pure Dry Voice (`bgm_volume: 0` / `bgm: none`, `> 40%` viral)** OR calm **`-28` to `-38 LUFS`** bed (`bgm_volume: 0.20–0.24`) | **Pure Dry Voice (`74.1%` of GA Longs!)** OR **Two-Zone `-9` to `-34 dB` drop after intro** (`0/62` loud body BGM!) | `python scripts/preflight_audit.py script.md` |
+| **Active BGM Ducking** | Static `>= +10 dB` vocal clearance + active pause-to-speech ducking (`+0.76 dB` viral vs `+0.39 dB` baseline) | Two-Zone `>= 25 dB` drop OR pure dry voice (automated via `TwoZoneAudioMixer` & checked by `--format long --bgm`) | `python scripts/prosody_check.py voice.wav --bgm bgm.wav` |
+| **Tactile SFX Level** | `sfx_volume: 0.32–0.38` (`click`, `pop`, `highlight`, `slide`, `ding`, `tick`, `whoosh`) | Intro only (`0` SFX in calm Zone 2 teaching) | Audition via `npm run render:preview` |

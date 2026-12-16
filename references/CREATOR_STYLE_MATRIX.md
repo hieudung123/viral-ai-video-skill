@@ -1,8 +1,8 @@
 # Anonymized Creator Style Matrix
 
-All stylistic profiles in this matrix are strictly **anonymized into reusable editorial archetypes** grounded in verified cross-creator telemetry (**`N=182`**: `130` Shorts across `25` creators + `52` Long-Form tutorials across `15` creators)—zero third-party creator names, handles, logos, or channel trademarks.
+All stylistic profiles in this matrix are strictly **anonymized into reusable editorial archetypes** grounded in verified cross-creator telemetry (**`N=210`** across `30+` distinct creators: `148` Shorts + `62` Long-Form tutorials)—zero third-party creator names, handles, logos, or channel trademarks.
 
-> **Cross-Creator Key Finding (`N=182`):** A single `50/50` split-screen + dark-pill + continuous-BGM house style is **ONE valid aesthetic**, not a universal rule (`Suite 1c` house-style levers hold at `61.82%`, and Long-Form `LF07` two-speed intro narrowed to `58.33%`). Across `110` `general_ai` Shorts (`22` creators) and `48` `general_ai` Longs (`15` creators): **`35.5%` (`39/110`)** of Shorts use **pill-free editorial typography**, **`43.8%` (`28/64`)** of viral Shorts and **`70.8%` (`34/48`)** of GA Longs (`66.7%` viral) run **pure dry voice (`0` BGM)**, and calm visual pacing (`1.8–4.5/10s` Shorts; `1.2–2.5/10s` Longs) wins consistently.
+> **Cross-Creator Key Finding (`N=210`):** A single `50/50` split-screen + dark-pill + continuous-BGM house style is **ONE valid aesthetic**, not a universal rule (`Suite 1c` house-style levers sit at `~55%–67%`). Across `128` `general_ai` Shorts (`22` paired creators) and `58` `general_ai` Longs (`16` paired creators): **`> 40%`** of viral Shorts and **`74.1%` (`43/58`)** of GA Longs run **pure dry voice (`0` BGM)** + crisp SFX, and dynamic yet calm pacing (`2.2–4.8 cuts/10s` Shorts; `1.7–4.5/10s` Long intro -> `1.1–2.0/10s` Long body, never `< 0.7/10s` static slogs) wins across formats.
 
 ---
 
