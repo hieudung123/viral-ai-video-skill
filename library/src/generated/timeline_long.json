@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "title": "Build a Personal AI Reading & Note Workspace in 10 Minutes",
+    "theme": "pure-white",
+    "preset": "deep-tutorial-16x9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "totalFrames": 1183,
+    "durationSec": 39.42,
+    "voiceStartFrame": 0,
+    "bgmStartFrame": 0,
+    "voiceDurationSec": null,
+    "totalWords": 120,
+    "effectiveWpm": 182.6,
+    "totalCuts": 6,
+    "cutsPer10s": 1.52,
+    "cutsFirst5s": 1,
+    "minShotSec": 2.63,
+    "medianShotSec": 6.23,
+    "sub1sCuts": 0,
+    "beatSharesPct": {
+      "INTRO": 20.9,
+      "CHAPTER_1": 32.5,
+      "CHAPTER_2": 31.6,
+      "OUTRO": 15
+    },
+    "ctaMode": "none",
+    "timingSource": "wpm_proportional",
+    "captionSource": "none",
+    "faceObjectPosition": {
+      "split": "center 30%",
+      "full": "center center",
+      "cta": "center center"
+    },
+    "volumes": {
+      "voice": 1,
+      "bgm": 0.24,
+      "sfx": 0.32
+    },
+    "media": {
+      "voice": null,
+      "bgm": null,
+      "face": null,
+      "screen": null,
+      "faceFile": "face.mp4",
+      "screenFile": "screen.mp4",
+      "available": {},
+      "durationsSec": {},
+      "sfxAvailable": [
+        "click",
+        "ding",
+        "highlight",
+        "pop",
+        "slide",
+        "tick",
+        "whoosh"
+      ],
+      "hasBundledFontsCss": true
+    }
+  },
+  "shots": [
+    {
+      "id": "L01",
+      "index": 0,
+      "beat": "INTRO",
+      "type": "PIP_SCREENCAST",
+      "props": {
+        "id": "L01",
+        "pip": true,
+        "mockup": "dashboard",
+        "title": "Finished Workspace Preview",
+        "artifact": "Free Template Included Below",
+        "duration_s": 3.2,
+        "sfx": "whoosh"
+      },
+      "narration": "Fifty unread tabs disappear with this ten-minute setup.",
+      "wordCount": 8,
+      "startFrame": 0,
+      "endFrame": 79,
+      "durationFrames": 79,
+      "startSec": 0,
+      "endSec": 2.63,
+      "captionZone": "suppressed"
+    },
+    {
+      "id": "L02",
+      "index": 1,
+      "beat": "INTRO",
+      "type": "RADIAL_ROADMAP",
+      "props": {
+        "id": "L02",
+        "title": "5-Step Reading Workspace",
+        "steps": "Collect Links;Auto-Summarize;Tag By Topic;Weekly Digest;Search Instant",
+        "activeStep": 0,
+        "sfx": "ding"
+      },
+      "narration": "We will build a five-step personal reading workspace that turns long reports into searchable one-minute briefs automatically.",
+      "wordCount": 17,
+      "startFrame": 79,
+      "endFrame": 247,
+      "durationFrames": 168,
+      "startSec": 2.63,
+      "endSec": 8.23,
+      "captionZone": "suppressed"
+    },
+    {
+      "id": "L03",
+      "index": 2,
+      "beat": "CHAPTER_1",
+      "type": "RADIAL_ROADMAP",
+      "props": {
+        "id": "L03",
+        "title": "Step 1: Capture Anything Cleanly",
+        "steps": "Collect Links;Auto-Summarize;Tag By Topic;Weekly Digest;Search Instant",
+        "activeStep": 1
+      },
+      "narration": "Step one is creating a single inbox folder so every article, transcript, and PDF lands in one predictable place.",
+      "wordCount": 19,
+      "startFrame": 247,
+      "endFrame": 434,
+      "durationFrames": 187,
+      "startSec": 8.23,
+      "endSec": 14.47,
+      "captionZone": "suppressed"
+    },
+    {
+      "id": "L04",
+      "index": 3,
+      "beat": "CHAPTER_1",
+      "type": "PIP_SCREENCAST",
+      "props": {
+        "id": "L04",
+        "pip": true,
+        "mockup": "inbox",
+        "title": "Chapter 1 — Inbox Folder Setup",
+        "artifact": "Copyable Prompt #1: Clean Summary"
+      },
+      "narration": "Notice how we keep the prompt structure dead simple: three key takeaways, one practical action, and the original source link.",
+      "wordCount": 20,
+      "startFrame": 434,
+      "endFrame": 631,
+      "durationFrames": 197,
+      "startSec": 14.47,
+      "endSec": 21.03,
+      "captionZone": "suppressed"
+    },
+    {
+      "id": "L05",
+      "index": 4,
+      "beat": "CHAPTER_2",
+      "type": "RADIAL_ROADMAP",
+      "props": {
+        "id": "L05",
+        "title": "Step 2: Weekly Digest Automation",
+        "steps": "Collect Links;Auto-Summarize;Tag By Topic;Weekly Digest;Search Instant",
+        "activeStep": 4
+      },
+      "narration": "Once your notes are tagged automatically, step four compiles a calm five-minute Sunday digest so nothing valuable gets forgotten.",
+      "wordCount": 19,
+      "startFrame": 631,
+      "endFrame": 818,
+      "durationFrames": 187,
+      "startSec": 21.03,
+      "endSec": 27.27,
+      "captionZone": "suppressed"
+    },
+    {
+      "id": "L06",
+      "index": 5,
+      "beat": "CHAPTER_2",
+      "type": "PIP_SCREENCAST",
+      "props": {
+        "id": "L06",
+        "pip": false,
+        "mockup": "digest",
+        "title": "Full-Width Output Table",
+        "artifact": "Zero Manual Copy-Paste"
+      },
+      "narration": "Here is the finished weekly digest table running live—every item links directly back to the exact paragraph you highlighted.",
+      "wordCount": 19,
+      "startFrame": 818,
+      "endFrame": 1005,
+      "durationFrames": 187,
+      "startSec": 27.27,
+      "endSec": 33.5,
+      "captionZone": "suppressed"
+    },
+    {
+      "id": "L07",
+      "index": 6,
+      "beat": "OUTRO",
+      "type": "END_CREDITS",
+      "props": {
+        "id": "L07",
+        "ctaMode": "none",
+        "headline": "Grab the free copyable template in the description",
+        "subtext": "Adapt it to your own reading list in under five minutes."
+      },
+      "narration": "Grab the free copyable template in the description below and adapt it to your own reading list today.",
+      "wordCount": 18,
+      "startFrame": 1005,
+      "endFrame": 1183,
+      "durationFrames": 178,
+      "startSec": 33.5,
+      "endSec": 39.43,
+      "captionZone": "suppressed"
+    }
+  ],
+  "captions": []
+}

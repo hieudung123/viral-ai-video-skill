@@ -1,0 +1,28 @@
+{
+  "name": "viral-ai-video-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modular multi-preset Remotion library for general-audience AI Shorts (9:16) and Long-Form (16:9) videos.",
+  "scripts": {
+    "align": "node scripts/align.mjs",
+    "build-from-face": "node scripts/align.mjs --face=examples/face.mp4 --trim-silence --render",
+    "audit": "node scripts/audit.mjs",
+    "prepare": "node scripts/prepare.mjs",
+    "prepare:long": "node scripts/prepare.mjs --script=examples/long_deep_tutorial.md --out=src/generated/timeline_long.json",
+    "studio": "node scripts/prepare.mjs && npx remotion studio src/index.ts",
+    "render:preview": "node scripts/render.mjs --frames=0-150 --out=out/preview_5s.mp4",
+    "render": "node scripts/render.mjs --out=out/short.mp4",
+    "render:long": "node scripts/render.mjs --script=examples/long_deep_tutorial.md --timeline-out=src/generated/timeline_long.json --composition=DeepTutorial16x9 --out=out/long_16x9.mp4",
+    "qa:sheet": "node scripts/qa-contact-sheet.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.7.3"
+  }
+}

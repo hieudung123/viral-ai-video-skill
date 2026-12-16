@@ -1,0 +1,222 @@
+import React from 'react';
+import { AbsoluteFill, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
+import { TwoZoneAudioMixer } from '../audio';
+import {
+  EndLoop,
+  HighlightSweep,
+  KineticCaptionPill,
+  PiPScreencast,
+  ProgressBar,
+  ProofCard,
+  RadialRoadmap,
+  ScreenDemoSpotlight,
+  TalkingHeadSplit,
+} from '../components';
+import {
+  EDITORIAL_COLORS,
+  EDITORIAL_FONTS,
+  asBool,
+  asNum,
+  asStr,
+  calmPulloutScale,
+  resolveMediaSrc,
+  safeVideoStartFrame,
+} from '../core';
+import type { ShotItem, TimelineData, TimelineMeta } from '../core';
+import { useBundledFonts } from '../styles/loadFonts';
+
+export interface PresetStyleOptions {
+  canvasBg: string;
+  progressColor: string;
+  showCaptions: boolean;
+  twoZoneLongForm?: boolean;
+  introEndSec?: number;
+}
+
+const FullFaceShot: React.FC<{ shot: ShotItem; meta: TimelineMeta; bgColor: string }> = ({
+  shot,
+  meta,
+  bgColor,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const face = resolveMediaSrc(meta, asStr(shot.props.faceMedia), meta.media.faceFile || 'face.mp4');
+  const startFrom = safeVideoStartFrame(meta, face.fileName, shot.startFrame, shot.durationFrames, fps, true);
+  const scale = calmPulloutScale(frame, shot.durationFrames, 1.05, 1.0);
+  const objPos = asStr(shot.props.facePosition) || meta.faceObjectPosition?.full || 'center center';
+
+  if (!face.src) {
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: bgColor,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 72,
+          textAlign: 'center',
+        }}
+      >
+        <div
+          style={{
+            fontFamily: EDITORIAL_FONTS.display,
+            fontSize: 52,
+            fontWeight: 800,
+            color: EDITORIAL_COLORS.ink,
+            maxWidth: 920,
+            lineHeight: 1.25,
+          }}
+        >
+          {asStr(shot.props.headline) || shot.narration}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: bgColor, overflow: 'hidden' }}>
+      <OffthreadVideo
+        src={face.src}
+        muted
+        startFrom={startFrom}
+        delayRenderTimeoutInMilliseconds={120000}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: objPos,
+          transform: `scale(${scale})`,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+export const ShotDispatcher: React.FC<{
+  shot: ShotItem;
+  meta: TimelineMeta;
+  canvasBg: string;
+}> = ({ shot, meta, canvasBg }) => {
+  const t = shot.type.toUpperCase();
+
+  switch (t) {
+    case 'SPLIT':
+    case 'CONTRARIAN_SPLIT':
+      return (
+        <TalkingHeadSplit
+          shot={shot}
+          meta={meta}
+          topHeadline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          topSublabel={asStr(shot.props.kicker) || asStr(shot.props.badge)}
+          splitRatio={asNum(shot.props.splitRatio, 0.5)}
+          facePosition={asStr(shot.props.facePosition)}
+          screenMedia={asStr(shot.props.media)}
+        />
+      );
+
+    case 'SCREEN':
+    case 'CAROUSEL':
+      return (
+        <ScreenDemoSpotlight
+          shot={shot}
+          meta={meta}
+          title={asStr(shot.props.title)}
+          urlBar={asStr(shot.props.url) || 'workspace.ai/demo'}
+          callout={asStr(shot.props.callout) || asStr(shot.props.badge)}
+          mockup={asStr(shot.props.mockup) || 'tabs'}
+          mediaFile={asStr(shot.props.media)}
+          mediaStartSec={asNum(shot.props.mediaStart, 0)}
+        />
+      );
+
+    case 'HIGHLIGHT_SWEEP':
+      return (
+        <HighlightSweep
+          sourceLabel={asStr(shot.props.source) || 'PRIMARY RECEIPT'}
+          headline={asStr(shot.props.headline) || shot.narration}
+          highlightPhrase={asStr(shot.props.highlight) || shot.narration.split(' ').slice(0, 4).join(' ')}
+        />
+      );
+
+    case 'PROOF_CARD':
+    case 'CONCEPT_DIAGRAM':
+      return (
+        <ProofCard
+          kicker={asStr(shot.props.kicker) || (t === 'CONCEPT_DIAGRAM' ? 'PLAIN-ENGLISH MODEL' : 'PROOF POINT')}
+          metric={asStr(shot.props.metric) || asStr(shot.props.stat) || '3x Faster'}
+          title={asStr(shot.props.title) || shot.narration.slice(0, 64)}
+          subtitle={asStr(shot.props.subtitle)}
+          accentIndex={shot.index}
+        />
+      );
+
+    case 'RADIAL_ROADMAP': {
+      const stepsRaw = asStr(shot.props.steps);
+      const steps = stepsRaw ? stepsRaw.split(';').map((s) => s.trim()).filter(Boolean) : undefined;
+      return (
+        <RadialRoadmap
+          title={asStr(shot.props.title) || 'Workflow Roadmap'}
+          steps={steps}
+          activeStep={asNum(shot.props.activeStep, 0)}
+          detailText={shot.narration}
+        />
+      );
+    }
+
+    case 'PIP_SCREENCAST':
+      return (
+        <PiPScreencast
+          shot={shot}
+          meta={meta}
+          showPiP={asBool(shot.props.pip, true)}
+          chapterTitle={asStr(shot.props.title) || asStr(shot.props.chapter)}
+          artifactCallout={asStr(shot.props.artifact)}
+          mockup={asStr(shot.props.mockup) || 'dashboard'}
+          mediaFile={asStr(shot.props.media)}
+        />
+      );
+
+    case 'END_LOOP':
+    case 'END_CREDITS':
+      return (
+        <EndLoop
+          ctaMode={asStr(shot.props.ctaMode) || meta.ctaMode}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          subtext={asStr(shot.props.subtext)}
+        />
+      );
+
+    case 'FACE':
+    default:
+      return <FullFaceShot shot={shot} meta={meta} bgColor={canvasBg} />;
+  }
+};
+
+export const BasePresetComposition: React.FC<{
+  timeline: TimelineData;
+  styleOptions: PresetStyleOptions;
+}> = ({ timeline, styleOptions }) => {
+  useBundledFonts(Boolean(timeline.meta.media.hasBundledFontsCss));
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: styleOptions.canvasBg }}>
+      <TwoZoneAudioMixer
+        timeline={timeline}
+        twoZoneLongForm={Boolean(styleOptions.twoZoneLongForm)}
+        introEndSec={styleOptions.introEndSec ?? 35}
+      />
+
+      {timeline.shots.map((shot) => (
+        <Sequence key={shot.id} from={shot.startFrame} durationInFrames={shot.durationFrames}>
+          <ShotDispatcher shot={shot} meta={timeline.meta} canvasBg={styleOptions.canvasBg} />
+        </Sequence>
+      ))}
+
+      {styleOptions.showCaptions && timeline.captions.length > 0 && (
+        <KineticCaptionPill captions={timeline.captions} />
+      )}
+
+      <ProgressBar color={styleOptions.progressColor} />
+    </AbsoluteFill>
+  );
+};

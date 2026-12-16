@@ -1,0 +1,29 @@
+# Dependencies & environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Rendered outputs & scratch media
+library/out/
+library/examples/renders/*.mp4
+library/public/media/*.mp4
+library/public/media/*.wav
+library/public/media/*.jpg
+library/public/media/*.proxy.json
+*.mp4
+*.mov
+*.mkv
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+tmp/
+.tmp/
+*.tmp
+qa_contact_sheet*.jpg
