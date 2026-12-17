@@ -37,6 +37,7 @@ Load only the reference file needed for the active step (**`N=325` `v10`**: `236
 | Screen Readability | [references/SCREEN_DEMO_READABILITY_GUIDE.md](./references/SCREEN_DEMO_READABILITY_GUIDE.md) | Native framing, `150–200%` zoom, clean profile, `1.5–2.0s` holds, `screen_demo_audit.py` |
 | Retention Graphs | [references/RETENTION_GRAPH_DIAGNOSTICS.md](./references/RETENTION_GRAPH_DIAGNOSTICS.md) | 5 YouTube Studio retention shapes (Intro Drop, Dip, Spike, Plateau, Cliff), `retention_graph_coach.py` |
 | Anti-Slop Trust | [references/AUTHENTICITY_AND_ANTI_SLOP_GUIDE.md](./references/AUTHENTICITY_AND_ANTI_SLOP_GUIDE.md) | Purge AI clichés, Artifacts of Reality, 3-Question Anti-Slop Gate, `authenticity_audit.py` |
+| YouTube SEO & Chapters | [references/YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md](./references/YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md) | Above-the-Fold 2-Line Rule, 4 Strict Chapter Rules (`00:00`, `>=3`, `>=10s`), 3 hashtags, `youtube_metadata_gen.py` |
 | Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`90.93%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, CTA) |
@@ -101,6 +102,7 @@ python scripts/comment_miner.py --in path/to/comments.csv --format md
 python scripts/screen_demo_audit.py --in path/to/screen.mp4 --format short
 python scripts/pipeline.py graph-coach --format short --sec3 65 --mid 50 --end 28
 python scripts/pipeline.py anti-slop path/to/script.md --strict
+python scripts/pipeline.py yt-meta path/to/script.md --format md --out out/youtube_metadata.md
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
 python scripts/batch_audit.py --scripts-dir library/examples --strict

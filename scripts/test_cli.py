@@ -1689,12 +1689,12 @@ class TestScreenDemoAudit(unittest.TestCase):
 
 
 class TestPipelineCli(unittest.TestCase):
-    def test_pipeline_list_returns_all_27_commands(self) -> None:
+    def test_pipeline_list_returns_all_28_commands(self) -> None:
         res = run_cli("pipeline.py", ["--list", "--json"])
         self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
         data = json.loads(res.stdout)
-        self.assertEqual(data["command_count"], 27)
-        for key in ("doctor", "full-check", "anti-slop", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
+        self.assertEqual(data["command_count"], 28)
+        for key in ("doctor", "full-check", "anti-slop", "yt-meta", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
             self.assertIn(key, data["commands"])
 
     def test_pipeline_dispatches_subcommand_and_rejects_unknown(self) -> None:
@@ -1885,6 +1885,83 @@ In today's fast-paced world, let us delve into how to revolutionize your workflo
             self.assertIn("delve", cliches)
             self.assertIn("game-changer", cliches)
             self.assertIn("on autopilot", cliches)
+
+
+class TestYoutubeMetadataGen(unittest.TestCase):
+    def test_yt_meta_generates_valid_chapters_and_blocks_from_long_example(self) -> None:
+        ex = EXAMPLES_DIR / "long_deep_tutorial.md"
+        res = run_cli("youtube_metadata_gen.py", [str(ex), "--format", "json"])
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertTrue(data["chapter_validation"]["valid"])
+        chapters = data["chapters"]
+        self.assertGreaterEqual(len(chapters), 3)
+        self.assertEqual(chapters[0]["timestamp"], "00:00")
+        for i in range(1, len(chapters)):
+            self.assertGreaterEqual(chapters[i]["start_s"] - chapters[i - 1]["start_s"], 10)
+        self.assertEqual(len(data["above_the_fold"]), 2)
+        self.assertEqual(len(data["hashtags"]), 3)
+        for tag in data["hashtags"]:
+            self.assertTrue(tag.startswith("#"))
+        self.assertNotIn("thanks for watching", data["pinned_comment"].lower())
+        self.assertIn("00:00 ", data["full_description"])
+
+    def test_yt_meta_via_pipeline_with_frame_timing_and_md_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            script_md = Path(tmpdir) / "tutorial.md"
+            script_md.write_text(
+                """---
+title: Build a Free Local Invoice Sorter in 5 Minutes
+topic: Local Invoice Automation
+format: long
+preset: deep-tutorial-16x9
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+### [FACE | id=S01 | beat=Hook & Live Result | duration_s=15.0]
+Watch this free folder workflow sort fifty invoices into a clean spreadsheet in five seconds.
+
+## [BODY]
+### [SCREEN | id=S02 | beat=Folder & Template Setup | duration_s=20.0]
+Create one inbox folder and paste the plain-English sorting prompt into your local tool.
+
+### [SCREEN | id=S03 | beat=Live Batch Run | duration_s=20.0]
+Drop five sample receipts into the folder and watch the clean CSV populate automatically.
+
+## [PAYOFF]
+### [FACE | id=S04 | beat=Accuracy Check & Next Step | duration_s=15.0]
+Verify totals with one formula check and save two hours every Friday afternoon.
+""",
+                encoding="utf-8",
+            )
+            timing_json = Path(tmpdir) / "timeline.json"
+            timing_json.write_text(
+                json.dumps(
+                    {
+                        "meta": {"fps": 30},
+                        "shots": [
+                            {"id": "S01", "startFrame": 0, "durationInFrames": 450},
+                            {"id": "S02", "startFrame": 450, "durationInFrames": 600},
+                            {"id": "S03", "startFrame": 1050, "durationInFrames": 600},
+                            {"id": "S04", "startFrame": 1650, "durationInFrames": 450},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_md = Path(tmpdir) / "yt_meta.md"
+            res = run_cli(
+                "pipeline.py",
+                ["yt-meta", str(script_md), "--timing", str(timing_json), "--format", "md", "--out", str(out_md)],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("00:00 ", txt)
+            self.assertIn("00:15 ", txt)
+            self.assertIn("00:35 ", txt)
+            self.assertIn("00:55 ", txt)
+            self.assertIn("## 5. Pinned Comment", txt)
 
 
 if __name__ == "__main__":

@@ -6,3 +6,4 @@ export * from './contrarian-story';
 export * from './rapid-tips';
 export * from './deep-tutorial-16x9';
 export * from './ShowcaseReel';
+export * from './ShowcaseReel16x9';

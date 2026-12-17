@@ -49,6 +49,7 @@ jobs:
           python scripts/pipeline.py graph-coach --format short --sec3 78 --mid 68 --end 58 --format-out json > /tmp/ci_graph_coach.json
           python scripts/pipeline.py export-csv --help
           python scripts/pipeline.py anti-slop library/examples/short_tool_replace.md --strict
+          python scripts/pipeline.py yt-meta library/examples/long_deep_tutorial.md --format json > /tmp/ci_yt_meta.json
           python scripts/doctor.py --json
 
   remotion-library-checks:

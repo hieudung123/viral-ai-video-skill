@@ -2,7 +2,7 @@
 """
 Unified Master Subcommand Dispatcher (`pipeline.py`) for Viral AI Video Skill.
 
-Single zero-dependency entry point for all 27 CLI tools in `scripts/`:
+Single zero-dependency entry point for all 28 CLI tools in `scripts/`:
   python scripts/pipeline.py --list
   python scripts/pipeline.py <command> [args...]
 
@@ -45,6 +45,7 @@ COMMANDS: dict[str, tuple[str, str, str]] = {
     "repurpose": ("Scripting & Repurposing", "repurpose_long_to_shorts.py", "Extract up to 4-5 standalone preflight-passing Shorts from a Long script.md"),
     "shotlist": ("Scripting & Repurposing", "broll_shotlist_gen.py", "Group script.md into A-Roll camera, B-Roll screen, J/L-cut & SFX runbook"),
     "captions": ("Scripting & Repurposing", "script_to_captions_srt.py", "Convert script.md (+ optional timing JSON) into <=3w/cue .srt & .vtt"),
+    "yt-meta": ("Scripting & Repurposing", "youtube_metadata_gen.py", "Generate YouTube SEO description, >=10s chapters, 3 hashtags & pinned comment"),
     # Pre-Flight & QA Gates
     "full-check": ("Pre-Flight & QA Gates", "full_check.py", "Unified 4-pillar 100-pt Launch Gatekeeper (Pre-Flight + Packaging + Retention + Anti-Slop + Safe-Zone)"),
     "audit": ("Pre-Flight & QA Gates", "preflight_audit.py", "Enforce 4-Gate Viral Filter (V01-V04) + Storytelling Gates (S01-S03)"),

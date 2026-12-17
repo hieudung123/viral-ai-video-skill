@@ -9,6 +9,7 @@ import {
   DeepTutorial16x9Preset,
   RapidTipsPreset,
   ShowcaseReel,
+  ShowcaseReel16x9,
   ToolReplacePreset,
   WorkflowWalkthroughPreset,
 } from './presets';
@@ -116,6 +117,15 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+
+      <Composition
+        id="ShowcaseReel16x9"
+        component={ShowcaseReel16x9}
+        durationInFrames={330}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
