@@ -978,5 +978,44 @@ class TestPackagingScorer(unittest.TestCase):
             self.assertGreater(data["variants"][0]["score"], data["variants"][1]["score"])
 
 
+class TestRetentionDiagnose(unittest.TestCase):
+    def test_retention_diagnose_passes_bundled_example(self) -> None:
+        ex = EXAMPLES_DIR / "short_tool_replace.md"
+        res = run_cli("retention_diagnose.py", [str(ex), "--strict", "--json"])
+        self.assertEqual(res.returncode, 0, msg=f"Bundled example failed: {res.stdout}\n{res.stderr}")
+        data = json.loads(res.stdout)
+        self.assertTrue(data["pass"])
+        self.assertEqual(data["risk_zone_count"], 0)
+        self.assertTrue(data["mid_rehook_found"])
+        self.assertGreaterEqual(data["share_save_score"], 75)
+
+    def test_retention_diagnose_flags_flat_span_and_missing_rehook(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            flat_md = Path(tmpdir) / "flat_monologue.md"
+            flat_md.write_text(
+                """---
+title: Flat Talking Head
+preset: tool-replace
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+### [FACE | id=S01 | duration_s=16.0]
+Talking to the camera about general software trends for a long stretch with zero visual proof and zero turns.
+### [FACE | id=S02 | duration_s=15.0]
+Continuing the same calm monologue about random software updates with zero proof cards or screen views.
+""",
+                encoding="utf-8",
+            )
+            res = run_cli("retention_diagnose.py", [str(flat_md), "--json"])
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertFalse(data["pass"])
+            self.assertGreaterEqual(data["risk_zone_count"], 2)
+            rz_types = {r["type"] for r in data["risk_zones"]}
+            self.assertIn("long_static_shot", rz_types)
+            self.assertIn("missing_mid_rehook", rz_types)
+
+
 if __name__ == "__main__":
     unittest.main()

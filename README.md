@@ -38,6 +38,7 @@ viral-ai-video-skill/
 │   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 54 anonymized fill-in-the-blank general-AI hook templates
 │   ├── VIRAL_STORYTELLING_AND_HOOK_CRAFT.md # 4-Layer Hook Stack, But/Therefore, Payoff Stacking & N=325 reality check
 │   ├── CROSS_PLATFORM_ADAPTATION.md  # Shorts vs. Reels vs. TikTok safe-zone matrix, muted hooks & loop tweaks
+│   ├── RETENTION_AND_SHAREABILITY_ENGINEERING.md # 4 DM Share & 2 Save triggers, J/L-cuts & Breathe-and-Hit rhythm
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
 │   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
@@ -52,6 +53,7 @@ viral-ai-video-skill/
 │   ├── batch_audit.py                # Batch auditor for directories of script.md files or ideas JSON banks
 │   ├── safe_zone_check.py            # Audits Remotion timeline.json against Shorts, Reels & TikTok UI safe zones
 │   ├── packaging_scorer.py           # CCN + Confirm-the-Click Title/Hook A/B packaging scorer
+│   ├── retention_diagnose.py         # Flags flat retention-drop spans, missing mid-rehooks & Share/Save readiness
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -201,6 +203,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/batch_audit.py` | Batch-audits a directory of `*.md` scripts OR an ideas JSON bank, ranking by score & Suite 5 multiplier | `--scripts-dir <dir>` / `--ideas-json <file>`, `--min-score`, `--strict`, `--json`, `--out` | `0` all pass / `1` fail / `2` error |
 | `python scripts/safe_zone_check.py <timeline.json>` | Audits Remotion `timeline.json` captions, overlays & card bounds against Shorts, Reels, and TikTok UI exclusion zones | `--platform {all,shorts,reels,tiktok}`, `--strict`, `--json` | `0` pass / `1` violation / `2` error |
 | `python scripts/packaging_scorer.py` | Scores & A/B ranks Title + Hook (+ Overlay) variants on CCN fit, Confirm-the-Click alignment & Suite 6 craft | `--title`, `--hook`, `--overlay`, `--variant`, `--compare <json>`, `--min-score`, `--strict`, `--json` | `0` pass / `1` fail / `2` error |
+| `python scripts/retention_diagnose.py <script.md>` | Flags flat retention spans (`>12s` S / `>45s` L), missing mid-video re-hooks & scores DM Share/Save utility readiness | `--timing <json>`, `--strict`, `--json` | `0` pass / `1` risks / `2` error |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
@@ -234,6 +237,7 @@ npm run qa:sheet -- out/short_demo.mp4
 - [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) — 54 fill-in-the-blank general-AI hook templates (incl. 4-layer synchronized hooks, time-bound stakes, & interactive proof overlays)
 - [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) — 4-Layer Synchronized Hook Stack, But/Therefore causal storytelling, CCN & Payoff Stacking, and `N=325` Confirmed vs. Adapted vs. Myth-Busted reality check
 - [references/CROSS_PLATFORM_ADAPTATION.md](./references/CROSS_PLATFORM_ADAPTATION.md) — Exact pixel & percentage UI exclusion matrix for YouTube Shorts, Instagram Reels, and TikTok (`1080×1920`), muted-autoplay hooks, and loop/CTA tweaks
+- [references/RETENTION_AND_SHAREABILITY_ENGINEERING.md](./references/RETENTION_AND_SHAREABILITY_ENGINEERING.md) — 4 DM Share triggers, 2 Save triggers, J-Cut/L-Cut overlap rules, Breathe-and-Hit rhythm, and pre-filming retention diagnostics
 - [references/PRODUCTION_WORKFLOW_EXAMPLES.md](./references/PRODUCTION_WORKFLOW_EXAMPLES.md) — Complete zero-to-rendered CLI walkthroughs for a 45s `9:16` Short & 10-min `16:9` Long-Form tutorial
 - [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) — 1-page printable desk cheat sheet contrasting Shorts (`9:16`) vs. Long-Form (`16:9`) `N=325` (`53`-creator) numeric budgets & top 8 CLI one-liners
 - [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) — Pre-render & post-render QA verification
