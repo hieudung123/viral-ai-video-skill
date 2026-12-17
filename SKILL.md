@@ -4,7 +4,7 @@ description: >-
   Advisor-first topic strategist, 4-Gate viral pre-flight & prosody auditor,
   and modular 6-preset Remotion production library for general-audience AI
   Short-Form (9:16) and Long-Form (16:9) videos. Evaluates raw AI topics
-  against an N=325 verified empirical corpus (53 distinct creators), scores ideas, enforces the
+  against an N=349 verified empirical corpus (59 distinct creators), scores ideas, enforces the
   4-Gate Viral Filter and voice prosody standards, and renders Remotion
   scripts with offline alignment and visual/audio QA verification.
 ---
@@ -19,13 +19,13 @@ Use this skill whenever the user brings an AI topic, tool, workflow, article, or
 
 ## Progressive Disclosure References
 
-Load only the reference file needed for the active step (**`N=325` `v10`**: `236` Shorts + `89` Longs across **`53` distinct creators**; `301` GA [`216`S + `85`L] + `24` DS; Suites 1–5):
+Load only the reference file needed for the active step (**`N=349`**: `260` Shorts + `89` Longs across **`59` distinct creators**; `324` GA [`239`S + `85`L] + `25` DS [`21`S + `4`L]; Suites 1–6):
 
 | Phase | Reference | What It Covers |
 |---|---|---|
-| Idea & Clusters | [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) | 6 general-AI pillars, Suite 5 organic multipliers (`n=299`, `53`-creator corpus; only flop-trap `promo_event` `n=6`), plain-English filter |
+| Idea & Clusters | [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) | 6 general-AI pillars, Suite 5 organic multipliers (`n=322`, `59`-creator corpus; only flop-trap `promo_event` `n=6`), plain-English filter |
 | Hook Templates | [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) | 54 anonymized fill-in-the-blank general-AI hook templates (`<= 16w`, 4-layer hooks, stakes) |
-| Storytelling Craft | [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) | 4-Layer Hook Stack, But/Therefore beats, CCN & Payoff Stacking, `N=325` reality check |
+| Storytelling Craft | [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) | 4-Layer Hook Stack, But/Therefore beats, CCN & Payoff Stacking, `N=349` reality check |
 | Cross-Platform | [references/CROSS_PLATFORM_ADAPTATION.md](./references/CROSS_PLATFORM_ADAPTATION.md) | Shorts vs. Reels vs. TikTok safe-zone exclusion matrix (`1080×1920`), muted hooks & loops |
 | Thumbnails & Covers | [references/THUMBNAIL_AND_COVER_DESIGN.md](./references/THUMBNAIL_AND_COVER_DESIGN.md) | YouTube `16:9` 3-Element Rule, `#0f0f0f` contrast & IG Reels `3:4` grid / `9:16` universal cover safe box |
 | Retention & Shares | [references/RETENTION_AND_SHAREABILITY_ENGINEERING.md](./references/RETENTION_AND_SHAREABILITY_ENGINEERING.md) | 4 DM Share & 2 Save triggers, J/L-cuts, Breathe-and-Hit rhythm, `retention_diagnose.py` |
@@ -40,13 +40,13 @@ Load only the reference file needed for the active step (**`N=325` `v10`**: `236
 | YouTube SEO & Chapters | [references/YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md](./references/YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md) | Above-the-Fold 2-Line Rule, 4 Strict Chapter Rules (`00:00`, `>=3`, `>=10s`), 3 hashtags, `youtube_metadata_gen.py` |
 | Lead Magnets & CTAs | [references/LEAD_MAGNET_AND_CTA_PLAYBOOK.md](./references/LEAD_MAGNET_AND_CTA_PLAYBOOK.md) | Retention-safe CTA timing (`<= 3s` Short / bridge-only Long), banned outro guard, 4 CTA architectures, `cta_architect.py` |
 | Cross-Post Distribution | [references/CROSS_PLATFORM_DISTRIBUTION_GUIDE.md](./references/CROSS_PLATFORM_DISTRIBUTION_GUIDE.md) | Watermark-free master export, tri-platform safe-zone envelope, Shorts/Reels/TikTok metadata deltas, `crosspost_pack.py` |
-| Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`90.93%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
+| Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`90.97%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, CTA) |
 | Voice & Pacing | [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) | WPM bands, pause taxonomy (`> 600 ms` ban), bimodal Long cadence (`1.48×`), LUFS, ducking |
 | Audio & Camera | [references/VOICE_AUDIO_AND_CAMERA_CRAFT.md](./references/VOICE_AUDIO_AND_CAMERA_CRAFT.md) | `-14 LUFS / -1 dBTP` mobile vocal EQ, SFX restraint, eye-line & lighting, `normalize_audio.py`, `teleprompter_pacer.py` |
 | CLI Walkthroughs | [references/PRODUCTION_WORKFLOW_EXAMPLES.md](./references/PRODUCTION_WORKFLOW_EXAMPLES.md) | End-to-end zero-to-rendered CLI walkthroughs (`9:16` Short & `16:9` Long-Form + `apply:cuts`) |
-| Desk Cheat Sheet | [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) | 1-page printable `9:16` vs `16:9` numeric budgets (`N=325`, `53` creators) & top 8 CLI one-liners |
+| Desk Cheat Sheet | [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) | 1-page printable `9:16` vs `16:9` numeric budgets (`N=349`, `59` creators) & top 8 CLI one-liners |
 | Final Verification | [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) | 4-stage Pre-Flight, Prosody, Cut Plan, Audio (`volumedetect`/`ebur128`) & Contact-Sheet QA |
 
 ---
@@ -59,7 +59,7 @@ Evaluate the user's topic across 5 axes:
 1. **Plain-English Clarity:** Translate developer jargon (`RAG`, `LoRA`, `CUDA`, `MCP`, `Docker`, `API key`) into everyday user outcomes (hours saved, subscriptions replaced, concrete output).
 2. **Frame-0 Visual Proof Receipt:** Specify tangible proof at `0:00–0:03` (Shorts) or `0:00–0:10` (Longs)—live browser demo, before/after output, comparison, or primary headline.
 3. **Format Fit:** `9:16` Short (`42–60 s`) for single-payoff tools, tips, myths, or analogies; `16:9` Long-Form (`10–22 min`, `43%–73%` screen-demo share, bimodal `1.7–4.5/10s` intro [`1.48×` ratio, `19/27 = 70.4%` paired!] -> `1.1–2.0/10s` body, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`, `35%–70%` macro re-hook) for single-system workflows.
-4. **Topic Cluster Routing (`Suite 5`, `n=299` organic across `53`-creator corpus; `human_story_contrarian` `n=32`, only flop-trap `promo_event` `n=6`):** `free_tool_hack` (`4.04x`, `79.4%` viral), `prompt_trick` (`3.59x`, `68.0%`), `ai_comparison` (`3.46x`, `64.7%`), `human_story_contrarian` (`3.24x`, `56.2%` across `16` creators), `plain_english_ai_news` (`3.11x`, `53.5%` — analogy rescue), `non_coder_workflow` (`1.03x`), `everyday_productivity` (`0.98x`), or `promo_event` (`0.81x`, `0/6 = 0.0%` — reframe/reject).
+4. **Topic Cluster Routing (`Suite 5`, `n=322` organic across `59`-creator corpus; `human_story_contrarian` `n=32`, only flop-trap `promo_event` `n=6`):** `free_tool_hack` (`4.29x`, `78.4%` viral), `ai_comparison` (`3.73x`, `68.4%`), `prompt_trick` (`3.49x`, `63.0%`), `human_story_contrarian` (`3.24x`, `56.2%` across `16` creators), `plain_english_ai_news` (`3.21x`, `55.7%` — analogy rescue), `non_coder_workflow` (`1.06x`), `everyday_productivity` (`0.96x`), or `promo_event` (`0.81x`, `0/6 = 0.0%` — reframe/reject).
 5. **Deterministic Score Check:** Run `scripts/idea_scorer.py` (`--min-score 75` for `GREENLIGHT` exit `0`):
 
 ```powershell
@@ -113,7 +113,7 @@ python scripts/cut_planner.py --timing path/to/audio_timing.json --format short 
 python scripts/batch_audit.py --scripts-dir library/examples --strict
 ```
 
-Hard gates enforced: **`V01`** Pure Dry Voice (`bgm: none` / `bgm_volume: 0.0` — `82/126 = 65.1%` viral GA Shorts & `66/85 = 77.6%` GA Longs) OR Calm BGM (`bgm_volume <= 0.30` / `<= -28 dBFS`), **`V02`** Zero Generic Follow/Subscribe Outro (`none` | `pinned-comment` | `comment-keyword`), **`V03`** Immediate Visual Proof + Opening Rhythm (`124/126 = 98.4%` viral speech `<= 500 ms`; `>= 2` cuts in `0–5 s` is the **#1 probabilistic Short differentiator** [`+15.9 pp`: `38.9%` vs `23.0%`] / `+14.8 pp` Longs, not a universal law), **`V04`** Editorial Clarity & Primary Proof (`>= 24%` proof runtime, `0` promo dumps). Enforce `0` dead air `> 600 ms`, true peak `<= -0.1 dBFS`, static mix **`vocal_over_bgm_delta_db >= +10.0 dB`**, dynamic pause-to-speech ducking **`bgm_ducking_delta_db >= +0.7 dB`** (`+0.69` V vs `+0.44` B), `GA02` burned-in captions (`88.0%` overall Shorts), and Long-Form bimodal cadence (`1.7–4.5/10s` intro [`1.48×` ratio, `19/27 = 70.4%` paired] -> `1.1–2.0/10s` body, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`, `82/89 = 92.1%` caption-free). Live `punchInSpringScale` (`npm run apply:cuts`) QA verified at **`9.6/10` (`9:16` Short)** and **`9.7/10` (`16:9` Long)**.
+Hard gates enforced: **`V01`** Pure Dry Voice (`bgm: none` / `bgm_volume: 0.0` — `94/141 = 66.7%` viral GA Shorts & `66/85 = 77.6%` GA Longs) OR Calm BGM (`bgm_volume <= 0.30` / `<= -28 dBFS`), **`V02`** Zero Generic Follow/Subscribe Outro (`none` | `pinned-comment` | `comment-keyword`), **`V03`** Immediate Visual Proof + Opening Rhythm (`138/141 = 97.87%` viral speech `<= 500 ms`; `>= 2` cuts in `0–5 s` is the **#1 probabilistic Short differentiator** [`+11.6 pp`: `36.9%` vs `25.3%`] / `+14.8 pp` Longs, not a universal law), **`V04`** Editorial Clarity & Primary Proof (`>= 24%` proof runtime, `0` promo dumps). Enforce `0` dead air `> 600 ms`, true peak `<= -0.1 dBFS`, static mix **`vocal_over_bgm_delta_db >= +10.0 dB`**, dynamic pause-to-speech ducking **`bgm_ducking_delta_db >= +0.7 dB`**, `GA02` burned-in captions (`87.45%` overall Shorts), and Long-Form bimodal cadence (`1.7–4.5/10s` intro [`1.48×` ratio, `19/27 = 70.4%` paired] -> `1.1–2.0/10s` body, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`, `82/89 = 92.1%` caption-free). Live `punchInSpringScale` (`npm run apply:cuts`) QA verified at **`9.6/10` (`9:16` Short)** and **`9.7/10` (`16:9` Long)**.
 
 ### Step 4 — Align, Render & Verify QA Demos in `library/`
 

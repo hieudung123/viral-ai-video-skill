@@ -17,26 +17,26 @@ Focus exclusively on everyday, non-technical English-speaking AI users (knowledg
 
 ---
 
-## 2. Suite 5 Organic Topic-Cluster Multipliers (`N=325` Corpus, `n=299` Organic General-AI Videos, `0` Paid Ads; 53-creator corpus (`human_story_contrarian` `n=32`; only flop-trap `promo_event` `n=6`))
+## 2. Suite 5 Organic Topic-Cluster Multipliers (`N=349` Corpus, `n=322` Organic General-AI Videos [`237`S + `85`L], `0` Paid Ads; `59`-Creator Corpus)
 
-Excluding paid-amplification outliers, organic topic selection drives a **`5.0×` median multiplier spread**:
+Excluding paid-amplification outliers, organic topic selection drives a **`5.3×` median multiplier spread**:
 
 | Cluster Key (`--cluster`) | Organic `n` (`Creators`) | Organic Median | Viral Hit Rate | Recommended Preset | Strategy & Risk Profile |
 |---|---:|---:|---:|---|---|
-| `free_tool_hack` *(legacy: `tool_tip_build`)* | `34` (`20`) | **`4.04x`** | **`79.4%`** (`27/34`) | `tool-replace` | **Tier 1 #1 Multiplier & Win Rate (`> 4x`!, `79.4%`).** Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` / `comment-keyword`. |
-| `prompt_trick` | `25` (`20`) | **`3.59x`** | **`68.0%`** (`17/25`) | `rapid-tips` | **Tier 1 Evergreen (`3.59x`).** Concrete before/after prompt rule viewers can copy in 10 seconds. |
-| `ai_comparison` | `34` (`22`) | **`3.46x`** | **`64.7%`** (`22/34`) | `tool-replace` | **Tier 1 High-Certainty (`3.46x`, `64.7%`).** Run a real head-to-head live task test between two mainstream tools. |
+| `free_tool_hack` *(legacy: `tool_tip_build`)* | `37` (`22`) | **`4.29x`** | **`78.4%`** (`29/37`) | `tool-replace` | **Tier 1 #1 Multiplier & Win Rate (`> 4x`!, `78.4%`).** Fast `< 5 s` hook (`>= 2` cuts), live browser proof, `pinned-comment` / `comment-keyword`. |
+| `ai_comparison` | `38` (`25`) | **`3.73x`** | **`68.4%`** (`26/38`) | `tool-replace` | **Tier 1 High-Certainty (`3.73x`, `68.4%`).** Run a real head-to-head live task test between two mainstream tools. |
+| `prompt_trick` | `27` (`22`) | **`3.49x`** | **`63.0%`** (`17/27`) | `rapid-tips` | **Tier 1 Evergreen (`3.49x`).** Concrete before/after prompt rule viewers can copy in 10 seconds. |
 | `human_story_contrarian` *(legacy: `tech_drama_warning` / `human_story_scifi`)* | **`32` (`16`)** | **`3.24x`** | **`56.2%`** (`18/32`) | `contrarian-story` | **Tier 1 Validated (`n=32` across `16` Creators).** Real human stakes or contrarian myth-busting; split opener + `none` CTA. |
-| `plain_english_ai_news` *(legacy: `model_news_breakthrough`)* | `71` (`29`) | **`3.11x`** | `53.5%` (`38/71`) | `concept-simplifier` | High ceiling / execution-gated (`53.5%`). Wins with visual metaphor or clear consumer stakes on a clean white canvas. |
-| `non_coder_workflow` | `51` (`25`) | `1.03x` | `45.1%` (`23/51`) | `workflow-walkthrough` | Execution-sensitive. Show tangible Frame-0 finished artifact + brisk `0–60 s` intro to avoid `<= 1x`. |
-| `everyday_productivity` | `46` (`20`) | `0.98x` | `45.7%` (`21/46`) | `workflow-walkthrough` | Generic tips flop (`0.7–1.0x`); pair with a free tool or live comparison and quantify exact time saved at Frame 0 `[guess]`. |
+| `plain_english_ai_news` *(legacy: `model_news_breakthrough`)* | `79` (`35`) | **`3.21x`** | `55.7%` (`44/79`) | `concept-simplifier` | High ceiling / execution-gated (`55.7%`). Wins with visual metaphor or clear consumer stakes on a clean white canvas. |
+| `non_coder_workflow` | `56` (`28`) | `1.06x` | `46.4%` (`26/56`) | `workflow-walkthrough` | Execution-sensitive. Show tangible Frame-0 finished artifact + brisk `0–60 s` intro to avoid `<= 1x`. |
+| `everyday_productivity` | `47` (`21`) | `0.96x` | `44.7%` (`21/47`) | `workflow-walkthrough` | Generic tips flop (`0.7–1.0x`); pair with a free tool or live comparison and quantify exact time saved at Frame 0 `[guess]`. |
 | `promo_event` | `6` (`3`) | **`0.81x`** | **`0.0%`** (`0/6`) | Reframe to `free_tool_hack` | **Fatal Flop Trap (`0/6 = 0.0%` viral).** Never disguise a workshop/event/product pitch as organic content! |
 
 ---
 
 ## 3. Hook Engineering Rules (`<= 16` Words, `< 5 s`, Zero Greeting)
 
-In the **`N=325` (`v10`)** corpus across **`53` distinct creators** (`45` paired Short creators & `27` paired General-AI Long creators), **`98.4%` (`124/126`)** of viral General-AI Shorts begin speaking `<= 500 ms` (median `130 ms`), **`>= 2` hook cuts in `0–5 s`** is the **#1 probabilistic Short differentiator (`+15.9 pp`, `38.9%` vs `23.0%`, `r=+0.203`)** (and lifts Long-Form by **`+14.8 pp`**, `35.7%` vs `20.9%`), and **`27` paired Long-Form creators** confirm front-loaded `0–60 s` intro momentum (**`1.67` vs `1.00 cuts/10s`**, **`19/27 = 70.4%` paired**, **`1.48×` intro-to-body ratio**) plus brisk overall cadence (**`1.40` vs `0.78/10s`**, **`18/27 = 66.7%` paired**, `7.04 s` vs `12.56 s` avg shot) beat static `< 0.7/10s` slogs and generic tool-lists. See [HOOK_FORMULAS_AND_TEMPLATES.md](./HOOK_FORMULAS_AND_TEMPLATES.md) for 36 ready-to-use fill-in-the-blank templates. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
+In the **`N=349`** corpus across **`59` distinct verified creators** (`51` paired Short creators [`50` non-primary] & `27` paired General-AI Long creators), **`97.87%` (`138/141`)** of viral General-AI Shorts begin speaking `<= 500 ms` (`97.07%` overall GA), **`>= 2` hook cuts in `0–5 s`** is the **#1 probabilistic Short differentiator (`+11.6 pp`, `36.9%` vs `25.3%`, `r=+0.164`)** (and lifts Long-Form by **`+14.8 pp`**, `35.7%` vs `20.9%`), and **`27` paired Long-Form creators** confirm front-loaded `0–60 s` intro momentum (**`1.67` vs `1.00 cuts/10s`**, **`19/27 = 70.4%` paired**, **`1.48×` intro-to-body ratio**) plus brisk overall cadence (**`1.40` vs `0.78/10s`**, **`18/27 = 66.7%` paired**, `7.04 s` vs `12.56 s` avg shot) beat static `< 0.7/10s` slogs and generic tool-lists. See [HOOK_FORMULAS_AND_TEMPLATES.md](./HOOK_FORMULAS_AND_TEMPLATES.md) for 54 ready-to-use fill-in-the-blank templates. Never start with *"Hey guys"*, *"Welcome back"*, or *"In this video I will..."*.
 
 ### High-Converting Hybrid Hook Formulas
 1. **Cost Pain + Free Replacement:** *"Stop paying $60 a month for three separate apps when one free browser tool does it."* (`16` words)

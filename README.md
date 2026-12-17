@@ -2,7 +2,7 @@
 
 An open, portable **Agent Skill + Pre-Flight Audit CLI Suite + Modular 6-Preset Remotion Library** for planning, auditing, and rendering high-retention, general-audience AI videos in both **Vertical Short-Form (`9:16`, `1080×1920`)** and **Horizontal Long-Form (`16:9`, `1920×1080`)**.
 
-Calibrated against an **`N=325` (`v10`)** verified empirical corpus across **`53` distinct creators** (`236` Shorts + `89` Long-Form tutorials; **`301` General-AI** [`216` Shorts across `45` paired creators + `85` Longs across `27` paired creators, `88/89` bimodal] / **`24` Dev-Specialized**; `90.93%` Suite 1 Short invariants [`98.4%` viral TTFW, `82/126 = 65.1%` viral dry voice, `>= 2` hook cuts as #1 probabilistic Short differentiator `+15.9 pp`, `GA02` `88.0%` overall captions], `90.66%` Suite 4 Long-Form invariants [`82/89 = 92.1%` caption-free, `66/85 = 77.6%` pure dry GA Longs], `19/27 = 70.4%` paired Long intro velocity [`1.67` vs `1.00/10s`, `1.48×` ratio] & `18/27 = 66.7%` overall cadence, `n=299` organic Suite 5 multipliers with **`free_tool_hack 4.04x (79.4%)`** across the `53`-creator corpus [`human_story_contrarian` `n=32`; only flop-trap `promo_event` `n=6`], and `100%` [`325/325`] audio prosody telemetry), with zero developer jargon, zero third-party brand leaks, and zero hardcoded paths.
+Calibrated against an **`N=349`** verified empirical corpus across **`59` distinct verified creators** (`260` Shorts + `89` Long-Form tutorials; **`324` General-AI** [`239` Shorts across `51` paired creators (`50` non-primary) + `85` Longs across `27` paired creators, `88/89` bimodal] / **`25` Dev-Specialized** [`21`S + `4`L]; `90.97%` [`1511/1661`] Suite 1 Short invariants [`97.87%` viral TTFW, `94/141 = 66.7%` viral dry voice, `>= 2` hook cuts as #1 probabilistic Short differentiator `+11.6 pp`, `GA02` `87.45%` overall captions], `90.66%` [`563/621`] Suite 4 Long-Form invariants [`82/89 = 92.1%` caption-free, `66/85 = 77.6%` pure dry GA Longs], `19/27 = 70.4%` paired Long intro velocity [`1.67` vs `1.00/10s`, `1.48×` ratio] & `18/27 = 66.7%` overall cadence, `n=322` organic Suite 5 multipliers with **`free_tool_hack 4.29x (78.4%)`** across the `59`-creator corpus [`human_story_contrarian` `n=32`; only flop-trap `promo_event` `n=6`], and `100%` [`349/349`] audio prosody & transcript telemetry), with zero developer jargon, zero third-party brand leaks, and zero hardcoded paths.
 
 ---
 
@@ -28,18 +28,18 @@ flowchart LR
 viral-ai-video-skill/
 ├── SKILL.md                          # Open Agent Skills entrypoint (Advisor-First workflow)
 ├── README.md                         # Overview, installation, QA demos & CLI reference
-├── CHANGELOG.md                      # Versioned release history (v1.0.0 -> v2.2.0)
+├── CHANGELOG.md                      # Versioned release history (v1.0.0 -> v2.3.0)
 ├── CONTRIBUTING.md                   # Contributor workflow, QA gates & zero-leak policy
 ├── LICENSE                           # MIT License
-├── references/                       # 25 progressive-disclosure playbooks (N=325 v10 synced, 53 creators)
-│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suites 1–5 (90.93% Shorts / 90.66% Longs)
+├── references/                       # 25 progressive-disclosure playbooks (N=349 synced, 59 creators)
+│   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suites 1–6 (90.97% Shorts / 90.66% Longs)
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
 │   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, bimodal Long cadence (1.48x), LUFS & ducking
 │   ├── VOICE_AUDIO_AND_CAMERA_CRAFT.md # -14 LUFS / -1 dBTP mobile vocal chain, SFX restraint, eye-line & lighting craft
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
-│   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=299, 53 creators) & hook engineering
+│   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=322, 59 creators) & hook engineering
 │   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 54 anonymized fill-in-the-blank general-AI hook templates
-│   ├── VIRAL_STORYTELLING_AND_HOOK_CRAFT.md # 4-Layer Hook Stack, But/Therefore, Payoff Stacking & N=325 reality check
+│   ├── VIRAL_STORYTELLING_AND_HOOK_CRAFT.md # 4-Layer Hook Stack, But/Therefore, Payoff Stacking & N=349 reality check
 │   ├── CROSS_PLATFORM_ADAPTATION.md  # Shorts vs. Reels vs. TikTok safe-zone matrix, muted hooks & loop tweaks
 │   ├── THUMBNAIL_AND_COVER_DESIGN.md # YouTube 16:9 3-Element Rule & IG Reels 3:4 grid / 9:16 universal cover safe box
 │   ├── RETENTION_AND_SHAREABILITY_ENGINEERING.md # 4 DM Share & 2 Save triggers, J/L-cuts & Breathe-and-Hit rhythm
@@ -55,10 +55,10 @@ viral-ai-video-skill/
 │   ├── LEAD_MAGNET_AND_CTA_PLAYBOOK.md # Retention-safe CTAs (<=3s Short / bridge Long), banned outro guard & lead-magnet design
 │   ├── CROSS_PLATFORM_DISTRIBUTION_GUIDE.md # Watermark-free master export & tri-platform Shorts/Reels/TikTok distribution guide
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
-│   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
+│   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=349 / 59-creator budgets & CLI)
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
 ├── scripts/                          # Portable Python CLI auditors, compiler, planner & tests
-│   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer (Suite 5 n=299)
+│   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer (Suite 5 n=322)
 │   ├── idea_filter.py                # Search, filter, rank & export (CSV/MD/JSON) any video_ideas.json bank
 │   ├── export_ideas_csv.py           # Exports video_ideas.json to UTF-8-BOM CSV for Notion, Airtable & Google Sheets
 │   ├── idea_to_script.py             # Compiles any video_ideas.json idea into a 100/100 script.md
@@ -236,7 +236,7 @@ npm run qa:sheet -- out/short_demo.mp4
 
 | Command | Purpose | Key Flags | Exit Codes |
 |---|---|---|---|
-| `python scripts/idea_scorer.py` | Scores single idea or batch JSON against Suite 5 multipliers (`n=299`, `53` creators), hook length (`<= 16w`), proof & jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
+| `python scripts/idea_scorer.py` | Scores single idea or batch JSON against Suite 5 multipliers (`n=322`, `59` creators), hook length (`<= 16w`), proof & jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
 | `python scripts/idea_filter.py` | Searches, filters, ranks, and exports ideas from any `video_ideas.json` bank (BOM-safe) | `--bank`, `--query`, `--pillar`, `--format`, `--preset`, `--cluster`, `--min-score`, `--top`, `--export-csv`, `--export-md`, `--json` | `0` matches / `1` none / `2` error |
 | `python scripts/export_ideas_csv.py` | Exports any `video_ideas.json` bank to a clean UTF-8-BOM CSV for 1-click import into Notion, Airtable, or Google Sheets | `--in`, `--pillar`, `--format {short,long}`, `--preset`, `--limit`, `--out`, `--json` | `0` ok / `1` empty / `2` error |
 | `python scripts/idea_to_script.py` | Compiles any idea from `video_ideas.json` by `--id` into a `100/100` 4-Gate-compliant `script.md` | `--bank`, `--id`, `--out`, `--hook-index {1,2,3}`, `--bgm-mode {calm,dry}`, `--overwrite` | `0` ok / `2` error |
@@ -293,20 +293,20 @@ npm run qa:sheet -- out/short_demo.mp4
 ## Presets & Documentation
 
 - [SKILL.md](./SKILL.md) — Agent entrypoint and 4-step Advisor-First workflow
-- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suites 1–5 (`N=325` `v10` across `53` distinct creators: `90.93%` Shorts / `90.66%` Longs, `27` paired Long creators, Suite 5 `n=299`)
+- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suites 1–6 (`N=349` across `59` distinct creators: `90.97%` Shorts / `90.66%` Longs, `27` paired Long creators, Suite 5 `n=322`)
 - [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) — 6 presets (`tool-replace`, `workflow-walkthrough`, `concept-simplifier`, `contrarian-story`, `rapid-tips`, `deep-tutorial-16x9`) & shot directive reference
 - [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) — WPM, pause taxonomy, sustained Long-Form cut cadence, LUFS, static separation & dynamic ducking guide
 - [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) — Anonymized editorial style archetypes
 - [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) — 6 pillars, Suite 5 organic cluster multipliers & hook engineering
 - [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) — 54 fill-in-the-blank general-AI hook templates (incl. 4-layer synchronized hooks, time-bound stakes, & interactive proof overlays)
-- [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) — 4-Layer Synchronized Hook Stack, But/Therefore causal storytelling, CCN & Payoff Stacking, and `N=325` Confirmed vs. Adapted vs. Myth-Busted reality check
+- [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) — 4-Layer Synchronized Hook Stack, But/Therefore causal storytelling, CCN & Payoff Stacking, and `N=349` Confirmed vs. Adapted vs. Myth-Busted reality check
 - [references/CROSS_PLATFORM_ADAPTATION.md](./references/CROSS_PLATFORM_ADAPTATION.md) — Exact pixel & percentage UI exclusion matrix for YouTube Shorts, Instagram Reels, and TikTok (`1080×1920`), muted-autoplay hooks, and loop/CTA tweaks
 - [references/RETENTION_AND_SHAREABILITY_ENGINEERING.md](./references/RETENTION_AND_SHAREABILITY_ENGINEERING.md) — 4 DM Share triggers, 2 Save triggers, J-Cut/L-Cut overlap rules, Breathe-and-Hit rhythm, and pre-filming retention diagnostics
 - [references/YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md](./references/YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md) — Above-the-Fold 2-Line Description Rule, 4 Strict Chapter Rules (`00:00` start, `>=3` chapters, `>=10s` floor), 3-hashtag cap, and Wave 9 Pinned Comment blueprint
 - [references/LEAD_MAGNET_AND_CTA_PLAYBOOK.md](./references/LEAD_MAGNET_AND_CTA_PLAYBOOK.md) — Retention-safe CTA architectures (Seamless Loop, Pinned-Comment Resource, Comment-Keyword Trigger, End-Screen Binge Bridge) & lead-magnet conversion guardrails
 - [references/CROSS_PLATFORM_DISTRIBUTION_GUIDE.md](./references/CROSS_PLATFORM_DISTRIBUTION_GUIDE.md) — Watermark-free master export, tri-platform `1080×1920` safe-zone envelope, and YouTube Shorts / Instagram Reels / TikTok cross-posting workflow
 - [references/PRODUCTION_WORKFLOW_EXAMPLES.md](./references/PRODUCTION_WORKFLOW_EXAMPLES.md) — Complete zero-to-rendered CLI walkthroughs for a 45s `9:16` Short & 10-min `16:9` Long-Form tutorial
-- [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) — 1-page printable desk cheat sheet contrasting Shorts (`9:16`) vs. Long-Form (`16:9`) `N=325` (`53`-creator) numeric budgets & top 8 CLI one-liners
+- [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) — 1-page printable desk cheat sheet contrasting Shorts (`9:16`) vs. Long-Form (`16:9`) `N=349` (`59`-creator) numeric budgets & top 8 CLI one-liners
 - [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) — Pre-render & post-render QA verification
 
 ---

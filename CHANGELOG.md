@@ -8,6 +8,9 @@ All notable changes to **Viral AI Video Skill** are documented in this file.
 - `teleprompter_pacer.py` (`pipeline.py prompter`, **31st CLI**): Compiles any `script.md` (YAML frontmatter + beats or raw prose) into a **Studio Teleprompter & Breath-Cue Sheet** (`--format md|json|html`, `--wpm 205`, `--out`), enforcing `0:00.0` `<= 200 ms` launch & zero-greeting checks, `[PAUSE 350ms]` / `[BREATHE]` boundary cues, `> 22 words` breath-run flags, beat-calibrated WPM shifts (`Hook`, `Setup`, `Body`, `Payoff`, `CTA`), `[CUT]` / `[ZOOM 115%]` camera cues, cumulative runtime estimates, and `You vs I` opener ratio checks, plus a self-contained dark-mode mirrorable HTML prompter view.
 - Updated `scripts/doctor.py` (`cli_help_suite` expects and verifies all **31/31** CLI scripts) and expanded `scripts/test_cli.py` to **81 automated tests** (`81/81 OK`).
 
+### Synced — `N=349` Empirical Corpus Calibration (`59` Distinct Creators)
+- Synced `SKILL.md`, `README.md`, `SECRET_SAUCE.md`, `IDEA_GENERATION_PLAYBOOK.md`, `PROSODY_AND_PACING_GUIDE.md`, `QUICK_REFERENCE_CARD.md`, and `VIRAL_STORYTELLING_AND_HOOK_CRAFT.md` to the **`N=349`** verified empirical synthesis (`260` Shorts + `89` Longs across **`59` distinct creators**; `349/349` prosody & transcripts; Suite 1 `90.97%` [`1511/1661`], Suite 1b `90.01%` [`883/981`], Suite 4 `90.66%` [`563/621`], Suite 5 `n=322` organic [`free_tool_hack 4.29x / 78.4%`, `ai_comparison 3.73x / 68.4%`, `prompt_trick 3.49x / 63.0%`], Suite 6 `You/(You+I)` `1.00` vs `0.75` Shorts / `1.33` vs `1.18` Longs).
+
 ## [2.2.0] — Final Production Release (30-CLI Master Pipeline + Retention-Safe CTAs + Tri-Platform Cross-Posting)
 
 ### Added — References & Playbooks (`references/`, 25 Total)
