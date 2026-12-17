@@ -1198,5 +1198,64 @@ class TestNormalizeAudio(unittest.TestCase):
             self.assertLessEqual(a_data["after"]["input_tp"], -0.8)
 
 
+class TestScriptToCaptionsSrt(unittest.TestCase):
+    def test_generates_valid_srt_and_vtt_with_max_3_words_per_cue(self) -> None:
+        import re
+
+        ex = EXAMPLES_DIR / "short_tool_replace.md"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            res = run_cli(
+                "script_to_captions_srt.py",
+                [str(ex), "--format", "both", "--max-words-per-cue", "3", "--out-dir", tmpdir, "--json"],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertGreater(data["cue_count"], 5)
+            self.assertLessEqual(data["max_observed_words"], 3)
+
+            srt_text = (Path(tmpdir) / "short_tool_replace.srt").read_text(encoding="utf-8")
+            vtt_text = (Path(tmpdir) / "short_tool_replace.vtt").read_text(encoding="utf-8")
+            self.assertTrue(vtt_text.startswith("WEBVTT"))
+            self.assertRegex(srt_text, r"\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}")
+            self.assertRegex(vtt_text, r"\d{2}:\d{2}:\d{2}\.\d{3} --> \d{2}:\d{2}:\d{2}\.\d{3}")
+
+            # Verify every cue line in SRT has <= 3 words
+            for block in [b.strip() for b in srt_text.strip().split("\n\n") if b.strip()]:
+                lines = block.splitlines()
+                self.assertGreaterEqual(len(lines), 3)
+                cue_text = " ".join(lines[2:]).strip()
+                self.assertLessEqual(len(cue_text.split()), 3, msg=f"Cue too long: {cue_text}")
+
+    def test_word_level_timing_json_override(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ex = EXAMPLES_DIR / "short_tool_replace.md"
+            timing = Path(tmpdir) / "timing.json"
+            timing.write_text(
+                json.dumps(
+                    {
+                        "words": [
+                            {"word": "Stop", "start_s": 0.0, "end_s": 0.25},
+                            {"word": "paying", "start_s": 0.25, "end_s": 0.55},
+                            {"word": "monthly", "start_s": 0.55, "end_s": 0.90},
+                            {"word": "for", "start_s": 0.90, "end_s": 1.10},
+                            {"word": "apps.", "start_s": 1.10, "end_s": 1.45},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res = run_cli(
+                "script_to_captions_srt.py",
+                [str(ex), "--timing", str(timing), "--format", "srt", "--max-words-per-cue", "3", "--out-dir", tmpdir, "--json"],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["cue_count"], 2)
+            self.assertEqual(data["max_observed_words"], 3)
+            srt_text = (Path(tmpdir) / "short_tool_replace.srt").read_text(encoding="utf-8")
+            self.assertIn("00:00:00,000 --> 00:00:00,900\nStop paying monthly", srt_text)
+            self.assertIn("00:00:00,900 --> 00:00:01,450\nfor apps.", srt_text)
+
+
 if __name__ == "__main__":
     unittest.main()

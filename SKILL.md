@@ -80,6 +80,7 @@ python scripts/preflight_audit.py path/to/script.md --strict
 python scripts/full_check.py path/to/script.md --strict
 python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav
 python scripts/normalize_audio.py path/to/voice.wav --apply --out path/to/voice_norm.wav
+python scripts/script_to_captions_srt.py path/to/script.md --format both --max-words-per-cue 3 --out-dir out/captions
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
 python scripts/batch_audit.py --scripts-dir library/examples --strict

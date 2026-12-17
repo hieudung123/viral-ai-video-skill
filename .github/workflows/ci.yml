@@ -36,6 +36,7 @@ jobs:
           python scripts/export_production_pack.py --title "Replace 3 Paid Apps With 1 Free AI" --preset tool-replace --out-dir /tmp/ci_pack --overwrite
           python scripts/full_check.py /tmp/ci_pack/script.md --strict
           python scripts/normalize_audio.py --help
+          python scripts/script_to_captions_srt.py library/examples/short_tool_replace.md --format both --max-words-per-cue 3 --out-dir /tmp/ci_captions
 
   remotion-library-checks:
     name: Remotion Library Typecheck & Strict Script Audit
