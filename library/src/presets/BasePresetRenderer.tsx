@@ -24,6 +24,7 @@ import {
   ProofCard,
   QuoteProofCard,
   RadialRoadmap,
+  ResourceDropCard,
   ScreenDemoSpotlight,
   SourceCitationBadge,
   SplitComparisonTable,
@@ -473,6 +474,22 @@ export const ShotDispatcher: React.FC<{
           headline={asStr(shot.props.headline) || asStr(shot.props.title)}
           subtitle={asStr(shot.props.subtitle)}
           items={parsedItems && parsedItems.length > 0 ? parsedItems : undefined}
+        />
+      );
+    }
+
+    case 'RESOURCE_DROP': {
+      const itemsRaw = asStr(shot.props.items);
+      const parsedItems = itemsRaw ? itemsRaw.split(';').map((s) => s.trim()).filter(Boolean) : undefined;
+      return (
+        <ResourceDropCard
+          badge={asStr(shot.props.badge)}
+          title={asStr(shot.props.title) || asStr(shot.props.headline)}
+          subtitle={asStr(shot.props.subtitle)}
+          keyword={asStr(shot.props.keyword)}
+          locationLabel={asStr(shot.props.locationLabel)}
+          items={parsedItems}
+          accent={asStr(shot.props.accent)}
         />
       );
     }

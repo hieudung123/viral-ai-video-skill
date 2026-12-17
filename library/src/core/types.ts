@@ -32,6 +32,7 @@ export type ShotType =
   | 'AUDIO_WAVEFORM'
   | 'SOURCE_CITATION'
   | 'BENTO_GRID'
+  | 'RESOURCE_DROP'
   | 'END_LOOP'
   | 'END_CREDITS';
 

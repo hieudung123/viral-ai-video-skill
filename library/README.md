@@ -35,3 +35,67 @@ npm run qa:suite       # One-command full CI suite (tsc -> audit:all -> apply:cu
 ## Prosody-Triggered Spring Zoom
 
 When `npm run apply:cuts` injects `meta.punchInMarkers` from `cut_planner.py --json` into a timeline, `punchInSpringScale()` in `src/core/motion.ts` automatically drives damped `1.0x -> 1.15x` spring zoom pulses with smooth ease-out returns on talking-head layers (`TalkingHeadSplit`, `FullFaceShot`, and `PiPScreencast` host cam). When `meta.punchInMarkers` is empty or absent, it is a clean `1.0x` no-op.
+
+## Primitive Recipe Quick-Reference
+
+All primitives adapt automatically to `9:16` (`1080x1920`, clearing right-rail `x <= 948px` & bottom caption zone) and `16:9` (`1920x1080`, clearing bottom scrubber `y <= 960px` with zero burned-in captions).
+
+### 1. `ChecklistReceiptCard` (`CHECKLIST_RECEIPT`)
+```tsx
+<ChecklistReceiptCard
+  title="60-Second Free AI Setup"
+  items={['Open 1 free browser tab', 'Drop raw voice memo', 'Paste 3-line plain-English prompt']}
+  totalLabel="TOTAL: 55 SEC"
+  costTag="COST: $0.00"
+/>
+```
+
+### 2. `LiveBrowserFrame` (`LIVE_BROWSER`)
+```tsx
+<LiveBrowserFrame
+  url="free-ai-tool.app/workspace"
+  pageTitle="Instant Voice-to-Brief Workspace"
+  promptText="Summarize this meeting memo into 3 decisions and 1 next action."
+  buttonLabel="Generate 1-Page Brief"
+  doneLabel="✓ Brief Ready (18s)"
+/>
+```
+
+### 3. `BentoStatGrid` (`BENTO_GRID`)
+```tsx
+<BentoStatGrid
+  kicker="WORKFLOW RESULTS"
+  headline="4 Numbers That Matter"
+  items={[
+    { label: 'TIME SAVED', value: '42 MIN', note: 'Per weekly brief' },
+    { label: 'COST', value: '$0/MO', note: 'Free browser tab' },
+    { label: 'STEPS', value: '3 CLICKS', note: 'Zero installs' },
+    { label: 'ACCURACY', value: '99%', note: 'Verified live' },
+  ]}
+/>
+```
+
+### 4. `PromptCopyCard` (`PROMPT_COPY`)
+```tsx
+<PromptCopyCard
+  title="Copy-Paste Meeting Brief Prompt"
+  promptText="Turn these raw notes into 3 decisions, 1 owner per task, and 1 next step."
+  copiedLabel="✓ COPIED TO CLIPBOARD"
+/>
+```
+
+### 5. `ResourceDropCard` (`RESOURCE_DROP`)
+```tsx
+<ResourceDropCard
+  badge="FREE RESOURCE DROP"
+  title="Get the 1-Page Browser Workflow Checklist"
+  subtitle="Ready to copy in 10 seconds · Zero email gate required"
+  keyword="CHECKLIST"
+  locationLabel="PINNED COMMENT BELOW"
+  items={[
+    '1-page browser prompt checklist (PDF + copy text)',
+    '3 tested plain-English workflow templates',
+    'Zero-install free-tier setup links',
+  ]}
+/>
+```

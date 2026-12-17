@@ -1689,12 +1689,12 @@ class TestScreenDemoAudit(unittest.TestCase):
 
 
 class TestPipelineCli(unittest.TestCase):
-    def test_pipeline_list_returns_all_28_commands(self) -> None:
+    def test_pipeline_list_returns_all_29_commands(self) -> None:
         res = run_cli("pipeline.py", ["--list", "--json"])
         self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
         data = json.loads(res.stdout)
-        self.assertEqual(data["command_count"], 28)
-        for key in ("doctor", "full-check", "anti-slop", "yt-meta", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
+        self.assertEqual(data["command_count"], 29)
+        for key in ("doctor", "full-check", "anti-slop", "yt-meta", "cta", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
             self.assertIn(key, data["commands"])
 
     def test_pipeline_dispatches_subcommand_and_rejects_unknown(self) -> None:
@@ -1962,6 +1962,89 @@ Verify totals with one formula check and save two hours every Friday afternoon.
             self.assertIn("00:35 ", txt)
             self.assertIn("00:55 ", txt)
             self.assertIn("## 5. Pinned Comment", txt)
+
+
+class TestCtaArchitect(unittest.TestCase):
+    def test_cta_standalone_short_email_generates_4_variants_and_recommends_keyword(self) -> None:
+        res = run_cli(
+            "pipeline.py",
+            [
+                "cta",
+                "--format", "short",
+                "--goal", "email",
+                "--topic", "Free Invoice Sorter",
+                "--resource", "1-page sorting prompt sheet",
+                "--json",
+            ],
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["format"], "short")
+        self.assertEqual(data["recommended_id"], "comment_keyword_trigger")
+        self.assertEqual(len(data["variants"]), 4)
+        ids = {v["id"] for v in data["variants"]}
+        self.assertEqual(
+            ids,
+            {"seamless_loop", "pinned_comment_resource", "comment_keyword_trigger", "end_screen_binge_bridge"},
+        )
+
+    def test_cta_standalone_long_subscribers_recommends_binge_bridge_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_md = Path(tmpdir) / "cta_long.md"
+            res = run_cli(
+                "cta_architect.py",
+                [
+                    "--format", "long",
+                    "--goal", "subscribers",
+                    "--topic", "Local Reading Workspace",
+                    "--resource", "starter template pack",
+                    "--out", str(out_md),
+                ],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("end_screen_binge_bridge", txt)
+            self.assertIn("End-Screen Binge Bridge *(Recommended)*", txt)
+            self.assertIn("Local Reading Workspace", txt)
+
+    def test_cta_script_audit_passes_clean_bundled_example(self) -> None:
+        for fname in ("short_concept_simplifier.md", "long_deep_tutorial.md"):
+            ex = EXAMPLES_DIR / fname
+            res = run_cli("cta_architect.py", ["--script", str(ex), "--json"])
+            self.assertEqual(res.returncode, 0, msg=f"{fname} failed: {res.stdout}\n{res.stderr}")
+            data = json.loads(res.stdout)
+            self.assertTrue(data["audit"]["pass"])
+            self.assertEqual(data["audit"]["violation_count"], 0)
+            self.assertEqual(len(data["variants"]), 4)
+
+    def test_cta_script_audit_flags_banned_outro_phrases_and_long_short_cta_window(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bad_md = Path(tmpdir) / "bad_outro.md"
+            bad_md.write_text(
+                """---
+title: Free PDF Merger
+preset: tool-replace
+bgm: none
+cta_mode: subscribe
+---
+## [HOOK]
+### [SPLIT | id=S01 | duration_s=4.0]
+Stop paying for PDF tools when this free tab merges files in two seconds.
+
+## [CTA]
+### [FACE | id=S02 | beat=OUTRO | duration_s=6.0]
+Thanks for watching and don't forget to like and subscribe, see you in the next one, grab the free link in bio!
+""",
+                encoding="utf-8",
+            )
+            res = run_cli("cta_architect.py", ["--script", str(bad_md), "--json"])
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertFalse(data["audit"]["pass"])
+            rules = {v["rule"] for v in data["audit"]["violations"]}
+            self.assertIn("V02_BANNED_CTA_MODE", rules)
+            self.assertIn("BANNED_EARLY_EXIT_PHRASE", rules)
+            self.assertIn("SHORT_CTA_TIMING_WINDOW", rules)
 
 
 if __name__ == "__main__":
