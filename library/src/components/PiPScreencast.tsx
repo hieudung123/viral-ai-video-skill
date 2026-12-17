@@ -423,12 +423,7 @@ export const PiPScreencast: React.FC<PiPScreencastProps> = ({
               muted
               startFrom={screenStart}
               delayRenderTimeoutInMilliseconds={120000}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                transform: pipPunchScale !== 1.0 ? `scale(${pipPunchScale})` : undefined,
-              }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           ) : (
             <WorkspaceMockup16x9 mockup={mockup} chapterTitle={chapterTitle || 'Workspace Preview'} frame={frame} />
@@ -469,8 +464,11 @@ export const PiPScreencast: React.FC<PiPScreencastProps> = ({
             height: 208,
             borderRadius: 20,
             overflow: 'hidden',
-            border: `3.5px solid ${EDITORIAL_COLORS.borderInk}`,
-            boxShadow: '0 16px 40px rgba(15, 23, 42, 0.32)',
+            border: `3.5px solid ${pipPunchScale > 1.02 ? '#3B82F6' : EDITORIAL_COLORS.borderInk}`,
+            boxShadow:
+              pipPunchScale > 1.02
+                ? '0 0 0 6px rgba(59, 130, 246, 0.28), 0 16px 40px rgba(15, 23, 42, 0.36)'
+                : '0 16px 40px rgba(15, 23, 42, 0.32)',
             background: 'linear-gradient(145deg, #1E293B 0%, #0F172A 100%)',
             transform: `translateY(${(1 - enter) * 16}px)`,
             opacity: op,
@@ -499,6 +497,8 @@ export const PiPScreencast: React.FC<PiPScreencastProps> = ({
                 justifyContent: 'center',
                 gap: 20,
                 padding: '0 24px',
+                transform: pipPunchScale !== 1.0 ? `scale(${1 + (pipPunchScale - 1) * 0.45})` : undefined,
+                transformOrigin: 'center center',
               }}
             >
               <div

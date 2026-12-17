@@ -1,9 +1,9 @@
 # Hook Formulas & Fill-in-the-Blank Templates (`36` Proven General-AI Openers)
 
-> **Empirical Hook Guardrails (`N=319` Verified Corpus `v9` — `50` Distinct Creators, `42` Paired Short Creators [`41` Non-Primary] & `27` Paired GA Long Creators):**
-> - **Opening Voice Entry (`TTFW`):** Land the first word in **`70–200 ms`** (`<= 350 ms` ceiling; `121/123 = 98.4%` of viral GA Shorts start `<= 500 ms`, med `130 ms`). **Zero greetings** (*"Hey guys"*, *"Welcome back"*, *"In this video..."*).
+> **Empirical Hook Guardrails (`N=325` Verified Corpus `v10` — `53` Distinct Creators, `45` Paired Short Creators [`44` Non-Primary] & `27` Paired GA Long Creators):**
+> - **Opening Voice Entry (`TTFW`):** Land the first word in **`70–200 ms`** (`<= 350 ms` ceiling; `124/126 = 98.4%` of viral GA Shorts start `<= 500 ms`, med `130 ms`). **Zero greetings** (*"Hey guys"*, *"Welcome back"*, *"In this video..."*).
 > - **Word & Time Budget:** **`<= 16` words** spoken in **`< 5.0 s`** for Shorts (`9:16`).
-> - **Visual Velocity (`Gate V03`):** Pair with **`>= 2` purposeful visual cuts in `0–5 s`** (`+17.2 pp` lift on Shorts, `+14.8 pp` on Long-Form) and a concrete **Frame-0 Visual Proof Receipt**.
+> - **Visual Velocity (`Gate V03`):** Pair with **`>= 2` purposeful visual cuts in `0–5 s`** (`+15.9 pp` lift on Shorts, `+14.8 pp` on Long-Form) and a concrete **Frame-0 Visual Proof Receipt**.
 > - **Pause Notation:** `[250ms]` = crisp micro-rhythm breath pause; `[400ms]` = intentional dramatic emphasis beat before the payoff word.
 
 ---
@@ -38,7 +38,7 @@
 
 ## 3. Contrarian Myth Bust + Live Proof (`6` Templates)
 
-*Best for:* `human_story_contrarian` (`3.08x`, `54.8%` viral across `15` creators) & `prompt_trick` (`3.59x`, `68.0%` viral) · *Presets:* `contrarian-story`, `rapid-tips`
+*Best for:* `human_story_contrarian` (`3.24x`, `56.2%` viral across `16` creators) & `prompt_trick` (`3.59x`, `68.0%` viral) · *Presets:* `contrarian-story`, `rapid-tips`
 *Frame-0 Visual Proof:* Side-by-side "Bad Generic Output" vs "Crisp Real Output" proof card with bold highlight sweep.
 
 13. `Buying massive prompt packs [350ms] actually makes your AI answers stiffer and worse.`
@@ -52,7 +52,7 @@
 
 ## 4. Curiosity Gap + Hidden Default / Setting Warning (`6` Templates)
 
-*Best for:* `free_tool_hack` (`4.04x`) & `human_story_contrarian` (`3.08x`) · *Presets:* `contrarian-story`, `workflow-walkthrough`
+*Best for:* `free_tool_hack` (`4.04x`) & `human_story_contrarian` (`3.24x`) · *Presets:* `contrarian-story`, `workflow-walkthrough`
 *Frame-0 Visual Proof:* Zoomed-in light-mode settings toggle (`175%` zoom) with yellow highlight sweep on the exact button.
 
 19. `One default setting in your AI chat app [350ms] is quietly saving your private work drafts.`
@@ -66,7 +66,7 @@
 
 ## 5. Everyday Analogy Rescue (Plain-English AI News) (`6` Templates)
 
-*Best for:* `plain_english_ai_news` (`3.09x` med, `52.9%` viral, `433x` ceiling — **analogy rescue mandatory!**) · *Presets:* `concept-simplifier`
+*Best for:* `plain_english_ai_news` (`3.11x` med, `53.5%` viral, `433x` ceiling — **analogy rescue mandatory!**) · *Presets:* `concept-simplifier`
 *Frame-0 Visual Proof:* Pure-white `#FDFDFD` minimal visual diagram contrasting an everyday real-world object with the AI behavior (zero benchmark bar charts).
 
 25. `Think of this new AI update [250ms] like a chef who finally remembers your kitchen.`
@@ -80,7 +80,7 @@
 
 ## 6. Before/After Transformation + Zero-Code Simplicity (`6` Templates)
 
-*Best for:* `ai_comparison` (`3.60x`, `70.0%` viral rate) & `prompt_trick` (`3.59x`, `68.0%` viral) · *Presets:* `tool-replace`, `workflow-walkthrough`
+*Best for:* `ai_comparison` (`3.46x`, `64.7%` viral rate) & `prompt_trick` (`3.59x`, `68.0%` viral) · *Presets:* `tool-replace`, `workflow-walkthrough`
 *Frame-0 Visual Proof:* Clean 2-column before/after screen comparison showing plain-English input on left and polished output on right.
 
 31. `I tested [TOOL_A] versus [TOOL_B] on [REAL_TASK] [300ms] — the winner was not even close.`
@@ -97,6 +97,6 @@
 | Dimension | Short-Form (`9:16`) Hook (`0–5 s`) | Long-Form (`16:9`) Hook (`0–60 s` Intro + Sustained Body) |
 |---|---|---|
 | **Opening Line** | Single template above (`<= 16` words, `< 4.5 s`), straight into Proof at `0:04.5`. | Use the same `< 16`-word opening line at `0:00`, immediately followed by a `10–25 s` finished-result preview + `RADIAL_ROADMAP` chapter overview. |
-| **Visual Velocity** | `>= 2` cuts in `0–5 s` (`+17.2 pp` lift), `2.2–4.8 cuts/10s` (`avg_shot ~4.30 s`). | `>= 2` cuts in `0–5 s` (`+14.8 pp`) AND bimodal cadence: **`intro 0–60 s 1.7–4.5/10s`** (`1.48×` intro-to-body ratio, **`19/27 = 70.4%` paired!**), **`body > 60 s 1.1–2.0/10s`**, **`overall >= 1.40/10s`**, **`avg_shot <= 7.1 s`**. |
-| **Mid-Video Re-Hook** | `1` crisp pivot at `35%–55%` (`+9.6 pp`: `87.0%` vs `77.4%`) + real visual receipt (`+4.0 pp`). | Macro pivot at `35%–70%` + `6–10` chapter resets. |
+| **Visual Velocity** | `>= 2` cuts in `0–5 s` (`+15.9 pp` lift), `2.1–4.8 cuts/10s` (`avg_shot ~4.41 s`). | `>= 2` cuts in `0–5 s` (`+14.8 pp`) AND bimodal cadence: **`intro 0–60 s 1.7–4.5/10s`** (`1.48×` intro-to-body ratio, **`19/27 = 70.4%` paired!**), **`body > 60 s 1.1–2.0/10s`**, **`overall >= 1.40/10s`**, **`avg_shot <= 7.1 s`**. |
+| **Mid-Video Re-Hook** | `1` crisp pivot at `35%–55%` (`+8.7 pp`: `85.7%` vs `77.0%`) + real visual receipt (`+5.3 pp`). | Macro pivot at `35%–70%` + `6–10` chapter resets. |
 | **Avoid** | Greetings, delayed speech (`> 350 ms`), or vague textbook titles. | Silent cold opens (`> 1,500 ms`), early sponsor reads in `0–60 s`, or `< 0.7/10s` static screen slogs. |

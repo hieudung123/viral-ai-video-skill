@@ -195,10 +195,10 @@ class TestIdeaScorerAndProsody(unittest.TestCase):
     def test_suite5_organic_cluster_ranking_and_promo_penalty(self) -> None:
         ordered_clusters = [
             ("free_tool_hack", 4.04),
-            ("ai_comparison", 3.60),
             ("prompt_trick", 3.59),
-            ("plain_english_ai_news", 3.09),
-            ("human_story_contrarian", 3.08),
+            ("ai_comparison", 3.46),
+            ("human_story_contrarian", 3.24),
+            ("plain_english_ai_news", 3.11),
             ("non_coder_workflow", 1.03),
             ("everyday_productivity", 0.98),
             ("promo_event", 0.81),
@@ -637,6 +637,97 @@ class TestBatchAudit(unittest.TestCase):
         self.assertEqual(res.returncode, 0, msg=f"Markdown batch audit failed:\n{res.stdout}\n{res.stderr}")
         self.assertIn("Batch Audit Report (`scripts-dir` — PASS)", res.stdout)
         self.assertIn("**Total:** `6` | **Passed:** `6` | **Failed:** `0` | **Avg Score:** `100.0/100`", res.stdout)
+
+
+class TestIdeaFilter(unittest.TestCase):
+    def _write_sample_bank(self, tmpdir: str) -> Path:
+        bank = Path(tmpdir) / "sample_bank.json"
+        bank.write_text(
+            json.dumps(
+                {
+                    "ideas": [
+                        {
+                            "id": "FT-01",
+                            "title": "Replace 3 Paid Meeting Apps With 1 Free Browser Tab",
+                            "pillar": "Free Tool Replacements",
+                            "format": "short",
+                            "preset": "tool-replace",
+                            "cluster": "free_tool_hack",
+                            "hooks": ["Stop paying $60 a month when one free browser tab sorts your notes."],
+                            "proof": "Live split screen browser demo",
+                        },
+                        {
+                            "id": "PS-01",
+                            "title": "The 4-Word Prompt Fix for Cleaner Weekly Reports",
+                            "pillar": "Prompting Secrets",
+                            "format": "short",
+                            "preset": "rapid-tips",
+                            "cluster": "prompt_trick",
+                            "hooks": ["Add these four plain words to erase robotic AI reports immediately."],
+                            "proof": "Side-by-side before and after report card",
+                        },
+                        {
+                            "id": "NC-01",
+                            "title": "Build a Complete Weekly Planning Workspace in 12 Minutes",
+                            "pillar": "Non-Coder AI Workflows",
+                            "format": "long",
+                            "preset": "deep-tutorial-16x9",
+                            "cluster": "non_coder_workflow",
+                            "hooks": ["Here is the free browser workspace that plans your whole week automatically."],
+                            "proof": "Full-screen 16:9 finished dashboard preview",
+                        },
+                    ]
+                }
+            ),
+            encoding="utf-8-sig",
+        )
+        return bank
+
+    def test_idea_filter_query_cluster_format_and_exports(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = self._write_sample_bank(tmpdir)
+            out_csv = Path(tmpdir) / "filtered.csv"
+            out_md = Path(tmpdir) / "filtered.md"
+            res = run_cli(
+                "idea_filter.py",
+                [
+                    "--bank", str(bank),
+                    "--format", "short",
+                    "--min-score", "85",
+                    "--top", "2",
+                    "--export-csv", str(out_csv),
+                    "--export-md", str(out_md),
+                    "--json",
+                ],
+            )
+            self.assertEqual(res.returncode, 0, msg=f"{res.stdout}\n{res.stderr}")
+            data = json.loads(res.stdout)
+            self.assertEqual(data["matched_count"], 2)
+            self.assertEqual(data["items"][0]["id"], "FT-01")
+            self.assertTrue(out_csv.exists())
+            self.assertTrue(out_md.exists())
+            self.assertIn("FT-01", out_csv.read_text(encoding="utf-8"))
+            self.assertIn("FT-01", out_md.read_text(encoding="utf-8"))
+
+            res_q = run_cli(
+                "idea_filter.py",
+                ["--bank", str(bank), "--query", "planning", "--format", "long", "--json"],
+            )
+            self.assertEqual(res_q.returncode, 0)
+            q_data = json.loads(res_q.stdout)
+            self.assertEqual(q_data["matched_count"], 1)
+            self.assertEqual(q_data["items"][0]["id"], "NC-01")
+
+    def test_idea_filter_no_matches_exits_1(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = self._write_sample_bank(tmpdir)
+            res = run_cli(
+                "idea_filter.py",
+                ["--bank", str(bank), "--query", "nonexistent_topic_xyz", "--json"],
+            )
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["matched_count"], 0)
 
 
 if __name__ == "__main__":

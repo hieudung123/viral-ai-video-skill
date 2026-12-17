@@ -1,6 +1,6 @@
 # End-to-End Production Workflow Examples (`9:16` Short & `16:9` Long-Form)
 
-> **Copy-Pasteable Zero-to-Rendered Playbooks:** Every command below uses **Windows PowerShell 5.1** syntax (`;` chaining; on macOS/Linux replace `\` with `/` and `NUL` with `/dev/null`). All examples are calibrated to the **`N=319` (`v9`, `50` distinct creators)** empirical baseline and pass all 4 Pre-Flight Viral Gates (`100/100`).
+> **Copy-Pasteable Zero-to-Rendered Playbooks:** Every command below uses **Windows PowerShell 5.1** syntax (`;` chaining; on macOS/Linux replace `\` with `/` and `NUL` with `/dev/null`). All examples are calibrated to the **`N=325` (`v10`, `53` distinct creators)** empirical baseline and pass all 4 Pre-Flight Viral Gates (`100/100`).
 
 ---
 
@@ -65,7 +65,7 @@ python scripts/prosody_check.py work/short_meeting_app/voice.wav `
 If dead air `> 600 ms` is detected, auto-trim during alignment (`npm run align -- --face=examples/face.mp4 --trim-silence`).
 
 ### Step 5 — Generate the Jump-Cut & `1.15×` Punch-In Plan (`--json`)
-Analyze your aligned `audio_timing.json` (or `.srt`) to flag any remaining dead air `> 600 ms`, confirm `>= 2` hook cuts in `0–5 s` (`+17.2 pp` Short lift), and emit `1.0× -> 1.15×` punch-in triggers on `300–600 ms` dramatic beats (rendered live via `punchInSpringScale` across talking-head layers):
+Analyze your aligned `audio_timing.json` (or `.srt`) to flag any remaining dead air `> 600 ms`, confirm `>= 2` hook cuts in `0–5 s` (`+15.9 pp` Short lift), and emit `1.0× -> 1.15×` punch-in triggers on `300–600 ms` dramatic beats (rendered live via `punchInSpringScale` across talking-head layers — verified `9.6/10` Short & `9.7/10` Long visual QA):
 
 ```powershell
 python scripts/cut_planner.py `
@@ -96,7 +96,7 @@ Verify: `max_volume <= -0.1 dB`, `1080×1920` @ `30 fps`, crisp Frame-0 visual p
 **Goal:** Produce a single-system `deep-tutorial-16x9` walkthrough with **pure dry voice (`bgm: none`, `bgm_volume: 0.0` — used by `77.6%` of GA Longs)**, **zero burned-in spoken captions (`captions: none` — `92.1%` of Longs)**, and **bimodal visual cadence** (`1.7–4.5 cuts/10s` in `0–60 s` intro [`1.48×` intro-to-body ratio, `19/27 = 70.4%` paired!] transitioning to calm `1.1–2.0 cuts/10s` body walkthroughs, `overall >= 1.40/10s`, `avg_shot <= 7.1 s`).
 
 ### Step 1 — Score the Long-Form Concept (`--format long`)
-Anchor on a Tier-1 organic cluster (`free_tool_hack` `4.04x`, `ai_comparison` `3.60x`, `prompt_trick` `3.59x`, `plain_english_ai_news` `3.09x`, or `human_story_contrarian` `3.08x`) with a concrete `0–10 s` finished-system preview:
+Anchor on a Tier-1 organic cluster (`free_tool_hack` `4.04x`, `prompt_trick` `3.59x`, `ai_comparison` `3.46x`, `human_story_contrarian` `3.24x`, or `plain_english_ai_news` `3.11x`) with a concrete `0–10 s` finished-system preview:
 
 ```powershell
 python scripts/idea_scorer.py `

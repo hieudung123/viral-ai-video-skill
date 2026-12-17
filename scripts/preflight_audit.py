@@ -283,7 +283,7 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
         v01_pass = True
         v01_note = (
             "Pure dry voice mode (bgm=none / bgm_volume=0.0) — valid PASS "
-            "(clean dry voice + SFX matches 65.9% [81/123] viral GA Shorts [76.4% acoustic] & 77.6% [66/85] GA Longs)"
+            "(clean dry voice + SFX matches 65.1% [82/126] viral GA Shorts & 77.6% [66/85] GA Longs)"
         )
     else:
         bgm_dbfs_est = round(20.0 * math.log10(max(1e-5, bgm_vol)) - 16.0, 1)  # assumes -16 dBFS normalized bed
@@ -374,14 +374,14 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
     if dead_air_gaps:
         warnings.append(f"Detected {len(dead_air_gaps)} dead-air gap(s) > 600ms in timing JSON: {dead_air_gaps[:5]}")
     if is_long and len(shots) >= 4 and total_s >= 25.0:
-        # Bimodal & sustained cut cadence across Intro AND Body (N=319 Suite 4b, 27 paired GA Long creators)
+        # Bimodal & sustained cut cadence across Intro AND Body (N=325 Suite 4b, 27 paired GA Long creators)
         if cuts_per_10s < 1.40:
             warnings.append(
-                f"Long-form overall cut cadence {cuts_per_10s}/10s is below N=319 Suite 4b target (>= 1.40 cuts/10s vs 0.78 baseline)."
+                f"Long-form overall cut cadence {cuts_per_10s}/10s is below N=325 Suite 4b target (>= 1.40 cuts/10s vs 0.78 baseline)."
             )
         if avg_shot_s > 7.1:
             warnings.append(
-                f"Long-form average shot length {avg_shot_s}s exceeds N=319 Suite 4b target (<= 7.1s vs 12.56s baseline)."
+                f"Long-form average shot length {avg_shot_s}s exceeds N=325 Suite 4b target (<= 7.1s vs 12.56s baseline)."
             )
         if total_s >= 75.0 and intro_cuts_per_10s < 1.67:
             warnings.append(

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, N=319 / n=293 organic across 50 creators).
+General-AI Video Idea Scorer (Calibrated to Suite 5 Organic Multipliers, N=325 / n=299 organic across 53 creators).
 
 Scores candidate video ideas against:
   - Verified Suite 5 organic topic-cluster performance multipliers (paid-ad outliers excluded)
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# Suite 5 verified organic general-AI topic-cluster multipliers (N=319 corpus / 50 creators, n=293 organic, paid-ad outliers excluded)
+# Suite 5 verified organic general-AI topic-cluster multipliers (N=325 corpus / 53 creators, n=299 organic, paid-ad outliers excluded)
 CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
     "free_tool_hack": {
         "multiplier": 4.04,
@@ -31,13 +31,6 @@ CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
         "recommended_preset": "tool-replace",
         "note": "Tier-1 #1 organic multiplier & win rate (4.04x, 79.4% viral); pair with live browser demo + pinned/keyword CTA.",
     },
-    "ai_comparison": {
-        "multiplier": 3.60,
-        "viral_rate_pct": 70.0,
-        "base_score": 31,
-        "recommended_preset": "tool-replace",
-        "note": "Tier-1 high-certainty comparison (3.60x, 70.0% viral); run a real side-by-side live task test.",
-    },
     "prompt_trick": {
         "multiplier": 3.59,
         "viral_rate_pct": 68.0,
@@ -45,19 +38,26 @@ CLUSTER_CONFIG: dict[str, dict[str, Any]] = {
         "recommended_preset": "rapid-tips",
         "note": "Tier-1 evergreen multiplier (3.59x, 68.0% viral); show clear before/after output on screen.",
     },
-    "plain_english_ai_news": {
-        "multiplier": 3.09,
-        "viral_rate_pct": 52.9,
-        "base_score": 30,
-        "recommended_preset": "concept-simplifier",
-        "note": "High-upside plain-English news tier (3.09x med, 52.9% viral); rescue with an everyday analogy on white canvas.",
+    "ai_comparison": {
+        "multiplier": 3.46,
+        "viral_rate_pct": 64.7,
+        "base_score": 31,
+        "recommended_preset": "tool-replace",
+        "note": "Tier-1 high-certainty comparison (3.46x, 64.7% viral); run a real side-by-side live task test.",
     },
     "human_story_contrarian": {
-        "multiplier": 3.08,
-        "viral_rate_pct": 54.8,
+        "multiplier": 3.24,
+        "viral_rate_pct": 56.2,
         "base_score": 30,
         "recommended_preset": "contrarian-story",
-        "note": "Tier-1 validated contrarian/human-stakes tier (3.08x med, 54.8% viral across 15 creators); lead with split-screen + none CTA.",
+        "note": "Tier-1 validated contrarian/human-stakes tier (3.24x med, 56.2% viral across 16 creators); lead with split-screen + none CTA.",
+    },
+    "plain_english_ai_news": {
+        "multiplier": 3.11,
+        "viral_rate_pct": 53.5,
+        "base_score": 30,
+        "recommended_preset": "concept-simplifier",
+        "note": "High-upside plain-English news tier (3.11x med, 53.5% viral); rescue with an everyday analogy on white canvas.",
     },
     "non_coder_workflow": {
         "multiplier": 1.03,

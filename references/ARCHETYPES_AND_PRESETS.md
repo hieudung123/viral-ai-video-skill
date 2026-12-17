@@ -1,6 +1,6 @@
 # Archetypes & Remotion Presets
 
-This reference maps the **6 general-audience video archetypes** directly to the **6 Remotion presets**, **6 bundled example scripts**, and **shot directives** implemented in `library/` (**`N=319` `v9`** empirical calibration across **`50` distinct creators**: `230` Shorts + `89` Long-Form tutorials).
+This reference maps the **6 general-audience video archetypes** directly to the **6 Remotion presets**, **6 bundled example scripts**, and **shot directives** implemented in `library/` (**`N=325` `v10`** empirical calibration across **`53` distinct creators**: `236` Shorts + `89` Long-Form tutorials).
 
 ---
 
@@ -8,10 +8,10 @@ This reference maps the **6 general-audience video archetypes** directly to the 
 
 | Preset ID | Remotion Composition | Format & Resolution | Best Topic Cluster (`Suite 5`) | Target Runtime | Target WPM | Captions | Default CTA Mode |
 |---|---|---|---|---|---|---|---|
-| `tool-replace` | `ToolReplace` | Short `9:16` (`1080×1920`) | `free_tool_hack` (`4.04x`) / `ai_comparison` (`3.60x`) | `42–60 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `pinned-comment` |
+| `tool-replace` | `ToolReplace` | Short `9:16` (`1080×1920`) | `free_tool_hack` (`4.04x`) / `ai_comparison` (`3.46x`) | `42–60 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `pinned-comment` |
 | `workflow-walkthrough` | `WorkflowWalkthrough` | Short `9:16` (`1080×1920`) | `non_coder_workflow` / `everyday_productivity` | `45–58 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `comment-keyword` / `pinned-comment` |
-| `concept-simplifier` | `ConceptSimplifier` | Short `9:16` (`1080×1920`) | `plain_english_ai_news` (`3.09x` med, analogy rescue) | `48–62 s` | `170–190` | Collision-lifted pill (`auto`) | `none` |
-| `contrarian-story` | `ContrarianStory` | Short `9:16` (`1080×1920`) | `human_story_contrarian` (`3.08x` med, `15` creators) | `48–62 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `none` |
+| `concept-simplifier` | `ConceptSimplifier` | Short `9:16` (`1080×1920`) | `plain_english_ai_news` (`3.11x` med, analogy rescue) | `48–62 s` | `170–190` | Collision-lifted pill (`auto`) | `none` |
+| `contrarian-story` | `ContrarianStory` | Short `9:16` (`1080×1920`) | `human_story_contrarian` (`3.24x` med, `16` creators) | `48–62 s` | `170–195` | Sleek dark pill or pill-free (`auto`) | `none` |
 | `rapid-tips` | `RapidTips` | Short `9:16` (`1080×1920`) | `prompt_trick` (`3.59x` med, 3–5 tips) | `40–55 s` | `170–205` | Sleek dark pill or pill-free (`auto`) | `comment-keyword` |
 | `deep-tutorial-16x9` | `DeepTutorial16x9` | Long `16:9` (`1920×1080`) | Single-system workflow + copyable artifact | `10–22 min` | `175–205` | **`none` (`0` burned-in)** | `none` + description artifact |
 
@@ -82,9 +82,9 @@ Attach via `sfx=<name>` on any shot directive:
 ## 4. Archetype-Specific Structural Blueprints
 
 ### Short-Form (`9:16`) Standard 4-Beat Flow (`42–60 s`)
-1. **`## [HOOK]` (`0:00–0:05`, `>= 2` cuts lifts hit rate `+17.2 pp`):** Open immediately (`<= 350 ms` TTFW) with `SPLIT` (`<= 16` words, zero greeting) -> `HIGHLIGHT_SWEEP` or `PROOF_CARD` confirming the tangible payoff.
+1. **`## [HOOK]` (`0:00–0:05`, `>= 2` cuts lifts hit rate `+15.9 pp`):** Open immediately (`<= 350 ms` TTFW) with `SPLIT` (`<= 16` words, zero greeting) -> `HIGHLIGHT_SWEEP` or `PROOF_CARD` confirming the tangible payoff.
 2. **`## [PROOF]` (`0:05–0:20`):** Live `SCREEN` or `CONCEPT_DIAGRAM` showing the exact first action + `PROOF_CARD` quantifying the result (time/money/effort saved).
-3. **`## [DEMO]` / `## [PAYOFF]` (`0:20–0:44`):** Mid-video re-hook (`~35%–55%` runtime, `+9.6 pp` lift) + 2–3 calm `SCREEN` / `HIGHLIGHT_SWEEP` / `CONCEPT_DIAGRAM` beats (`2.2–4.8 cuts/10s`, `4.30 s` viral med shot).
+3. **`## [DEMO]` / `## [PAYOFF]` (`0:20–0:44`):** Mid-video re-hook (`~35%–55%` runtime, `+8.7 pp` lift) + 2–3 calm `SCREEN` / `HIGHLIGHT_SWEEP` / `CONCEPT_DIAGRAM` beats (`2.1–4.8 cuts/10s`, `4.41 s` viral med shot).
 4. **`## [CTA]` (`0:44–0:52`):** `END_LOOP` with `ctaMode="pinned-comment"`, `"comment-keyword"`, or `"none"`.
 
 ### Long-Form (`16:9`) Screen-First Chapter Blueprint (`deep-tutorial-16x9`, `N=89` Verified Longs / `27` Paired GA Creators)
