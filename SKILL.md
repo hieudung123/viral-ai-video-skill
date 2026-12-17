@@ -89,6 +89,7 @@ python scripts/script_to_captions_srt.py path/to/script.md --format both --max-w
 python scripts/series_planner.py --pillar "Free Tool Replacements" --theme "Free Browser AI Stack" --format md
 python scripts/repurpose_long_to_shorts.py --in library/examples/long_deep_tutorial.md --clips 4 --out-dir out/repurposed_clips
 python scripts/weekly_sprint_planner.py --theme "Free Browser AI Stack" --format md
+python scripts/broll_shotlist_gen.py path/to/script.md --format md --out out/shotlist.md
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
 python scripts/batch_audit.py --scripts-dir library/examples --strict

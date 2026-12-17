@@ -24,6 +24,7 @@ export type ShotType =
   | 'PROMPT_COPY'
   | 'SPLIT_COMPARISON'
   | 'CHAPTER_SLATE'
+  | 'TIMER_COUNTDOWN'
   | 'END_LOOP'
   | 'END_CREDITS';
 

@@ -48,8 +48,17 @@ def _clean(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").strip())
 
 
+_LEADING_TITLE_VERBS_RE = re.compile(
+    r"^(?:replace\s+paid\s+|stop\s+paying\s+for\s+|stop\s+using\s+|"
+    r"turn\s+any\s+|compare\s+\d+\s+|how\s+ai\s+|why\s+|"
+    r"ditch\s+paid\s+|build\s+a\s+|add\s+)+",
+    re.IGNORECASE,
+)
+
+
 def _topic_keywords(topic: str) -> str:
-    words = re.findall(r"[A-Za-z][A-Za-z0-9'-]+", topic)
+    stripped = _LEADING_TITLE_VERBS_RE.sub("", _clean(topic)).strip()
+    words = re.findall(r"[A-Za-z][A-Za-z0-9'-]+", stripped or topic)
     picked: list[str] = []
     for w in words:
         lw = w.lower()

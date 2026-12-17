@@ -23,6 +23,7 @@ import {
   StakesBadge,
   StepProgressRail,
   TalkingHeadSplit,
+  TimerCountdownBar,
 } from '../components';
 import {
   EDITORIAL_COLORS,
@@ -346,6 +347,20 @@ export const ShotDispatcher: React.FC<{
           title={asStr(shot.props.title) || asStr(shot.props.headline)}
           subtitle={asStr(shot.props.subtitle) || asStr(shot.props.subtext)}
           durationHint={asStr(shot.props.durationHint)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'TIMER_COUNTDOWN': {
+      return (
+        <TimerCountdownBar
+          kicker={asStr(shot.props.kicker)}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          targetSeconds={asNum(shot.props.targetSeconds, 30)}
+          finishSeconds={asNum(shot.props.finishSeconds, 18)}
+          doneBadge={asStr(shot.props.doneBadge)}
+          subtext={asStr(shot.props.subtext)}
           accent={asStr(shot.props.accent)}
         />
       );

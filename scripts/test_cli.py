@@ -1468,5 +1468,30 @@ class TestHookAbMatrix(unittest.TestCase):
             self.assertIn("$19/mo to $0", txt)
 
 
+class TestBrollShotlistGen(unittest.TestCase):
+    def test_broll_shotlist_json_groups_aroll_broll_and_cards(self) -> None:
+        ex = EXAMPLES_DIR / "short_tool_replace.md"
+        res = run_cli("broll_shotlist_gen.py", [str(ex), "--format", "json"])
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertGreater(data["counts"]["total_shots"], 3)
+        self.assertGreaterEqual(data["counts"]["a_roll_camera"], 1)
+        self.assertGreaterEqual(data["counts"]["b_roll_screen"], 1)
+        self.assertEqual(len(data["assembly"]), data["counts"]["total_shots"])
+
+    def test_broll_shotlist_writes_markdown_runbook_with_jl_and_sfx(self) -> None:
+        ex = EXAMPLES_DIR / "long_deep_tutorial.md"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_md = Path(tmpdir) / "runbook.md"
+            res = run_cli("broll_shotlist_gen.py", [str(ex), "--format", "md", "--out", str(out_md)])
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("Batch-Filming Shotlist & Runbook", txt)
+            self.assertIn("Batch Block A", txt)
+            self.assertIn("Batch Block B", txt)
+            self.assertIn("J-Cut", txt)
+            self.assertIn("SFX", txt)
+
+
 if __name__ == "__main__":
     unittest.main()
