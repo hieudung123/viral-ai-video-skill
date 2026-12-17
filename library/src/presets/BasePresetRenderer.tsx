@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
 import { TwoZoneAudioMixer } from '../audio';
 import {
+  AudioWaveformPill,
   BeforeAfterWipe,
   CalloutArrow,
   ChapterTitleSlate,
@@ -418,6 +419,21 @@ export const ShotDispatcher: React.FC<{
           buttonLabel={asStr(shot.props.buttonLabel)}
           doneLabel={asStr(shot.props.doneLabel)}
           accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'AUDIO_WAVEFORM': {
+      return (
+        <AudioWaveformPill
+          label={asStr(shot.props.label)}
+          badge={asStr(shot.props.badge)}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          caption={asStr(shot.props.caption)}
+          lufsTarget={asNum(shot.props.lufsTarget)}
+          barCount={asNum(shot.props.barCount)}
+          accent={asStr(shot.props.accent)}
+          compact={Boolean(shot.props.compact)}
         />
       );
     }

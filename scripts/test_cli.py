@@ -1660,12 +1660,12 @@ class TestScreenDemoAudit(unittest.TestCase):
 
 
 class TestPipelineCli(unittest.TestCase):
-    def test_pipeline_list_returns_all_25_commands(self) -> None:
+    def test_pipeline_list_returns_all_26_commands(self) -> None:
         res = run_cli("pipeline.py", ["--list", "--json"])
         self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
         data = json.loads(res.stdout)
-        self.assertEqual(data["command_count"], 25)
-        for key in ("doctor", "full-check", "graph-coach", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
+        self.assertEqual(data["command_count"], 26)
+        for key in ("doctor", "full-check", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
             self.assertIn(key, data["commands"])
 
     def test_pipeline_dispatches_subcommand_and_rejects_unknown(self) -> None:
@@ -1716,6 +1716,93 @@ class TestRetentionGraphCoach(unittest.TestCase):
             self.assertIn("SPIKE_DETECTED", txt)
             self.assertIn("03:40", txt)
             self.assertIn("100/100", txt)
+
+
+class TestExportIdeasCsv(unittest.TestCase):
+    def test_export_ideas_csv_writes_utf8_bom_with_all_13_columns(self) -> None:
+        import csv
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = Path(tmpdir) / "ideas.json"
+            bank.write_text(
+                json.dumps(
+                    {
+                        "ideas": [
+                            {
+                                "id": "FT-01",
+                                "pillar": "Free Tool Replacements",
+                                "format": "short",
+                                "remotion_preset": "tool-replace",
+                                "working_title": "Replace Paid PDF Apps With 1 Free Browser AI",
+                                "hook_variants": [
+                                    {"text": "Stop paying $20 a month for PDF apps."},
+                                    {"text": "One free browser tab edits PDFs fast."},
+                                    {"text": "Cancel your paid PDF app right now."},
+                                ],
+                                "cover_brief": {"cover_text_0_3_words": "$0 / MO"},
+                                "share_trigger": "altruistic_utility",
+                                "pinned_comment_loop": "Loop A: Free browser tab or paid PDF app?",
+                                "viral_score": 98,
+                            },
+                            {
+                                "id": "EP-08",
+                                "pillar": "Everyday Productivity",
+                                "format": "long",
+                                "remotion_preset": "deep-tutorial-16x9",
+                                "working_title": "Complete Free Weekly Planning System (12 Min)",
+                                "hooks": ["Build a free weekly planning system in twelve minutes."],
+                                "cover_brief": {"cover_text_0_3_words": "SAVE 4 HRS"},
+                                "share_trigger": "bookmark_checklist",
+                                "pinned_comment_loop": "Loop B: What weekly task should we automate next?",
+                            },
+                        ]
+                    }
+                ),
+                encoding="utf-8-sig",
+            )
+            out_csv = Path(tmpdir) / "export.csv"
+            res = run_cli(
+                "pipeline.py",
+                ["export-csv", "--in", str(bank), "--out", str(out_csv), "--json"],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            summary = json.loads(res.stdout)
+            self.assertEqual(summary["exported_count"], 2)
+            raw_bytes = out_csv.read_bytes()
+            self.assertTrue(raw_bytes.startswith(b"\xef\xbb\xbf"), msg="CSV must include UTF-8 BOM")
+            with out_csv.open("r", encoding="utf-8-sig", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[0]["id"], "FT-01")
+            self.assertEqual(rows[0]["cover_text"], "$0 / MO")
+            self.assertEqual(rows[0]["viral_score"], "98")
+            self.assertIn("pipeline.py pack", rows[0]["pack_cli_cmd"])
+
+    def test_export_ideas_csv_filters_by_pillar_and_format_and_exits_1_when_empty(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = Path(tmpdir) / "ideas.json"
+            bank.write_text(
+                json.dumps(
+                    [
+                        {"id": "S1", "pillar": "Prompting Secrets", "format": "short", "working_title": "3-Line Prompt Fix", "hook": "Fix generic AI emails in three lines."},
+                        {"id": "L1", "pillar": "Prompting Secrets", "format": "long", "working_title": "Master Plain-English Prompts (10m)", "hook": "Master plain-English prompts in ten minutes."},
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            out_csv = Path(tmpdir) / "filtered.csv"
+            res = run_cli(
+                "export_ideas_csv.py",
+                ["--in", str(bank), "--pillar", "Prompting", "--format", "long", "--limit", "1", "--out", str(out_csv), "--json"],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            self.assertEqual(json.loads(res.stdout)["exported_count"], 1)
+
+            res_empty = run_cli(
+                "export_ideas_csv.py",
+                ["--in", str(bank), "--pillar", "Nonexistent", "--out", str(Path(tmpdir) / "none.csv")],
+            )
+            self.assertEqual(res_empty.returncode, 1)
 
 
 if __name__ == "__main__":

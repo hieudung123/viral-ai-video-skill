@@ -2,7 +2,7 @@
 """
 Unified Master Subcommand Dispatcher (`pipeline.py`) for Viral AI Video Skill.
 
-Single zero-dependency entry point for all 25 CLI tools in `scripts/`:
+Single zero-dependency entry point for all 26 CLI tools in `scripts/`:
   python scripts/pipeline.py --list
   python scripts/pipeline.py <command> [args...]
 
@@ -31,6 +31,7 @@ COMMANDS: dict[str, tuple[str, str, str]] = {
     # Ideation & Strategy
     "score": ("Ideation & Strategy", "idea_scorer.py", "Score single idea or JSON bank against Suite 5 multipliers"),
     "ideas": ("Ideation & Strategy", "idea_filter.py", "Search, filter, rank & export ideas from video_ideas.json"),
+    "export-csv": ("Ideation & Strategy", "export_ideas_csv.py", "Export video_ideas.json to UTF-8-BOM CSV for Notion, Airtable & Sheets"),
     "hooks": ("Ideation & Strategy", "hook_ab_matrix.py", "Generate & score 5-Angle Hook A/B Test Matrix (<=16w, You > I)"),
     "packaging": ("Ideation & Strategy", "packaging_scorer.py", "CCN + Confirm-the-Click Title/Hook A/B packaging scorer"),
     "series": ("Ideation & Strategy", "series_planner.py", "Generate 5-part binge series plan (1 Anchor Long + 4 Feeder Shorts)"),

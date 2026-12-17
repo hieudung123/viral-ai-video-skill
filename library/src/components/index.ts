@@ -24,3 +24,4 @@ export * from './ChecklistReceiptCard';
 export * from './NotificationToastStack';
 export * from './KeyboardShortcutBadge';
 export * from './LiveBrowserFrame';
+export * from './AudioWaveformPill';

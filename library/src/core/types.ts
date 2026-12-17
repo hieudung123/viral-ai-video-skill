@@ -29,6 +29,7 @@ export type ShotType =
   | 'NOTIFICATION_TOAST'
   | 'KEYCAP_SHORTCUT'
   | 'LIVE_BROWSER'
+  | 'AUDIO_WAVEFORM'
   | 'END_LOOP'
   | 'END_CREDITS';
 

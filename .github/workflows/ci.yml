@@ -47,6 +47,7 @@ jobs:
           python scripts/screen_demo_audit.py --help
           python scripts/pipeline.py --list --json > /tmp/ci_pipeline_list.json
           python scripts/pipeline.py graph-coach --format short --sec3 78 --mid 68 --end 58 --format-out json > /tmp/ci_graph_coach.json
+          python scripts/pipeline.py export-csv --help
           python scripts/doctor.py --json
 
   remotion-library-checks:

@@ -65,6 +65,7 @@ python scripts/idea_scorer.py --title "<Working Title>" --cluster free_tool_hack
 python scripts/packaging_scorer.py --title "<Working Title>" --hook "<Opening hook <= 16 words>" --overlay "<3-5w reframe>" --strict
 python scripts/hook_ab_matrix.py --topic "<Working Title>" --format md
 python scripts/idea_filter.py --bank path/to/video_ideas.json --cluster free_tool_hack --format short --min-score 85 --top 10
+python scripts/pipeline.py export-csv --in path/to/video_ideas.json --out out/ideas_notion.csv
 ```
 
 ### Step 2 — Select #1 Archetype, Editorial Style & Remotion Preset

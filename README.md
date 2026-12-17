@@ -56,6 +56,7 @@ viral-ai-video-skill/
 ├── scripts/                          # Portable Python CLI auditors, compiler, planner & tests
 │   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer (Suite 5 n=299)
 │   ├── idea_filter.py                # Search, filter, rank & export (CSV/MD/JSON) any video_ideas.json bank
+│   ├── export_ideas_csv.py           # Exports video_ideas.json to UTF-8-BOM CSV for Notion, Airtable & Google Sheets
 │   ├── idea_to_script.py             # Compiles any video_ideas.json idea into a 100/100 script.md
 │   ├── scaffold_script.py            # Zero-dependency 6-preset 4-Gate-compliant script.md scaffolder
 │   ├── preflight_audit.py            # 4-Gate Viral Filter + dry-voice & sustained-cadence auditor
@@ -79,7 +80,7 @@ viral-ai-video-skill/
 │   ├── comment_miner.py              # Mines exported .txt/.csv/.json comments into next-video seeds & Wave 9 pinned loops
 │   ├── screen_demo_audit.py          # Audits raw screen recordings via ffprobe (1080p, FPS, orientation) + 6-point checklist
 │   ├── doctor.py                     # 1-command cold-start health checker (Python, ffmpeg, Node/npm, CLIs & smoke check)
-│   ├── pipeline.py                   # Master subcommand dispatcher for all 25 CLI tools (`python scripts/pipeline.py --list`)
+│   ├── pipeline.py                   # Master subcommand dispatcher for all 26 CLI tools (`python scripts/pipeline.py --list`)
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -228,6 +229,7 @@ npm run qa:sheet -- out/short_demo.mp4
 |---|---|---|---|
 | `python scripts/idea_scorer.py` | Scores single idea or batch JSON against Suite 5 multipliers (`n=299`, `53` creators), hook length (`<= 16w`), proof & jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
 | `python scripts/idea_filter.py` | Searches, filters, ranks, and exports ideas from any `video_ideas.json` bank (BOM-safe) | `--bank`, `--query`, `--pillar`, `--format`, `--preset`, `--cluster`, `--min-score`, `--top`, `--export-csv`, `--export-md`, `--json` | `0` matches / `1` none / `2` error |
+| `python scripts/export_ideas_csv.py` | Exports any `video_ideas.json` bank to a clean UTF-8-BOM CSV for 1-click import into Notion, Airtable, or Google Sheets | `--in`, `--pillar`, `--format {short,long}`, `--preset`, `--limit`, `--out`, `--json` | `0` ok / `1` empty / `2` error |
 | `python scripts/idea_to_script.py` | Compiles any idea from `video_ideas.json` by `--id` into a `100/100` 4-Gate-compliant `script.md` | `--bank`, `--id`, `--out`, `--hook-index {1,2,3}`, `--bgm-mode {calm,dry}`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/scaffold_script.py` | Scaffolds a `100/100` 4-Gate-compliant `script.md` skeleton for any of the 6 presets | `--preset`, `--title`, `--out`, `--bgm-mode {calm,dry}`, `--cta`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`) + Storytelling Craft Gates (`S01` FKGL, `S02` But/Therefore, `S03` 3-Layer Hook) + Long bimodal cadence | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
@@ -251,7 +253,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/comment_miner.py` | Mines exported `.txt`/`.csv`/`.json` comments for Repeated Questions, Beginner Gaps & Tool Debates + Wave 9 Pinned Loops A–D | `--in <file>`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/screen_demo_audit.py` | Audits raw screen recordings via `ffprobe` (`>= 1080p`, orientation, `>= 30 fps`, bitrate) + 6-Point Mobile Readability Checklist | `--in <video>`, `--format {short,long}`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/doctor.py` | Cold-start environment & repo health checker (Python, `ffmpeg`, Node/npm, `library/node_modules`, all CLI `--help` & `full_check` smoke test) | `--strict`, `--json` | `0` healthy / `1` issues |
-| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 25 CLI tools (`doctor`, `full-check`, `graph-coach`, `pack`, `hooks`, `repurpose`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
+| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 26 CLI tools (`doctor`, `full-check`, `graph-coach`, `export-csv`, `pack`, `hooks`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
