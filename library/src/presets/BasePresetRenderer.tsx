@@ -11,6 +11,7 @@ import {
   EndScreenBingeCard,
   HighlightSweep,
   HookContextOverlay,
+  KeyboardShortcutBadge,
   KineticCaptionPill,
   NotificationToastStack,
   NumberCounterCard,
@@ -387,6 +388,21 @@ export const ShotDispatcher: React.FC<{
           kicker={asStr(shot.props.kicker)}
           headline={asStr(shot.props.headline) || asStr(shot.props.title)}
           summaryText={asStr(shot.props.summaryText)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'KEYCAP_SHORTCUT': {
+      const keysRaw = asStr(shot.props.keys);
+      const keys = keysRaw ? keysRaw.split('+').map((k) => k.trim()).filter(Boolean) : undefined;
+      return (
+        <KeyboardShortcutBadge
+          kicker={asStr(shot.props.kicker)}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          keys={keys}
+          actionLabel={asStr(shot.props.actionLabel)}
+          altNote={asStr(shot.props.altNote)}
           accent={asStr(shot.props.accent)}
         />
       );

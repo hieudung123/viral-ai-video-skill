@@ -1610,5 +1610,54 @@ class TestCommentMiner(unittest.TestCase):
             self.assertIn("beginner_gap", data["category_counts"])
 
 
+class TestScreenDemoAudit(unittest.TestCase):
+    def test_screen_demo_audit_help_exits_0(self) -> None:
+        res = run_cli("screen_demo_audit.py", ["--help"])
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("--format", res.stdout)
+        self.assertIn("--json", res.stdout)
+
+    def test_screen_demo_audit_generated_mp4_short_pass_and_long_fail(self) -> None:
+        import shutil
+        import subprocess
+
+        ffmpeg_bin = shutil.which("ffmpeg")
+        ffprobe_bin = shutil.which("ffprobe")
+        if not ffmpeg_bin or not ffprobe_bin:
+            self.skipTest("ffmpeg/ffprobe not available on PATH")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            vid = Path(tmpdir) / "vertical_1080p.mp4"
+            gen = subprocess.run(
+                [
+                    ffmpeg_bin,
+                    "-hide_banner",
+                    "-y",
+                    "-f", "lavfi",
+                    "-i", "color=c=white:s=1080x1920:r=30:d=1.2",
+                    "-c:v", "libx264",
+                    "-pix_fmt", "yuv420p",
+                    str(vid),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(gen.returncode, 0, msg=gen.stderr)
+
+            res_ok = run_cli("screen_demo_audit.py", ["--in", str(vid), "--format", "short", "--json"])
+            self.assertEqual(res_ok.returncode, 0, msg=res_ok.stdout + res_ok.stderr)
+            d_ok = json.loads(res_ok.stdout)
+            self.assertTrue(d_ok["pass"])
+            self.assertEqual(d_ok["metrics"]["width"], 1080)
+            self.assertEqual(d_ok["metrics"]["height"], 1920)
+            self.assertEqual(len(d_ok["mobile_readability_checklist"]), 6)
+
+            res_bad = run_cli("screen_demo_audit.py", ["--in", str(vid), "--format", "long", "--json"])
+            self.assertEqual(res_bad.returncode, 1)
+            d_bad = json.loads(res_bad.stdout)
+            self.assertFalse(d_bad["pass"])
+
+
 if __name__ == "__main__":
     unittest.main()

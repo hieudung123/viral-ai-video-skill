@@ -34,6 +34,7 @@ Load only the reference file needed for the active step (**`N=325` `v10`**: `236
 | Long -> Shorts | [references/LONG_TO_SHORTS_REPURPOSING.md](./references/LONG_TO_SHORTS_REPURPOSING.md) | Zero-Context Rule, 3s Hook Trinity, staggered 2-week release, `repurpose_long_to_shorts.py` |
 | Weekly Batch OS | [references/WEEKLY_BATCH_PRODUCTION_OS.md](./references/WEEKLY_BATCH_PRODUCTION_OS.md) | 90-min studio block, 1-Long + 4-Short weekly cadence, 3-week buffer, `weekly_sprint_planner.py` |
 | A/B & Comments | [references/AB_TESTING_AND_COMMENT_MINING.md](./references/AB_TESTING_AND_COMMENT_MINING.md) | YouTube Test & Compare (Watch Time Share), 4 Pinned-Comment Loops, `ab_test_logger.py` |
+| Screen Readability | [references/SCREEN_DEMO_READABILITY_GUIDE.md](./references/SCREEN_DEMO_READABILITY_GUIDE.md) | Native framing, `150–200%` zoom, clean profile, `1.5–2.0s` holds, `screen_demo_audit.py` |
 | Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`90.93%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, CTA) |
@@ -93,6 +94,7 @@ python scripts/weekly_sprint_planner.py --theme "Free Browser AI Stack" --format
 python scripts/broll_shotlist_gen.py path/to/script.md --format md --out out/shotlist.md
 python scripts/ab_test_logger.py --ledger work/ab_ledger.json --report --format md
 python scripts/comment_miner.py --in path/to/comments.csv --format md
+python scripts/screen_demo_audit.py --in path/to/screen.mp4 --format short
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
 python scripts/batch_audit.py --scripts-dir library/examples --strict
