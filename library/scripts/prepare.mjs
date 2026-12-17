@@ -466,6 +466,23 @@ function main() {
         bgm: config.bgm_volume,
         sfx: config.sfx_volume,
       },
+      ...(config.hook_overlay
+        ? {
+            hookOverlay: {
+              text: String(config.hook_overlay),
+              ...(config.hook_overlay_kicker ? { kicker: String(config.hook_overlay_kicker) } : {}),
+              ...(config.hook_overlay_s ? { durationSec: Number(config.hook_overlay_s) } : {}),
+            },
+          }
+        : {}),
+      ...(config.stakes_badge
+        ? {
+            stakesBadge: {
+              text: String(config.stakes_badge),
+              ...(config.stakes_badge_accent ? { accent: String(config.stakes_badge_accent) } : {}),
+            },
+          }
+        : {}),
       media: {
         voice: available[config.voice_file] || null,
         bgm: activeBgmFile ? available[activeBgmFile] || null : null,

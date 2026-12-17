@@ -730,5 +730,146 @@ class TestIdeaFilter(unittest.TestCase):
             self.assertEqual(data["matched_count"], 0)
 
 
+class TestStorytellingGates(unittest.TestCase):
+    def _audit_temp(self, content: str, strict: bool = False) -> tuple[int, dict]:
+        with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tf:
+            tf.write(content)
+            tmp_path = Path(tf.name)
+        try:
+            args = [str(tmp_path), "--json"]
+            if strict:
+                args.append("--strict")
+            res = run_cli("preflight_audit.py", args)
+            data = json.loads(res.stdout) if res.stdout.strip() else {}
+            return res.returncode, data
+        finally:
+            tmp_path.unlink(missing_ok=True)
+
+    def test_s01_dense_academic_prose_fails_and_plain_english_passes(self) -> None:
+        code_bad, data_bad = self._audit_temp(
+            """---
+title: Academic Prose Fail
+preset: tool-replace
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+### [SPLIT | id=S01 | headline="Methodology" | duration_s=2.0]
+Contemporary organizational prioritization necessitates multidimensional epistemological recalibration across heterogeneous administrative infrastructures.
+### [SCREEN | id=S02 | duration_s=3.0]
+Consequently, institutional implementation of algorithmic systematization substantially ameliorates operational inefficiencies throughout decentralized workflows.
+"""
+        )
+        self.assertEqual(code_bad, 1)
+        self.assertFalse(data_bad["storytelling_gates"]["S01_plain_english_readability"]["pass"])
+        self.assertGreater(data_bad["metrics"]["fkgl"], 12.0)
+
+        code_ok, data_ok = self._audit_temp(
+            """---
+title: Plain English Pass
+preset: tool-replace
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+### [SPLIT | id=S01 | headline="$0 Tool" | duration_s=2.0]
+Stop paying sixty bucks a month for three note apps.
+### [SCREEN | id=S02 | duration_s=3.0]
+Drop your notes into this free tab instead, because it sorts every task fast.
+"""
+        )
+        self.assertEqual(code_ok, 0)
+        self.assertTrue(data_ok["storytelling_gates"]["S01_plain_english_readability"]["pass"])
+        self.assertLessEqual(data_ok["metrics"]["fkgl"], 9.5)
+
+    def test_s02_flat_and_then_monologue_warns_vs_causal_but_therefore_passes(self) -> None:
+        code_flat, data_flat = self._audit_temp(
+            """---
+title: Flat Additive Chain
+preset: workflow-walkthrough
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+### [SPLIT | id=S01 | headline="Step List" | duration_s=2.0]
+Open this free browser tab right now.
+### [SCREEN | id=S02 | duration_s=3.0]
+Paste your raw meeting notes into the box. And then click the blue button. After that copy the plain text list. And then paste the text into your folder.
+### [PROOF_CARD | id=S03 | duration_s=3.0]
+Next we save the draft file on your desk. And then you close the tab.
+""",
+            strict=True,
+        )
+        self.assertEqual(code_flat, 1)
+        self.assertFalse(data_flat["storytelling_gates"]["S02_causal_tension"]["pass"])
+
+        code_causal, data_causal = self._audit_temp(
+            """---
+title: Causal Turn Pass
+preset: workflow-walkthrough
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+### [SPLIT | id=S01 | headline="18-Sec Notes" | duration_s=3.5]
+Stop sorting long meeting notes by hand every Friday.
+## [PROOF]
+### [SCREEN | id=S02 | duration_s=6.0]
+Paste your raw notes here, but do not click summarize yet because default settings miss deadlines.
+### [PROOF_CARD | id=S03 | duration_s=5.5]
+Therefore, add one short line first so every due date lands in a clean table.
+""",
+            strict=True,
+        )
+        self.assertEqual(code_causal, 0, msg=f"Causal script failed: {data_causal}")
+        self.assertTrue(data_causal["storytelling_gates"]["S02_causal_tension"]["pass"])
+
+    def test_s03_three_layer_hook_alignment_detects_missing_text_reframe_and_accepts_overlay(self) -> None:
+        code_miss, data_miss = self._audit_temp(
+            """---
+title: Missing Text Reframe
+preset: tool-replace
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+### [SPLIT | id=S01 | duration_s=3.5]
+Stop paying sixty dollars a month for three separate apps.
+## [PROOF]
+### [SCREEN | id=S02 | duration_s=6.0]
+This free browser tab does the exact same job, but it finishes in ten seconds instead of an hour.
+### [PROOF_CARD | id=S03 | duration_s=6.0]
+Watch every messy note turn into a clean checklist right on screen so you save hours.
+""",
+            strict=True,
+        )
+        self.assertEqual(code_miss, 1)
+        self.assertFalse(data_miss["storytelling_gates"]["S03_three_layer_hook_alignment"]["pass"])
+        self.assertNotIn("text_reframe", data_miss["metrics"]["hook_layers_present"])
+
+        code_ok, data_ok = self._audit_temp(
+            """---
+title: Explicit Overlay Cue
+preset: tool-replace
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+Overlay: $60/MO -> $0/MO
+### [SPLIT | id=S01 | duration_s=3.5]
+Stop paying sixty dollars a month for three separate apps.
+## [PROOF]
+### [SCREEN | id=S02 | duration_s=6.0]
+This free browser tab does the exact same job, but it finishes in ten seconds instead of an hour.
+### [PROOF_CARD | id=S03 | duration_s=6.0]
+Watch every messy note turn into a clean checklist right on screen so you save hours.
+""",
+            strict=True,
+        )
+        self.assertEqual(code_ok, 0, msg=f"Overlay script failed: {data_ok}")
+        self.assertTrue(data_ok["storytelling_gates"]["S03_three_layer_hook_alignment"]["pass"])
+        self.assertEqual(len(data_ok["metrics"]["hook_layers_present"]), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

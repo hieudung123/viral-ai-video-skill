@@ -76,6 +76,17 @@ export interface DeadAirTrim {
   reason: string;
 }
 
+export interface HookOverlayMeta {
+  text: string;
+  kicker?: string;
+  durationSec?: number;
+}
+
+export interface StakesBadgeMeta {
+  text: string;
+  accent?: string;
+}
+
 export interface TimelineMeta {
   title: string;
   theme: 'light-editorial' | 'pure-white' | 'dark-editorial' | string;
@@ -112,6 +123,8 @@ export interface TimelineMeta {
   };
   punchInMarkers?: PunchInMarker[];
   deadAirTrims?: DeadAirTrim[];
+  hookOverlay?: HookOverlayMeta;
+  stakesBadge?: StakesBadgeMeta;
   media: {
     voice: string | null;
     bgm: string | null;

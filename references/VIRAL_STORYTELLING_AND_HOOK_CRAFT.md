@@ -1,6 +1,6 @@
 # Viral Storytelling & Hook Craft Playbook (Cross-Validated Against `N=325`)
 
-> **Evidence Standard:** Every storytelling and hook-craft framework in this playbook is distilled into **100% original, anonymized editorial craft** and cross-validated against our verified **`N=325` (`53`-creator, `v10`)** General-AI corpus (`236` Shorts + `89` Longs; `100%` prosody telemetry). Unproven causal claims or cross-niche adaptations are explicitly tagged `[guess]`.
+> **Evidence Standard:** Every storytelling and hook-craft framework in this playbook is distilled into **100% original, anonymized editorial craft** and cross-validated against our verified **`N=325` (`53`-creator, `v11`, Suites 1–6)** General-AI corpus (`236` Shorts + `89` Longs; `100%` prosody & transcript telemetry). Unproven causal claims or cross-niche adaptations are explicitly tagged `[guess]`.
 
 ---
 
@@ -86,9 +86,12 @@ Prevent cognitive fatigue during talking-head explanations by having the host **
 | **Mid-Video Re-Hook & Early Foreshadowing** | **CONFIRMED** | **`+8.7 pp`** Short lift (`85.7%` viral vs `77.0%` baseline) + **`+5.3 pp`** real visual receipt lift (`52.4%` vs `47.1%`). |
 | **Confirm-the-Click (`0–60 s` Front-Loaded Intro)** | **CONFIRMED** | **`19/27 = 70.4%`** paired Long creators cut faster in `0–60 s` (`1.67` vs `1.00/10s`, `r=+0.305`, **`1.48×` intro-to-body ratio**); **`18/27 = 66.7%`** faster overall (`7.04 s` vs `12.56 s` shot). |
 | **CCN Broad Value & Zero Promo Disguises** | **CONFIRMED** | **`free_tool_hack 4.04x (79.4%)`**, `prompt_trick 3.59x (68.0%)`, `ai_comparison 3.46x (64.7%)` crush **`promo_event 0.81x (0/6 = 0.0%)`**. |
+| **Viewer-as-Hero (`You > I` Framing — Suite 6)** | **CONFIRMED** | Shorts opening 25w `You/(You+I)` **`1.00` vs `0.667`** (**`15/25 = 60.0%`** paired non-primary); Longs full-script `You:I` **`1.33` vs `1.18`** (`r=+0.161`, **`17/27 = 63.0%`** paired). |
+| **Plain-English Vocab & "But/Therefore" Turns (Suite 6)** | **HYGIENE FLOOR** | Universal table-stakes floor across `325/325` transcripts: **`1.382 syl/w`** plain-English vocab & **`87.3%–100%`** causal-turn presence (`4.0:1` viral vs `3.0:1` baseline Shorts ratio; enforced by `preflight_audit.py` `S01`–`S02`). |
 | **Stunt Open Loops -> Timed AI Workflow Receipts** | **ADAPTED** `[guess]` | Replace physical stunts with live browser comparisons, timers, and real before/after deliverables at Frame 0. |
-| **5th-Grade Readability -> Zero-Jargon Translation** | **ADAPTED** `[guess]` | Enforced deterministically via `idea_scorer.py` & `preflight_audit.py` plain-English jargon filters. |
+| **5th-Grade Readability -> Zero-Jargon Translation** | **ADAPTED** `[guess]` | Enforced deterministically via `idea_scorer.py` & `preflight_audit.py` plain-English jargon & `S01` FKGL filters. |
 | **Payoff Stacking (`90–120 s` Micro-Loops)** | **ADAPTED** `[guess]` | Implemented via `deep-tutorial-16x9` `RADIAL_ROADMAP` chapters + `PIP_SCREENCAST` live output checkpoints. |
 | **"Mandatory High-Energy BGM Everywhere"** | **MYTH-BUSTED** | **`82/126 = 65.1%`** of viral GA Shorts and **`66/85 = 77.6%`** of GA Longs run **pure dry voice (`0` BGM)**; **`0/89`** Longs run loud continuous body BGM! |
 | **"Burned-In Kinetic Captions on Every Video"** | **MYTH-BUSTED** | Burned-in phrase captions fit Shorts (`88.0%`), but **`82/89 = 92.1%`** of Long-Form tutorials use **zero burned-in spoken captions** to keep the UI clean. |
 | **"Hyper-Cut Every Niche (`> 8 cuts/10s`)"** | **MYTH-BUSTED** | Viral GA Shorts average a calm **`2.15 cuts/10s`** (`4.41 s` shot), and `61.1%` of viral Shorts succeed with `0–1` hook cuts when Frame-0 utility is undeniable. |
+| **"Stuff Digits Into Every Opening 20 Words" (Suite 6)** | **MYTH-BUSTED** | Opening-20w digit-stuffing trails baselines on BOTH Shorts (`25.4%` vs `30.2%`, **`-4.8 pp`**) and Longs (`16.7%` vs `25.6%`, **`-8.9 pp`**); visual proof & viewer-centric hooks win instead. |

@@ -5,12 +5,14 @@ import {
   ConceptDiagram,
   EndLoop,
   HighlightSweep,
+  HookContextOverlay,
   KineticCaptionPill,
   PiPScreencast,
   ProgressBar,
   ProofCard,
   RadialRoadmap,
   ScreenDemoSpotlight,
+  StakesBadge,
   TalkingHeadSplit,
 } from '../components';
 import {
@@ -244,6 +246,21 @@ export const BasePresetComposition: React.FC<{
           <ShotDispatcher shot={shot} meta={timeline.meta} canvasBg={styleOptions.canvasBg} />
         </Sequence>
       ))}
+
+      {timeline.meta.stakesBadge?.text && (
+        <StakesBadge
+          text={timeline.meta.stakesBadge.text}
+          accent={timeline.meta.stakesBadge.accent}
+        />
+      )}
+
+      {timeline.meta.hookOverlay?.text && (
+        <HookContextOverlay
+          text={timeline.meta.hookOverlay.text}
+          kicker={timeline.meta.hookOverlay.kicker}
+          durationSec={timeline.meta.hookOverlay.durationSec}
+        />
+      )}
 
       {styleOptions.showCaptions && timeline.captions.length > 0 && (
         <KineticCaptionPill captions={timeline.captions} />

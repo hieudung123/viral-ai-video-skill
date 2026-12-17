@@ -8,3 +8,5 @@ export * from './PiPScreencast';
 export * from './ProgressBar';
 export * from './EndLoop';
 export * from './ConceptDiagram';
+export * from './HookContextOverlay';
+export * from './StakesBadge';

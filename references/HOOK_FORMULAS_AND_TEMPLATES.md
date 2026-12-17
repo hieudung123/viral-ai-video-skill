@@ -1,4 +1,4 @@
-# Hook Formulas & Fill-in-the-Blank Templates (`36` Proven General-AI Openers)
+# Hook Formulas & Fill-in-the-Blank Templates (`54` Proven General-AI Openers)
 
 > **Empirical Hook Guardrails (`N=325` Verified Corpus `v10` — `53` Distinct Creators, `45` Paired Short Creators [`44` Non-Primary] & `27` Paired GA Long Creators):**
 > - **Opening Voice Entry (`TTFW`):** Land the first word in **`70–200 ms`** (`<= 350 ms` ceiling; `124/126 = 98.4%` of viral GA Shorts start `<= 500 ms`, med `130 ms`). **Zero greetings** (*"Hey guys"*, *"Welcome back"*, *"In this video..."*).
@@ -92,7 +92,49 @@
 
 ---
 
-## 7. Shorts (`9:16`) vs. Long-Form (`16:9`) Hook Adaptation
+## 7. 4-Layer Synchronized Hooks (Visual + Spoken + Context Reframe + Optional SFX) (`6` Templates)
+
+*Best for:* `free_tool_hack` (`4.04x`) & `ai_comparison` (`3.46x`) · *Presets:* `tool-replace`, `workflow-walkthrough`
+*On-Screen Context Reframe (`y=14%–22%`):* Short 3–5 word badge contrasting the visual (`$60/MO -> $0/MO`, `30-MIN CALL -> 18 SEC`)—never repeating the spoken words verbatim.
+
+37. `Overlay: "$0/MO REPLACEMENT" | Stop paying for [PAID_APP] [250ms] — this free tab just beat it live.`
+38. `Overlay: "18-SECOND PROOF" | Watch a messy [RAW_FILE] [250ms] turn into a finished [DELIVERABLE] right now.`
+39. `Overlay: "SIDE-BY-SIDE TEST" | Same [TASK], two free AI tools [300ms] — only one got the real details right.`
+40. `Overlay: "HIDDEN DEFAULT" | One switch inside [FREE_TOOL] [250ms] cuts your daily [CHORE] time in half.`
+41. `Overlay: "BEFORE VS AFTER" | Look at the left screen [250ms] — now watch what happens when I add four words.`
+42. `Overlay: "NO CODING NEEDED" | Every [ROLE] still does [TASK] by hand [300ms] when this free layout runs automatically.`
+
+---
+
+## 8. Time-Bound Stakes & Open-Loop Challenges ("Show, Don't Tell") (`6` Templates)
+
+*Best for:* `human_story_contrarian` (`3.24x`) & `non_coder_workflow` (`1.03x` — rescues execution!) · *Presets:* `contrarian-story`, `workflow-walkthrough`
+*Frame-0 Visual Proof:* Top-left stakes pill (`60-SECOND TEST`, `DAY 1 / 7`, `$0 BUDGET`) over live screen timer or real-world task in progress.
+
+43. `I gave free AI sixty seconds [250ms] to plan my entire [EVENT] — watch where it broke.`
+44. `I tried replacing [PAID_TOOL] with free AI for seven days [300ms] — here is the honest result.`
+45. `Can a free browser tab beat a $[AMOUNT] [SERVICE] [300ms] before this two-minute timer ends?`
+46. `We tested [NUMBER] viral AI shortcuts on a real [TASK] [250ms] — only one actually worked.`
+47. `I let AI organize my [MESSY_SYSTEM] from scratch [300ms] — one mistake nearly ruined everything.`
+48. `Zero paid tools, ten minutes on the clock [250ms]: watch me build a working [OUTPUT] live.`
+
+---
+
+## 9. Interactive Proof-Overlay & Breakdown Hooks (`6` Templates)
+
+*Best for:* `plain_english_ai_news` (`3.11x`) & `prompt_trick` (`3.59x`) · *Presets:* `concept-simplifier`, `rapid-tips`
+*Frame-0 Visual Proof:* Host pointing directly to a floating `PROOF_CARD` receipt, live highlight sweep, or clean 2-step diagram inside central safe zones (`60%–80%` Y full / `44%–51%` Y split).
+
+49. `Look at this one line right here [250ms] — that single phrase is why your AI sounds robotic.`
+50. `Pointing right at the trap [300ms]: this tiny [SETTING] explains why [AI_TOOL] keeps guessing wrong.`
+51. `See these two numbers side by side? [300ms] That is what [AI_UPDATE] actually changes for you.`
+52. `Here is the exact three-line card [250ms] I paste before asking AI to touch my [DOCUMENT].`
+53. `Look at the red highlight on screen [300ms] — most people miss this free feature completely.`
+54. `This one simple diagram [250ms] explains why [AI_NEWS] matters more than any benchmark chart.`
+
+---
+
+## 10. Shorts (`9:16`) vs. Long-Form (`16:9`) Hook Adaptation
 
 | Dimension | Short-Form (`9:16`) Hook (`0–5 s`) | Long-Form (`16:9`) Hook (`0–60 s` Intro + Sustained Body) |
 |---|---|---|

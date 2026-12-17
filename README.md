@@ -35,7 +35,7 @@ viral-ai-video-skill/
 │   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, bimodal Long cadence (1.48x), LUFS & ducking
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
 │   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=299, 53 creators) & hook engineering
-│   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 36 anonymized fill-in-the-blank general-AI hook templates
+│   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 54 anonymized fill-in-the-blank general-AI hook templates
 │   ├── VIRAL_STORYTELLING_AND_HOOK_CRAFT.md # 4-Layer Hook Stack, But/Therefore, Payoff Stacking & N=325 reality check
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
 │   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
@@ -192,7 +192,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/idea_filter.py` | Searches, filters, ranks, and exports ideas from any `video_ideas.json` bank (BOM-safe) | `--bank`, `--query`, `--pillar`, `--format`, `--preset`, `--cluster`, `--min-score`, `--top`, `--export-csv`, `--export-md`, `--json` | `0` matches / `1` none / `2` error |
 | `python scripts/idea_to_script.py` | Compiles any idea from `video_ideas.json` by `--id` into a `100/100` 4-Gate-compliant `script.md` | `--bank`, `--id`, `--out`, `--hook-index {1,2,3}`, `--bgm-mode {calm,dry}`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/scaffold_script.py` | Scaffolds a `100/100` 4-Gate-compliant `script.md` skeleton for any of the 6 presets | `--preset`, `--title`, `--out`, `--bgm-mode {calm,dry}`, `--cta`, `--overwrite` | `0` ok / `2` error |
-| `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`, incl. `pure-dry-voice`) + Long-Form bimodal cadence (`>= 1.40/10s`, `<= 7.1 s`) | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
+| `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`) + Storytelling Craft Gates (`S01` FKGL, `S02` But/Therefore, `S03` 3-Layer Hook) + Long bimodal cadence | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
 | `python scripts/prosody_check.py <media>` | Measures dead air (`> 600ms`), ASR, breath/beat pauses, WPM, LUFS/peak, BGM mix/ducking & optional `--timing` Long cadence | `--bgm <file>`, `--timing <json>`, `--format {short,long}`, `--whisper`, `--strict`, `--json` | `0` pass / `1` issue fail / `2` error |
 | `python scripts/cut_planner.py` | Generates dead-air trim & punch-in plan; enforces `>= 2` hook cuts & Long bimodal cadence (`>= 1.40/10s`, `>= 1.67` intro, `>= 1.13` body) | `--timing <json>` / `--srt <file>`, `--format {short,long}`, `--strict`, `--json`, `--out` | `0` pass / `1` warning / `2` error |
 | `python scripts/batch_audit.py` | Batch-audits a directory of `*.md` scripts OR an ideas JSON bank, ranking by score & Suite 5 multiplier | `--scripts-dir <dir>` / `--ideas-json <file>`, `--min-score`, `--strict`, `--json`, `--out` | `0` all pass / `1` fail / `2` error |
@@ -226,7 +226,7 @@ npm run qa:sheet -- out/short_demo.mp4
 - [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) — WPM, pause taxonomy, sustained Long-Form cut cadence, LUFS, static separation & dynamic ducking guide
 - [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) — Anonymized editorial style archetypes
 - [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) — 6 pillars, Suite 5 organic cluster multipliers & hook engineering
-- [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) — 36 fill-in-the-blank general-AI hook templates with pause cues & Frame-0 receipts
+- [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) — 54 fill-in-the-blank general-AI hook templates (incl. 4-layer synchronized hooks, time-bound stakes, & interactive proof overlays)
 - [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) — 4-Layer Synchronized Hook Stack, But/Therefore causal storytelling, CCN & Payoff Stacking, and `N=325` Confirmed vs. Adapted vs. Myth-Busted reality check
 - [references/PRODUCTION_WORKFLOW_EXAMPLES.md](./references/PRODUCTION_WORKFLOW_EXAMPLES.md) — Complete zero-to-rendered CLI walkthroughs for a 45s `9:16` Short & 10-min `16:9` Long-Form tutorial
 - [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) — 1-page printable desk cheat sheet contrasting Shorts (`9:16`) vs. Long-Form (`16:9`) `N=325` (`53`-creator) numeric budgets & top 8 CLI one-liners

@@ -397,7 +397,124 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
     if jargon_hits:
         warnings.append(f"Technical jargon detected for general audience ({', '.join(jargon_hits)}); translate to plain English.")
 
-    hard_pass = all(g["pass"] for g in gates.values())
+    # --- Storytelling Craft Gates (S01-S03) ---
+    spoken_lines = [
+        str(s.get("narration") or "").strip()
+        for s in shots
+        if str(s.get("narration") or "").strip()
+    ]
+    spoken_body = " ".join(spoken_lines)
+    # Strip any explicit metadata cue lines (Overlay:, Text:, Context:) from spoken readability text
+    spoken_clean = re.sub(
+        r"(?im)^\s*(?:overlay|text|hook\s*text|context|stakes)\s*:[^\n]*$", "", "\n".join(spoken_lines)
+    ).strip()
+
+    def _estimate_syllables(word: str) -> int:
+        w = re.sub(r"[^a-z]", "", word.lower())
+        if not w:
+            return 0
+        if len(w) <= 3:
+            return 1
+        w = re.sub(r"(?:[^laeiouy]es|ed|[^laeiouy]e)$", "", w)
+        w = re.sub(r"^y", "", w)
+        groups = re.findall(r"[aeiouy]{1,2}", w)
+        return max(1, len(groups))
+
+    fk_words = re.findall(r"[A-Za-z0-9']+", spoken_clean)
+    fk_sentences = [seg.strip() for seg in re.split(r"[.!?]+", spoken_clean) if re.search(r"[A-Za-z0-9]", seg)]
+    num_fk_words = max(1, len(fk_words))
+    num_fk_sentences = max(1, len(fk_sentences))
+    num_syllables = sum(_estimate_syllables(w) for w in fk_words)
+    fkgl = round(0.39 * (num_fk_words / num_fk_sentences) + 11.8 * (num_syllables / num_fk_words) - 15.59, 2)
+    fkgl = max(0.0, fkgl)
+
+    fkgl_warn_ceiling = 11.0 if is_long else 9.5
+    fkgl_fail_ceiling = 12.5 if is_long else 12.0
+    s01_hard_fail = num_fk_words >= 15 and fkgl > fkgl_fail_ceiling
+    s01_warn = num_fk_words >= 15 and fkgl_warn_ceiling < fkgl <= fkgl_fail_ceiling
+    if s01_hard_fail:
+        warnings.append(
+            f"S01 Readability FAIL: Flesch-Kincaid Grade Level is {fkgl} (> {fkgl_fail_ceiling}); simplify academic prose for general audience."
+        )
+    elif s01_warn:
+        warnings.append(
+            f"S01 Readability warning: Flesch-Kincaid Grade Level is {fkgl} (> {fkgl_warn_ceiling} target; aim <= 8.0 plain English)."
+        )
+
+    causal_turn_re = re.compile(
+        r"\b(?:but|however|instead|so|because|therefore|until|except|yet|unless|while|when)\b|\bturns\s+out\b",
+        re.IGNORECASE,
+    )
+    flat_chain_re = re.compile(
+        r"\b(?:and\s+then|after\s+that|next\s+we|also\s+you\s+can|furthermore)\b",
+        re.IGNORECASE,
+    )
+    causal_turn_count = len(causal_turn_re.findall(spoken_clean))
+    flat_chain_count = len(flat_chain_re.findall(spoken_clean))
+    s02_pass = not (
+        (flat_chain_count >= 2 and flat_chain_count > causal_turn_count)
+        or (num_fk_words >= 180 and causal_turn_count == 0)
+    )
+    if not s02_pass:
+        warnings.append(
+            f"S02 Causal Tension warning: flat additive monologue ({causal_turn_count} causal turns vs {flat_chain_count} 'and then' chains); use 'But / Therefore' connectors."
+        )
+
+    first_shot = shots[0]
+    first_props = first_shot.get("props") or {}
+    text_reframe_prop_keys = {
+        "headline", "title", "kicker", "badge", "callout", "overlay", "text",
+        "hook_text", "hookText", "context", "context_overlay", "contextOverlay",
+        "stakes_badge", "stakesBadge",
+    }
+    max_opening_words = 22 if is_long else 16
+    has_spoken_layer = 1 <= opening_shot_words <= max_opening_words
+    has_visual_layer = first_shot.get("type", "").upper() in PROOF_SHOT_TYPES
+    has_text_reframe_layer = (
+        any(bool(first_props.get(k)) for k in text_reframe_prop_keys)
+        or any(bool(config.get(k)) for k in ("hook_text", "context_overlay", "stakes_badge"))
+        or bool(re.search(r"(?im)^\s*(?:overlay|text|hook\s*text|context|stakes)\s*:", raw_text))
+    )
+    hook_layers_present = [
+        name
+        for name, ok in (
+            ("visual", has_visual_layer),
+            ("spoken", has_spoken_layer),
+            ("text_reframe", has_text_reframe_layer),
+        )
+        if ok
+    ]
+    s03_pass = has_visual_layer and has_spoken_layer and has_text_reframe_layer
+    if not s03_pass and num_fk_words >= 30:
+        missing_layers = [l for l in ("visual", "spoken", "text_reframe") if l not in hook_layers_present]
+        warnings.append(
+            f"S03 Hook Alignment warning: missing hook layer(s) {', '.join(missing_layers)} "
+            "(pair Frame-0 visual + <=16w spoken hook + on-screen text/context reframe cue)."
+        )
+
+    storytelling_gates = {
+        "S01_plain_english_readability": {
+            "pass": not s01_hard_fail,
+            "status": "FAIL" if s01_hard_fail else ("WARN" if s01_warn else "PASS"),
+            "fkgl": fkgl,
+            "detail": f"FKGL={fkgl} (<={fkgl_warn_ceiling} plain-English pass, >{fkgl_fail_ceiling} academic fail).",
+        },
+        "S02_causal_tension": {
+            "pass": s02_pass,
+            "status": "PASS" if s02_pass else "WARN",
+            "causal_turns": causal_turn_count,
+            "flat_chains": flat_chain_count,
+            "detail": f"{causal_turn_count} causal turn(s) vs {flat_chain_count} flat 'and then' chain(s).",
+        },
+        "S03_three_layer_hook_alignment": {
+            "pass": s03_pass,
+            "status": "PASS" if s03_pass else "WARN",
+            "layers_present": hook_layers_present,
+            "detail": f"Hook layers present: {', '.join(hook_layers_present) or 'none'} ({len(hook_layers_present)}/3).",
+        },
+    }
+
+    hard_pass = all(g["pass"] for g in gates.values()) and (not s01_hard_fail)
     gate_score = sum(20 for g in gates.values() if g["pass"])
     soft_score = max(0, 20 - len(warnings) * 5)
     total_score = gate_score + soft_score
@@ -411,6 +528,7 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
         "score": total_score,
         "max_score": 100,
         "gates": gates,
+        "storytelling_gates": storytelling_gates,
         "metrics": {
             "shots": len(shots),
             "duration_s": total_s,
@@ -429,6 +547,10 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
             "bgm_mode": bgm_mode,
             "dead_air_gaps_gt_600ms": len(dead_air_gaps),
             "jargon_hits": jargon_hits,
+            "fkgl": fkgl,
+            "causal_turn_count": causal_turn_count,
+            "flat_chain_count": flat_chain_count,
+            "hook_layers_present": hook_layers_present,
         },
         "warnings": warnings,
     }
@@ -448,6 +570,10 @@ def print_human_report(report: dict[str, Any]) -> None:
     for name, info in report["gates"].items():
         tag = "PASS" if info["pass"] else "FAIL"
         print(f"  [{tag}] {name}: {info['detail']}")
+    if report.get("storytelling_gates"):
+        print("\nStorytelling Craft Gates (S01-S03):")
+        for name, info in report["storytelling_gates"].items():
+            print(f"  [{info['status']}] {name}: {info['detail']}")
     if report["warnings"]:
         print("\nProsody & Pacing Warnings:")
         for w in report["warnings"]:
