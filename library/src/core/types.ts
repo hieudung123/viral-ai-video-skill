@@ -125,6 +125,7 @@ export interface TimelineMeta {
   deadAirTrims?: DeadAirTrim[];
   hookOverlay?: HookOverlayMeta;
   stakesBadge?: StakesBadgeMeta;
+  showSafeZoneGuides?: boolean;
   media: {
     voice: string | null;
     bgm: string | null;

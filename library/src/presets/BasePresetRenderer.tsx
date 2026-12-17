@@ -18,6 +18,7 @@ import {
 import {
   EDITORIAL_COLORS,
   EDITORIAL_FONTS,
+  SafeZoneGuides,
   asBool,
   asNum,
   asStr,
@@ -267,6 +268,8 @@ export const BasePresetComposition: React.FC<{
       )}
 
       <ProgressBar color={styleOptions.progressColor} />
+
+      <SafeZoneGuides enabled={Boolean(timeline.meta.showSafeZoneGuides)} />
     </AbsoluteFill>
   );
 };

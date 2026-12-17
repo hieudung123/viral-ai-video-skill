@@ -483,6 +483,9 @@ function main() {
             },
           }
         : {}),
+      ...(String(config.show_safe_zone_guides || '').toLowerCase() === 'true'
+        ? { showSafeZoneGuides: true }
+        : {}),
       media: {
         voice: available[config.voice_file] || null,
         bgm: activeBgmFile ? available[activeBgmFile] || null : null,

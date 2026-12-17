@@ -1,6 +1,6 @@
 # Viral AI Video — 1-Page Desk Quick Reference Card
 
-> **Evidence Baseline:** `N=325` verified videos across **`53` distinct creators** (`v10`: `236` Shorts + `89` Longs; `45` paired Short & `27` paired GA Long creators; `100%` prosody telemetry; 53-creator corpus (`human_story_contrarian` `n=32`; only flop-trap `promo_event` `n=6`)). Keep this sheet open alongside [VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) while scripting, recording, and auditing.
+> **Evidence Baseline:** `N=325` verified videos across **`53` distinct creators** (`v10`: `236` Shorts + `89` Longs; `45` paired Short & `27` paired GA Long creators; `100%` prosody telemetry; 53-creator corpus (`human_story_contrarian` `n=32`; only flop-trap `promo_event` `n=6`)). Keep this sheet open alongside [VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) and [CROSS_PLATFORM_ADAPTATION.md](./CROSS_PLATFORM_ADAPTATION.md) while scripting, recording, and auditing.
 
 ---
 

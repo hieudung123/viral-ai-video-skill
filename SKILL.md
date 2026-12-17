@@ -26,6 +26,7 @@ Load only the reference file needed for the active step (**`N=325` `v10`**: `236
 | Idea & Clusters | [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) | 6 general-AI pillars, Suite 5 organic multipliers (`n=299`, `53`-creator corpus; only flop-trap `promo_event` `n=6`), plain-English filter |
 | Hook Templates | [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) | 54 anonymized fill-in-the-blank general-AI hook templates (`<= 16w`, 4-layer hooks, stakes) |
 | Storytelling Craft | [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) | 4-Layer Hook Stack, But/Therefore beats, CCN & Payoff Stacking, `N=325` reality check |
+| Cross-Platform | [references/CROSS_PLATFORM_ADAPTATION.md](./references/CROSS_PLATFORM_ADAPTATION.md) | Shorts vs. Reels vs. TikTok safe-zone exclusion matrix (`1080×1920`), muted hooks & loops |
 | Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`90.93%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, CTA) |

@@ -871,5 +871,57 @@ Watch every messy note turn into a clean checklist right on screen so you save h
         self.assertEqual(len(data_ok["metrics"]["hook_layers_present"]), 3)
 
 
+class TestSafeZoneCheck(unittest.TestCase):
+    def _run_timeline(self, timeline: dict, extra_args: list[str] | None = None) -> tuple[int, dict]:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tf = Path(tmpdir) / "timeline.json"
+            tf.write_text(json.dumps(timeline), encoding="utf-8")
+            args = [str(tf), "--json", *(extra_args or [])]
+            res = run_cli("safe_zone_check.py", args)
+            data = json.loads(res.stdout) if res.stdout.strip() else {}
+            return res.returncode, data
+
+    def test_safe_zone_check_clean_timeline_passes(self) -> None:
+        clean_tl = {
+            "meta": {
+                "width": 1080,
+                "height": 1920,
+                "hookOverlay": {"text": "Replace $60/mo apps", "yPct": 13.2},
+                "stakesBadge": {"text": "$0 BUDGET · 60S TEST", "xPx": 48, "yPx": 136},
+            },
+            "shots": [
+                {"id": "S01", "type": "SPLIT", "captionZone": "seam"},
+                {"id": "S02", "type": "SCREEN", "captionZone": "ui"},
+                {"id": "S03", "type": "FACE", "captionZone": "host"},
+            ],
+        }
+        code, data = self._run_timeline(clean_tl, ["--platform", "all", "--strict"])
+        self.assertEqual(code, 0, msg=f"Clean timeline failed: {data}")
+        self.assertTrue(data["pass"])
+        self.assertEqual(data["violation_count"], 0)
+        self.assertEqual(data["checked_elements"], 5)
+
+        # Also verify horizontal 16:9 passes cleanly as N/A
+        long_tl = {"meta": {"width": 1920, "height": 1080}, "shots": [{"id": "L01", "type": "PIP_SCREENCAST"}]}
+        code_l, data_l = self._run_timeline(long_tl, ["--platform", "all"])
+        self.assertEqual(code_l, 0)
+        self.assertFalse(data_l["applicable"])
+
+    def test_safe_zone_check_detects_bottom_and_right_rail_violations(self) -> None:
+        bad_tl = {
+            "meta": {"width": 1080, "height": 1920},
+            "shots": [
+                {"id": "S01", "type": "SCREEN", "captionPositionY": 88.0},
+                {"id": "S02", "type": "PROOF_CARD", "cardBox": {"x": 600, "y": 1000, "width": 440, "height": 300}},
+            ],
+        }
+        code, data = self._run_timeline(bad_tl, ["--platform", "all"])
+        self.assertEqual(code, 1)
+        self.assertFalse(data["pass"])
+        zones = {v["zone"] for v in data["violations"]}
+        self.assertIn("bottom_overlay", zones)
+        self.assertIn("right_action_rail", zones)
+
+
 if __name__ == "__main__":
     unittest.main()
