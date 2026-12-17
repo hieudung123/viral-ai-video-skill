@@ -6,6 +6,7 @@ import {
   CalloutArrow,
   ConceptDiagram,
   EndLoop,
+  EndScreenBingeCard,
   HighlightSweep,
   HookContextOverlay,
   KineticCaptionPill,
@@ -275,6 +276,20 @@ export const ShotDispatcher: React.FC<{
             />
           )}
         </>
+      );
+    }
+
+    case 'END_SCREEN_BINGE': {
+      return (
+        <EndScreenBingeCard
+          kicker={asStr(shot.props.kicker)}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          subtext={asStr(shot.props.subtext)}
+          nextVideoTitle={asStr(shot.props.nextVideoTitle)}
+          nextVideoMeta={asStr(shot.props.nextVideoMeta)}
+          subscribeLabel={asStr(shot.props.subscribeLabel)}
+          accent={asStr(shot.props.accent)}
+        />
       );
     }
 

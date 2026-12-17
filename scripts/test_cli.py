@@ -1257,5 +1257,53 @@ class TestScriptToCaptionsSrt(unittest.TestCase):
             self.assertIn("00:00:00,900 --> 00:00:01,450\nfor apps.", srt_text)
 
 
+class TestSeriesPlanner(unittest.TestCase):
+    def test_series_planner_custom_theme_produces_5_part_binge_plan(self) -> None:
+        res = run_cli(
+            "series_planner.py",
+            ["--pillar", "Free Tool Replacements", "--theme", "Free Browser AI Office Stack", "--format", "json"],
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(len(data["feeder_shorts"]), 4)
+        titles = [data["anchor_long"]["title"]] + [s["title"] for s in data["feeder_shorts"]]
+        self.assertEqual(len(set(t.lower() for t in titles)), 5, msg="Series titles must be distinct")
+        bridge_blob = (
+            data["anchor_long"]["end_screen_bridge_10_15s"]
+            + " "
+            + " ".join(s["watch_next_bridge"] for s in data["feeder_shorts"])
+        ).lower()
+        self.assertNotIn("thanks for watching", bridge_blob)
+        self.assertNotIn("in conclusion", bridge_blob)
+
+    def test_series_planner_from_idea_json_writes_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = Path(tmpdir) / "ideas.json"
+            bank.write_text(
+                json.dumps(
+                    {
+                        "ideas": [
+                            {"id": "EP-L1", "pillar": "Everyday Productivity", "format": "long", "working_title": "Complete Free AI Workspace Setup (12 Min)", "next_video_bridge": "Now that your workspace is live, watch Short 1 next to cut your morning email time in half."},
+                            {"id": "EP-S1", "pillar": "Everyday Productivity", "format": "short", "working_title": "Cut Morning Email Triage With 1 Free Prompt", "remotion_preset": "rapid-tips"},
+                            {"id": "EP-S2", "pillar": "Everyday Productivity", "format": "short", "working_title": "Turn Voice Memos Into Clean Meeting Tasks", "remotion_preset": "workflow-walkthrough"},
+                            {"id": "EP-S3", "pillar": "Everyday Productivity", "format": "short", "working_title": "Replace Paid Note Apps With 1 Browser Tab", "remotion_preset": "tool-replace"},
+                            {"id": "EP-S4", "pillar": "Everyday Productivity", "format": "short", "working_title": "Why Long AI Prompts Slow Down Your Workday", "remotion_preset": "contrarian-story"},
+                        ]
+                    }
+                ),
+                encoding="utf-8-sig",
+            )
+            out_md = Path(tmpdir) / "series.md"
+            res = run_cli(
+                "series_planner.py",
+                ["--idea-json", str(bank), "--pillar", "Everyday Productivity", "--format", "md", "--out", str(out_md)],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("Complete Free AI Workspace Setup (12 Min)", txt)
+            self.assertIn("Related-Video Funnel Cue", txt)
+            self.assertNotIn("thanks for watching", txt.lower())
+
+
 if __name__ == "__main__":
     unittest.main()

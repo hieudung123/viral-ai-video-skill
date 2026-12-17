@@ -51,6 +51,18 @@ def _safe_title(raw: str) -> str:
     return clean or "Replace 3 Paid Apps With 1 Free Browser AI"
 
 
+def _truncate_word_boundary(text: str, max_len: int) -> str:
+    clean = re.sub(r"\s+", " ", (text or "").strip())
+    if len(clean) <= max_len:
+        return clean
+    cut = clean[: max_len + 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    else:
+        cut = clean[:max_len]
+    return cut.rstrip(" ,;:-") or clean[:max_len]
+
+
 def _title_keywords(title: str) -> list[str]:
     words = re.findall(r"[A-Za-z][A-Za-z0-9'-]+", title)
     out: list[str] = []
@@ -112,6 +124,8 @@ def _build_strict_script(
             hook_line = " ".join(hw[:15]) + "."
 
     proof_text = _clean_visual_label(proof_label or f"Live browser demo of {title}", max_len=72)
+    proof_highlight_long = _truncate_word_boundary(proof_text, 32)
+    proof_highlight_short = _truncate_word_boundary(proof_text, 28)
     rehook_line = (
         re.sub(r"\s+", " ", rehook_override).strip()
         if rehook_override
@@ -142,7 +156,7 @@ def _build_strict_script(
 ### [SPLIT | id=S01 | kicker="LIVE SYSTEM" | headline="{safe_t}" | overlay="{safe_ov}" | rowsTitle="BEFORE VS AFTER" | rows="Manual sorting;Slow rewriting;Scattered files" | rowTag="FIXED" | duration_s=4.5 | sfx=pop]
 {hook_line}
 
-### [HIGHLIGHT_SWEEP | id=S02 | source="REAL RESULT" | headline="{proof_text}" | highlight="{proof_text[:32]}" | duration_s=4.2 | sfx=highlight]
+### [HIGHLIGHT_SWEEP | id=S02 | source="REAL RESULT" | headline="{proof_text}" | highlight="{proof_highlight_long}" | duration_s=4.2 | sfx=highlight]
 Most people assume you need paid apps for this, but actually one free workspace finishes your setup in minutes.
 
 ## [PROOF]
@@ -173,7 +187,7 @@ Grab the full checklist template from the description below so you can test it o
 ### [SPLIT | id=S01 | kicker="FREE SHORTCUT" | headline="{safe_t}" | overlay="{safe_ov}" | rowsTitle="REPLACED" | rows="Manual work;Paid app;Slow notes" | rowTag="FREE" | duration_s=2.4 | sfx=pop]
 {hook_line}
 
-### [HIGHLIGHT_SWEEP | id=S02 | source="THE TRUTH" | headline="{proof_text}" | highlight="{proof_text[:28]}" | duration_s=2.4 | sfx=highlight]
+### [HIGHLIGHT_SWEEP | id=S02 | source="THE TRUTH" | headline="{proof_text}" | highlight="{proof_highlight_short}" | duration_s=2.4 | sfx=highlight]
 But actually one free tab runs faster today.
 
 ## [PROOF]

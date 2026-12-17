@@ -19,6 +19,7 @@ export type ShotType =
   | 'PIP_SCREENCAST'
   | 'BEFORE_AFTER_WIPE'
   | 'NUMBER_COUNTER'
+  | 'END_SCREEN_BINGE'
   | 'END_LOOP'
   | 'END_CREDITS';
 

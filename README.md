@@ -42,6 +42,7 @@ viral-ai-video-skill/
 │   ├── THUMBNAIL_AND_COVER_DESIGN.md # YouTube 16:9 3-Element Rule & IG Reels 3:4 grid / 9:16 universal cover safe box
 │   ├── RETENTION_AND_SHAREABILITY_ENGINEERING.md # 4 DM Share & 2 Save triggers, J/L-cuts & Breathe-and-Hit rhythm
 │   ├── DISTRIBUTION_AND_ANALYTICS_LOOP.md # YouTube Shorts Viewed-vs-Swiped, IG Reels Big Three & Trial Reels A/B loop
+│   ├── SERIES_AND_BINGE_ARCHITECTURE.md # 10-15s End-Screen Bridge, 1-Long + 4-Short Related-Video funnel & binge sessions
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
 │   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
@@ -61,6 +62,7 @@ viral-ai-video-skill/
 │   ├── export_production_pack.py     # Exports ready-to-film folder (script.md, shot_list.md, cover_brief.md, commands.ps1)
 │   ├── normalize_audio.py            # Offline ffmpeg EBU R128 loudness measurer & two-pass -14 LUFS / -1 dBTP normalizer
 │   ├── script_to_captions_srt.py     # Converts script.md (+ optional timing JSON) into punchy <= 3w/cue .srt & .vtt captions
+│   ├── series_planner.py             # Generates 5-part binge series plan (1 Anchor Long + 4 Feeder Shorts + Watch-Next bridges)
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -215,6 +217,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/export_production_pack.py` | Exports ready-to-film folder (`script.md` passing `full_check --strict`, `shot_list.md`, `cover_brief.md`, `commands.ps1`) | `--title`, `--preset`, `--format`, `--idea-json`, `--idea-id`, `--out-dir`, `--overwrite`, `--json` | `0` ok / `2` error |
 | `python scripts/normalize_audio.py <media>` | Measures EBU R128 LUFS/LRA/True Peak & optionally applies two-pass `loudnorm` to `-14.0 LUFS / -1.0 dBTP` via `ffmpeg` | `--measure-only`, `--apply`, `--out <path>`, `--target-lufs`, `--target-tp`, `--json` | `0` pass / `1` out-of-spec / `2` error |
 | `python scripts/script_to_captions_srt.py <script.md>` | Converts any `script.md` (+ optional timing JSON or `--wpm`) into punchy `.srt` / `.vtt` closed captions for native silent-scroll accessibility | `--timing <json>`, `--wpm`, `--format {srt,vtt,both}`, `--max-words-per-cue`, `--out-dir`, `--json` | `0` ok / `2` error |
+| `python scripts/series_planner.py` | Generates a 5-part binge series plan (1 Anchor `16:9` Long + 4 Feeder `9:16` Shorts + Related-Video & Watch-Next bridges) | `--pillar`, `--theme`, `--idea-json`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
