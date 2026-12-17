@@ -1660,12 +1660,12 @@ class TestScreenDemoAudit(unittest.TestCase):
 
 
 class TestPipelineCli(unittest.TestCase):
-    def test_pipeline_list_returns_all_26_commands(self) -> None:
+    def test_pipeline_list_returns_all_27_commands(self) -> None:
         res = run_cli("pipeline.py", ["--list", "--json"])
         self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
         data = json.loads(res.stdout)
-        self.assertEqual(data["command_count"], 26)
-        for key in ("doctor", "full-check", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
+        self.assertEqual(data["command_count"], 27)
+        for key in ("doctor", "full-check", "anti-slop", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
             self.assertIn(key, data["commands"])
 
     def test_pipeline_dispatches_subcommand_and_rejects_unknown(self) -> None:
@@ -1803,6 +1803,43 @@ class TestExportIdeasCsv(unittest.TestCase):
                 ["--in", str(bank), "--pillar", "Nonexistent", "--out", str(Path(tmpdir) / "none.csv")],
             )
             self.assertEqual(res_empty.returncode, 1)
+
+
+class TestAuthenticityAudit(unittest.TestCase):
+    def test_authenticity_audit_passes_bundled_example_via_pipeline(self) -> None:
+        ex = EXAMPLES_DIR / "short_tool_replace.md"
+        res = run_cli("pipeline.py", ["anti-slop", str(ex), "--strict", "--json"])
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertTrue(data["pass"])
+        self.assertEqual(data["cliche_count"], 0)
+        self.assertEqual(data["authenticity_score"], 100)
+
+    def test_authenticity_audit_flags_ai_slop_cliches_with_rewrites(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            slop_md = Path(tmpdir) / "slop.md"
+            slop_md.write_text(
+                """---
+title: Unlock the Power of Game-Changer AI
+preset: tool-replace
+bgm: none
+cta_mode: none
+---
+## [HOOK]
+### [FACE | id=S01 | duration_s=5.0]
+In today's fast-paced world, let us delve into how to revolutionize your workflow on autopilot with seamless synergy.
+""",
+                encoding="utf-8",
+            )
+            res = run_cli("authenticity_audit.py", [str(slop_md), "--json"])
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertFalse(data["pass"])
+            self.assertGreaterEqual(data["cliche_count"], 5)
+            cliches = {h["cliche"] for h in data["cliche_hits"]}
+            self.assertIn("delve", cliches)
+            self.assertIn("on autopilot", cliches)
+            self.assertLess(data["authenticity_score"], 50)
 
 
 if __name__ == "__main__":

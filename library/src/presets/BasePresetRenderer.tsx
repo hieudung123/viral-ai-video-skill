@@ -24,6 +24,7 @@ import {
   QuoteProofCard,
   RadialRoadmap,
   ScreenDemoSpotlight,
+  SourceCitationBadge,
   SplitComparisonTable,
   StakesBadge,
   StepProgressRail,
@@ -432,6 +433,21 @@ export const ShotDispatcher: React.FC<{
           caption={asStr(shot.props.caption)}
           lufsTarget={asNum(shot.props.lufsTarget)}
           barCount={asNum(shot.props.barCount)}
+          accent={asStr(shot.props.accent)}
+          compact={Boolean(shot.props.compact)}
+        />
+      );
+    }
+
+    case 'SOURCE_CITATION': {
+      return (
+        <SourceCitationBadge
+          badge={asStr(shot.props.badge)}
+          sourceLabel={asStr(shot.props.sourceLabel)}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          receiptLine={asStr(shot.props.receiptLine)}
+          caveat={asStr(shot.props.caveat)}
+          timestamp={asStr(shot.props.timestamp)}
           accent={asStr(shot.props.accent)}
           compact={Boolean(shot.props.compact)}
         />

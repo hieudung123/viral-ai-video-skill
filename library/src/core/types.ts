@@ -30,6 +30,7 @@ export type ShotType =
   | 'KEYCAP_SHORTCUT'
   | 'LIVE_BROWSER'
   | 'AUDIO_WAVEFORM'
+  | 'SOURCE_CITATION'
   | 'END_LOOP'
   | 'END_CREDITS';
 
