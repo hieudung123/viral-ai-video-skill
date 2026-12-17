@@ -486,6 +486,9 @@ function main() {
       ...(String(config.show_safe_zone_guides || '').toLowerCase() === 'true'
         ? { showSafeZoneGuides: true }
         : {}),
+      ...(String(config.seamless_loop_transition || '').toLowerCase() === 'true'
+        ? { seamlessLoopTransition: true }
+        : {}),
       media: {
         voice: available[config.voice_file] || null,
         bgm: activeBgmFile ? available[activeBgmFile] || null : null,

@@ -1017,5 +1017,63 @@ Continuing the same calm monologue about random software updates with zero proof
             self.assertIn("missing_mid_rehook", rz_types)
 
 
+class TestFullCheck(unittest.TestCase):
+    def test_full_check_passes_bundled_long_example_with_safe_zone(self) -> None:
+        ex = EXAMPLES_DIR / "long_deep_tutorial.md"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tl = Path(tmpdir) / "timeline_long.json"
+            tl.write_text(
+                json.dumps({"meta": {"width": 1920, "height": 1080}, "shots": []}),
+                encoding="utf-8",
+            )
+            res = run_cli(
+                "full_check.py",
+                [str(ex), "--safe-zone", str(tl), "--platform", "all", "--strict", "--json"],
+            )
+            self.assertEqual(res.returncode, 0, msg=f"full_check failed: {res.stdout}\n{res.stderr}")
+            data = json.loads(res.stdout)
+            self.assertTrue(data["pass"])
+            self.assertGreaterEqual(data["unified_score"], 90)
+            self.assertIn("safe_zone", data["pillars"])
+            self.assertEqual(data["pillars"]["safe_zone"]["score"], 100)
+
+    def test_full_check_fails_on_hard_gate_and_safe_zone_violation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bad_md = Path(tmpdir) / "bad_launch.md"
+            bad_md.write_text(
+                """---
+title: Subscribe For My CUDA LoRA Promo
+preset: tool-replace
+bgm_volume: 0.65
+cta_mode: follow
+---
+## [HOOK]
+### [FACE | id=S01 | duration_s=16.0]
+Hey guys welcome back please subscribe for my webinar about abstract things with zero proof.
+""",
+                encoding="utf-8",
+            )
+            bad_tl = Path(tmpdir) / "bad_timeline.json"
+            bad_tl.write_text(
+                json.dumps(
+                    {
+                        "meta": {"width": 1080, "height": 1920},
+                        "shots": [{"id": "S01", "captionPositionY": 92}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res = run_cli(
+                "full_check.py",
+                [str(bad_md), "--safe-zone", str(bad_tl), "--platform", "reels", "--json"],
+            )
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertFalse(data["pass"])
+            self.assertGreaterEqual(len(data["hard_failures"]), 3)
+            self.assertFalse(data["pillars"]["preflight"]["pass"])
+            self.assertFalse(data["pillars"]["safe_zone"]["pass"])
+
+
 if __name__ == "__main__":
     unittest.main()

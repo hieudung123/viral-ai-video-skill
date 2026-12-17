@@ -218,6 +218,7 @@ export const ShotDispatcher: React.FC<{
           headline={asStr(shot.props.headline) || asStr(shot.props.title)}
           subtext={asStr(shot.props.subtext)}
           items={items}
+          seamlessLoopTransition={Boolean(meta.seamlessLoopTransition)}
         />
       );
     }
@@ -228,11 +229,47 @@ export const ShotDispatcher: React.FC<{
   }
 };
 
+/**
+ * Resolves visual Sequence windows accounting for optional J-Cut (audio leads, visual enters later)
+ * and L-Cut (visual lingers after audio cut) offsets. Zero gap frames; 100% no-op when offsets are 0.
+ */
+function resolveShotVisualWindows(
+  shots: ShotItem[],
+  totalFrames: number,
+): Array<{ shot: ShotItem; from: number; durationInFrames: number }> {
+  if (shots.length === 0) return [];
+  const boundaries: number[] = new Array(shots.length + 1);
+  boundaries[0] = shots[0].startFrame;
+  boundaries[shots.length] = totalFrames;
+
+  for (let i = 1; i < shots.length; i++) {
+    const prevShot = shots[i - 1];
+    const nextShot = shots[i];
+    const lCut = Math.max(0, Math.round(prevShot.lCutFrames ?? asNum(prevShot.props.lCutFrames, 0) ?? 0));
+    const jCut = Math.max(0, Math.round(nextShot.jCutFrames ?? asNum(nextShot.props.jCutFrames, 0) ?? 0));
+    const rawShift = Math.max(lCut, jCut);
+    const maxSafeShift = Math.min(30, Math.floor(nextShot.durationFrames * 0.45));
+    const shift = Math.min(rawShift, maxSafeShift);
+    boundaries[i] = nextShot.startFrame + shift;
+  }
+
+  return shots.map((shot, i) => {
+    const from = boundaries[i];
+    const end = Math.max(from + 1, boundaries[i + 1]);
+    return {
+      shot,
+      from,
+      durationInFrames: end - from,
+    };
+  });
+}
+
 export const BasePresetComposition: React.FC<{
   timeline: TimelineData;
   styleOptions: PresetStyleOptions;
 }> = ({ timeline, styleOptions }) => {
   useBundledFonts(Boolean(timeline.meta.media.hasBundledFontsCss));
+  const visualWindows = resolveShotVisualWindows(timeline.shots, timeline.meta.totalFrames);
 
   return (
     <AbsoluteFill style={{ backgroundColor: styleOptions.canvasBg }}>
@@ -242,8 +279,8 @@ export const BasePresetComposition: React.FC<{
         introEndSec={styleOptions.introEndSec ?? 35}
       />
 
-      {timeline.shots.map((shot) => (
-        <Sequence key={shot.id} from={shot.startFrame} durationInFrames={shot.durationFrames}>
+      {visualWindows.map(({ shot, from, durationInFrames }) => (
+        <Sequence key={shot.id} from={from} durationInFrames={durationInFrames}>
           <ShotDispatcher shot={shot} meta={timeline.meta} canvasBg={styleOptions.canvasBg} />
         </Sequence>
       ))}

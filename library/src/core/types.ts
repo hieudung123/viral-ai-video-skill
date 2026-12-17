@@ -36,6 +36,8 @@ export interface ShotItem {
   startSec: number;
   endSec: number;
   captionZone: CaptionZone;
+  jCutFrames?: number;
+  lCutFrames?: number;
 }
 
 export interface CaptionCue {
@@ -126,6 +128,7 @@ export interface TimelineMeta {
   hookOverlay?: HookOverlayMeta;
   stakesBadge?: StakesBadgeMeta;
   showSafeZoneGuides?: boolean;
+  seamlessLoopTransition?: boolean;
   media: {
     voice: string | null;
     bgm: string | null;

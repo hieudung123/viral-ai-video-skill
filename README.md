@@ -38,6 +38,7 @@ viral-ai-video-skill/
 │   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 54 anonymized fill-in-the-blank general-AI hook templates
 │   ├── VIRAL_STORYTELLING_AND_HOOK_CRAFT.md # 4-Layer Hook Stack, But/Therefore, Payoff Stacking & N=325 reality check
 │   ├── CROSS_PLATFORM_ADAPTATION.md  # Shorts vs. Reels vs. TikTok safe-zone matrix, muted hooks & loop tweaks
+│   ├── THUMBNAIL_AND_COVER_DESIGN.md # YouTube 16:9 3-Element Rule & IG Reels 3:4 grid / 9:16 universal cover safe box
 │   ├── RETENTION_AND_SHAREABILITY_ENGINEERING.md # 4 DM Share & 2 Save triggers, J/L-cuts & Breathe-and-Hit rhythm
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
 │   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
@@ -54,6 +55,7 @@ viral-ai-video-skill/
 │   ├── safe_zone_check.py            # Audits Remotion timeline.json against Shorts, Reels & TikTok UI safe zones
 │   ├── packaging_scorer.py           # CCN + Confirm-the-Click Title/Hook A/B packaging scorer
 │   ├── retention_diagnose.py         # Flags flat retention-drop spans, missing mid-rehooks & Share/Save readiness
+│   ├── full_check.py                 # Unified 100-point Launch Readiness Gatekeeper (Pre-Flight + Packaging + Retention + Safe-Zone)
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -204,6 +206,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/safe_zone_check.py <timeline.json>` | Audits Remotion `timeline.json` captions, overlays & card bounds against Shorts, Reels, and TikTok UI exclusion zones | `--platform {all,shorts,reels,tiktok}`, `--strict`, `--json` | `0` pass / `1` violation / `2` error |
 | `python scripts/packaging_scorer.py` | Scores & A/B ranks Title + Hook (+ Overlay) variants on CCN fit, Confirm-the-Click alignment & Suite 6 craft | `--title`, `--hook`, `--overlay`, `--variant`, `--compare <json>`, `--min-score`, `--strict`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/retention_diagnose.py <script.md>` | Flags flat retention spans (`>12s` S / `>45s` L), missing mid-video re-hooks & scores DM Share/Save utility readiness | `--timing <json>`, `--strict`, `--json` | `0` pass / `1` risks / `2` error |
+| `python scripts/full_check.py <script.md>` | Unified 100-point Launch Readiness Gatekeeper combining Pre-Flight (`V01–V04` + `S01–S03`), Packaging, Retention & optional Safe-Zone | `--timing <json>`, `--safe-zone <timeline.json>`, `--platform`, `--title`, `--hook`, `--overlay`, `--min-score`, `--strict`, `--json` | `0` ready / `1` not ready / `2` error |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)

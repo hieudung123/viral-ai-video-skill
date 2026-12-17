@@ -27,6 +27,7 @@ Load only the reference file needed for the active step (**`N=325` `v10`**: `236
 | Hook Templates | [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) | 54 anonymized fill-in-the-blank general-AI hook templates (`<= 16w`, 4-layer hooks, stakes) |
 | Storytelling Craft | [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) | 4-Layer Hook Stack, But/Therefore beats, CCN & Payoff Stacking, `N=325` reality check |
 | Cross-Platform | [references/CROSS_PLATFORM_ADAPTATION.md](./references/CROSS_PLATFORM_ADAPTATION.md) | Shorts vs. Reels vs. TikTok safe-zone exclusion matrix (`1080×1920`), muted hooks & loops |
+| Thumbnails & Covers | [references/THUMBNAIL_AND_COVER_DESIGN.md](./references/THUMBNAIL_AND_COVER_DESIGN.md) | YouTube `16:9` 3-Element Rule, `#0f0f0f` contrast & IG Reels `3:4` grid / `9:16` universal cover safe box |
 | Retention & Shares | [references/RETENTION_AND_SHAREABILITY_ENGINEERING.md](./references/RETENTION_AND_SHAREABILITY_ENGINEERING.md) | 4 DM Share & 2 Save triggers, J/L-cuts, Breathe-and-Hit rhythm, `retention_diagnose.py` |
 | Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`90.93%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
@@ -73,6 +74,7 @@ Present a concise brief: `#1` preset + runner-up, **3 sharp hook variants** (`<=
 python scripts/scaffold_script.py --preset tool-replace --title "<Working Title>" --bgm-mode calm --out path/to/script.md
 python scripts/idea_to_script.py --bank path/to/video_ideas.json --id EP-01 --hook-index 1 --out path/to/script.md
 python scripts/preflight_audit.py path/to/script.md --strict
+python scripts/full_check.py path/to/script.md --strict
 python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { EDITORIAL_COLORS, EDITORIAL_FONTS, fastOpacity, snappyPop } from '../core';
 
 export interface EndLoopProps {
@@ -7,6 +7,7 @@ export interface EndLoopProps {
   headline?: string;
   subtext?: string;
   items?: string[];
+  seamlessLoopTransition?: boolean;
 }
 
 /**
@@ -18,13 +19,26 @@ export const EndLoop: React.FC<EndLoopProps> = ({
   headline,
   subtext,
   items,
+  seamlessLoopTransition = false,
 }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
   const pop = snappyPop(frame, fps);
   const op = fastOpacity(frame, 0, 4);
   const isHorizontal = width > height;
   const mode = ctaMode.toLowerCase();
+
+  // Optional final-8-frame seamless loop-back glide (100% no-op when false)
+  const exitFrames = 8;
+  const exitStart = Math.max(8, durationInFrames - exitFrames);
+  const loopExit = seamlessLoopTransition
+    ? interpolate(frame, [exitStart, Math.max(exitStart + 1, durationInFrames - 1)], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 0;
+  const cardOpacity = op * (1 - loopExit * 0.92);
+  const cardExitY = loopExit * -28;
 
   if (isHorizontal) {
     return (
@@ -48,8 +62,8 @@ export const EndLoop: React.FC<EndLoopProps> = ({
             border: `4px solid ${EDITORIAL_COLORS.borderInk}`,
             boxShadow: '16px 16px 0px rgba(24, 22, 17, 0.92)',
             padding: '64px 72px',
-            transform: `scale(${0.94 + pop * 0.06})`,
-            opacity: op,
+            transform: `translateY(${cardExitY}px) scale(${0.94 + pop * 0.06})`,
+            opacity: cardOpacity,
             display: 'flex',
             flexDirection: 'column',
             gap: 36,
@@ -155,27 +169,44 @@ export const EndLoop: React.FC<EndLoopProps> = ({
           border: `3.5px solid ${EDITORIAL_COLORS.borderInk}`,
           boxShadow: '12px 12px 0px rgba(24, 22, 17, 0.92)',
           padding: '48px 44px',
-          transform: `scale(${0.92 + pop * 0.08})`,
-          opacity: op,
+          transform: `translateY(${cardExitY}px) scale(${0.92 + pop * 0.08})`,
+          opacity: cardOpacity,
           display: 'flex',
           flexDirection: 'column',
           gap: 24,
         }}
       >
-        <div
-          style={{
-            alignSelf: 'flex-start',
-            padding: '10px 24px',
-            borderRadius: 999,
-            backgroundColor: EDITORIAL_COLORS.highlightMint,
-            border: `2.5px solid ${EDITORIAL_COLORS.borderInk}`,
-            fontFamily: EDITORIAL_FONTS.mono,
-            fontSize: 22,
-            fontWeight: 700,
-            color: EDITORIAL_COLORS.ink,
-          }}
-        >
-          {badgeText}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div
+            style={{
+              padding: '10px 24px',
+              borderRadius: 999,
+              backgroundColor: EDITORIAL_COLORS.highlightMint,
+              border: `2.5px solid ${EDITORIAL_COLORS.borderInk}`,
+              fontFamily: EDITORIAL_FONTS.mono,
+              fontSize: 22,
+              fontWeight: 700,
+              color: EDITORIAL_COLORS.ink,
+            }}
+          >
+            {badgeText}
+          </div>
+          {seamlessLoopTransition && (
+            <div
+              style={{
+                padding: '8px 16px',
+                borderRadius: 999,
+                backgroundColor: EDITORIAL_COLORS.surfaceMuted,
+                border: `2px solid ${EDITORIAL_COLORS.borderInk}`,
+                fontFamily: EDITORIAL_FONTS.mono,
+                fontSize: 18,
+                fontWeight: 800,
+                color: EDITORIAL_COLORS.ink,
+              }}
+            >
+              SEAMLESS LOOP ↺
+            </div>
+          )}
         </div>
         <div
           style={{
