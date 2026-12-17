@@ -36,6 +36,7 @@ viral-ai-video-skill/
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
 │   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=299, 53 creators) & hook engineering
 │   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 36 anonymized fill-in-the-blank general-AI hook templates
+│   ├── VIRAL_STORYTELLING_AND_HOOK_CRAFT.md # 4-Layer Hook Stack, But/Therefore, Payoff Stacking & N=325 reality check
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
 │   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
@@ -226,6 +227,7 @@ npm run qa:sheet -- out/short_demo.mp4
 - [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) — Anonymized editorial style archetypes
 - [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) — 6 pillars, Suite 5 organic cluster multipliers & hook engineering
 - [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) — 36 fill-in-the-blank general-AI hook templates with pause cues & Frame-0 receipts
+- [references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md](./references/VIRAL_STORYTELLING_AND_HOOK_CRAFT.md) — 4-Layer Synchronized Hook Stack, But/Therefore causal storytelling, CCN & Payoff Stacking, and `N=325` Confirmed vs. Adapted vs. Myth-Busted reality check
 - [references/PRODUCTION_WORKFLOW_EXAMPLES.md](./references/PRODUCTION_WORKFLOW_EXAMPLES.md) — Complete zero-to-rendered CLI walkthroughs for a 45s `9:16` Short & 10-min `16:9` Long-Form tutorial
 - [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) — 1-page printable desk cheat sheet contrasting Shorts (`9:16`) vs. Long-Form (`16:9`) `N=325` (`53`-creator) numeric budgets & top 8 CLI one-liners
 - [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) — Pre-render & post-render QA verification
