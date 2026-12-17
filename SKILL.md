@@ -33,6 +33,7 @@ Load only the reference file needed for the active step (**`N=325` `v10`**: `236
 | Series & Binge | [references/SERIES_AND_BINGE_ARCHITECTURE.md](./references/SERIES_AND_BINGE_ARCHITECTURE.md) | 10–15s End-Screen Bridge, 1-Long + 4-Short Related-Video funnel, `series_planner.py` |
 | Long -> Shorts | [references/LONG_TO_SHORTS_REPURPOSING.md](./references/LONG_TO_SHORTS_REPURPOSING.md) | Zero-Context Rule, 3s Hook Trinity, staggered 2-week release, `repurpose_long_to_shorts.py` |
 | Weekly Batch OS | [references/WEEKLY_BATCH_PRODUCTION_OS.md](./references/WEEKLY_BATCH_PRODUCTION_OS.md) | 90-min studio block, 1-Long + 4-Short weekly cadence, 3-week buffer, `weekly_sprint_planner.py` |
+| A/B & Comments | [references/AB_TESTING_AND_COMMENT_MINING.md](./references/AB_TESTING_AND_COMMENT_MINING.md) | YouTube Test & Compare (Watch Time Share), 4 Pinned-Comment Loops, `ab_test_logger.py` |
 | Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`90.93%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, CTA) |
@@ -90,6 +91,7 @@ python scripts/series_planner.py --pillar "Free Tool Replacements" --theme "Free
 python scripts/repurpose_long_to_shorts.py --in library/examples/long_deep_tutorial.md --clips 4 --out-dir out/repurposed_clips
 python scripts/weekly_sprint_planner.py --theme "Free Browser AI Stack" --format md
 python scripts/broll_shotlist_gen.py path/to/script.md --format md --out out/shotlist.md
+python scripts/ab_test_logger.py --ledger work/ab_ledger.json --report --format md
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
 python scripts/batch_audit.py --scripts-dir library/examples --strict

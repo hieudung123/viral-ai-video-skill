@@ -25,6 +25,7 @@ export type ShotType =
   | 'SPLIT_COMPARISON'
   | 'CHAPTER_SLATE'
   | 'TIMER_COUNTDOWN'
+  | 'CHECKLIST_RECEIPT'
   | 'END_LOOP'
   | 'END_CREDITS';
 

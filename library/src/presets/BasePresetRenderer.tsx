@@ -5,6 +5,7 @@ import {
   BeforeAfterWipe,
   CalloutArrow,
   ChapterTitleSlate,
+  ChecklistReceiptCard,
   ConceptDiagram,
   EndLoop,
   EndScreenBingeCard,
@@ -361,6 +362,19 @@ export const ShotDispatcher: React.FC<{
           finishSeconds={asNum(shot.props.finishSeconds, 18)}
           doneBadge={asStr(shot.props.doneBadge)}
           subtext={asStr(shot.props.subtext)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'CHECKLIST_RECEIPT': {
+      return (
+        <ChecklistReceiptCard
+          receiptCode={asStr(shot.props.receiptCode)}
+          title={asStr(shot.props.title) || asStr(shot.props.headline)}
+          totalLeft={asStr(shot.props.totalLeft)}
+          totalRight={asStr(shot.props.totalRight)}
+          saveBadge={asStr(shot.props.saveBadge)}
           accent={asStr(shot.props.accent)}
         />
       );

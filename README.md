@@ -47,6 +47,7 @@ viral-ai-video-skill/
 │   ├── SERIES_AND_BINGE_ARCHITECTURE.md # 10-15s End-Screen Bridge, 1-Long + 4-Short Related-Video funnel & binge sessions
 │   ├── LONG_TO_SHORTS_REPURPOSING.md # Zero-Context Rule, 3-Second Hook Trinity & staggered 1-Long -> 5-Shorts workflow
 │   ├── WEEKLY_BATCH_PRODUCTION_OS.md # 90-min studio recording block, 1-Long + 4-Short weekly cadence & 3-week buffer OS
+│   ├── AB_TESTING_AND_COMMENT_MINING.md # YouTube Test & Compare (Watch Time Share), comment mining & 4 pinned-comment loops
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
 │   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
@@ -71,6 +72,7 @@ viral-ai-video-skill/
 │   ├── repurpose_long_to_shorts.py   # Extracts up to 4-5 standalone preflight-passing Shorts + staggered release schedule
 │   ├── weekly_sprint_planner.py      # Generates balanced 1-Long + 4-Short weekly sprint, 90-min studio checklist & friction log
 │   ├── broll_shotlist_gen.py         # Groups script.md into A-Roll camera takes, B-Roll screen captures, J/L-cut & SFX runbook
+│   ├── ab_test_logger.py             # Logs YouTube Test & Compare / IG Trial Reels A/B results, lift & packaging takeaways
 │   ├── doctor.py                     # 1-command cold-start health checker (Python, ffmpeg, Node/npm, CLIs & smoke check)
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
@@ -237,6 +239,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/repurpose_long_to_shorts.py` | Extracts up to 4–5 standalone preflight-passing `9:16` Short scripts + staggered 2-week schedule from a Long-Form `script.md` | `--in <long.md>`, `--clips 1-5`, `--out-dir`, `--bgm-mode {calm,dry}`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/weekly_sprint_planner.py` | Generates a balanced 1-Long + 4-High-Lift-Shorts weekly sprint, 90-min studio checklist, Mon–Sun calendar & 3-column friction log | `--idea-json`, `--theme`, `--week-start`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/broll_shotlist_gen.py <script.md>` | Groups any `script.md` into batch-filming A-Roll camera takes, B-Roll screen states, J/L-cut cues & SFX edit runbook | `--format {md,json}`, `--out` | `0` ok / `2` error |
+| `python scripts/ab_test_logger.py` | Logs YouTube Test & Compare (Watch Time Share %) or IG Trial Reels A/B results into JSON ledger & exports lift/takeaways | `--ledger`, `--log`, `--report`, `--platform`, `--title`, `--variant`, `--takeaway`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/doctor.py` | Cold-start environment & repo health checker (Python, `ffmpeg`, Node/npm, `library/node_modules`, all CLI `--help` & `full_check` smoke test) | `--strict`, `--json` | `0` healthy / `1` issues |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 

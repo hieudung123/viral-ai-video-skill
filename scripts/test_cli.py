@@ -1493,5 +1493,56 @@ class TestBrollShotlistGen(unittest.TestCase):
             self.assertIn("SFX", txt)
 
 
+class TestAbTestLogger(unittest.TestCase):
+    def test_ab_test_logger_youtube_test_compare_computes_winner_and_lift(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ledger = Path(tmpdir) / "ab_ledger.json"
+            res = run_cli(
+                "ab_test_logger.py",
+                [
+                    "--ledger", str(ledger),
+                    "--log",
+                    "--platform", "youtube_test_compare",
+                    "--title", "Replace 3 Paid Apps Free",
+                    "--variant", "Safe Bet:30.0",
+                    "--variant", "Curiosity Gap:39.0",
+                    "--variant", "Clarity Play:31.0",
+                    "--takeaway", "Curiosity contrast beat literal UI card.",
+                    "--format", "json",
+                ],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["winner_label"], "Curiosity Gap")
+            self.assertAlmostEqual(data["abs_lift"], 8.0, places=2)
+            self.assertEqual(data["decision"], "CLEAR_WINNER")
+            self.assertTrue(ledger.exists())
+
+    def test_ab_test_logger_report_writes_markdown_with_takeaways(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ledger = Path(tmpdir) / "ab_ledger.json"
+            out_md = Path(tmpdir) / "report.md"
+            res = run_cli(
+                "ab_test_logger.py",
+                [
+                    "--ledger", str(ledger),
+                    "--log",
+                    "--report",
+                    "--platform", "ig_trial_reels",
+                    "--title", "Free PDF Scanner Workflow",
+                    "--variant", "Hook A:68.0",
+                    "--variant", "Hook B:77.5",
+                    "--takeaway", "Zero-retyping visual hook lifted 3s hold by +9.5 pp.",
+                    "--format", "md",
+                    "--out", str(out_md),
+                ],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("Packaging A/B Experiment Report", txt)
+            self.assertIn("Hook B", txt)
+            self.assertIn("Zero-retyping visual hook", txt)
+
+
 if __name__ == "__main__":
     unittest.main()

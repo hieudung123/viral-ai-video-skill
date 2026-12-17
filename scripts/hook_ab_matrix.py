@@ -49,7 +49,7 @@ def _clean(text: str) -> str:
 
 
 _LEADING_TITLE_VERBS_RE = re.compile(
-    r"^(?:replace\s+paid\s+|stop\s+paying\s+for\s+|stop\s+using\s+|"
+    r"^(?:replace\s+paid\s+|stop\s+paying\s+(?:[$€£]?\d+(?:/\w+)?\s+)?for\s+|stop\s+using\s+|"
     r"turn\s+any\s+|compare\s+\d+\s+|how\s+ai\s+|why\s+|"
     r"ditch\s+paid\s+|build\s+a\s+|add\s+)+",
     re.IGNORECASE,

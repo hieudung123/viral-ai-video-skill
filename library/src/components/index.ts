@@ -20,3 +20,4 @@ export * from './PromptCopyCard';
 export * from './SplitComparisonTable';
 export * from './ChapterTitleSlate';
 export * from './TimerCountdownBar';
+export * from './ChecklistReceiptCard';
