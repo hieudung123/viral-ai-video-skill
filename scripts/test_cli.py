@@ -1075,5 +1075,76 @@ Hey guys welcome back please subscribe for my webinar about abstract things with
             self.assertFalse(data["pillars"]["safe_zone"]["pass"])
 
 
+class TestExportProductionPack(unittest.TestCase):
+    def test_export_pack_from_scratch_passes_full_check_strict(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_dir = Path(tmpdir) / "pack_short"
+            res = run_cli(
+                "export_production_pack.py",
+                [
+                    "--title", "Replace 3 Paid Apps With 1 Free Browser AI",
+                    "--preset", "tool-replace",
+                    "--out-dir", str(out_dir),
+                    "--json",
+                ],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertTrue(data["full_check_strict_pass"], msg=f"Advisories: {data['advisories']}")
+            self.assertGreaterEqual(data["unified_score"], 90)
+            for fname in ("script.md", "shot_list.md", "cover_brief.md", "commands.ps1"):
+                self.assertTrue((out_dir / fname).exists(), msg=f"Missing {fname}")
+            chk = run_cli("full_check.py", [str(out_dir / "script.md"), "--strict", "--json"])
+            self.assertEqual(chk.returncode, 0, msg=chk.stdout + chk.stderr)
+
+    def test_export_pack_from_idea_json_long_format(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = Path(tmpdir) / "ideas.json"
+            bank.write_text(
+                json.dumps(
+                    {
+                        "ideas": [
+                            {
+                                "id": "EP-99",
+                                "working_title": "Build a Free Weekly Notes System in Minutes",
+                                "format": "long",
+                                "remotion_preset": "deep-tutorial-16x9",
+                                "hook_variants": [
+                                    {"text": "Build a free weekly notes system in minutes so you never lose meeting tasks."}
+                                ],
+                                "visual_proof_frame0": "Live browser notes dashboard turning raw notes into checklist",
+                                "mid_video_rehook": "But here is the reusable prompt trick that turns your messy notes into a weekly checklist.",
+                                "cover_brief": {
+                                    "three_elements": "Clean dark backdrop + surprised face + weekly checklist card",
+                                    "cover_text_0_3_words": "ZERO CHAOS",
+                                    "grid_3x4_safe_focus": "Center face and badge inside x=90..940, y=320..1180",
+                                },
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8-sig",
+            )
+            out_dir = Path(tmpdir) / "pack_ep99"
+            res = run_cli(
+                "export_production_pack.py",
+                [
+                    "--idea-json", str(bank),
+                    "--idea-id", "EP-99",
+                    "--out-dir", str(out_dir),
+                    "--json",
+                ],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["format"], "long-16x9")
+            self.assertEqual(data["cover_text"], "ZERO CHAOS")
+            self.assertTrue(data["full_check_strict_pass"], msg=f"Advisories: {data['advisories']}")
+            cover_md = (out_dir / "cover_brief.md").read_text(encoding="utf-8")
+            self.assertIn("ZERO CHAOS", cover_md)
+            shot_md = (out_dir / "shot_list.md").read_text(encoding="utf-8")
+            self.assertIn("J-Cut", shot_md)
+
+
 if __name__ == "__main__":
     unittest.main()

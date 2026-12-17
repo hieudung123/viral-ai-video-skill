@@ -17,6 +17,7 @@ export type ShotType =
   | 'CONTRARIAN_SPLIT'
   | 'RADIAL_ROADMAP'
   | 'PIP_SCREENCAST'
+  | 'BEFORE_AFTER_WIPE'
   | 'END_LOOP'
   | 'END_CREDITS';
 

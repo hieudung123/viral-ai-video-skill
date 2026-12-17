@@ -2,6 +2,8 @@ import React from 'react';
 import { AbsoluteFill, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
 import { TwoZoneAudioMixer } from '../audio';
 import {
+  BeforeAfterWipe,
+  CalloutArrow,
   ConceptDiagram,
   EndLoop,
   HighlightSweep,
@@ -207,6 +209,41 @@ export const ShotDispatcher: React.FC<{
           mediaFile={asStr(shot.props.media)}
         />
       );
+
+    case 'BEFORE_AFTER_WIPE': {
+      const beforeItemsRaw = asStr(shot.props.beforeItems);
+      const afterItemsRaw = asStr(shot.props.afterItems);
+      const beforeItems = beforeItemsRaw ? beforeItemsRaw.split(';').map((s) => s.trim()).filter(Boolean) : undefined;
+      const afterItems = afterItemsRaw ? afterItemsRaw.split(';').map((s) => s.trim()).filter(Boolean) : undefined;
+      const calloutX = asNum(shot.props.calloutX);
+      const calloutY = asNum(shot.props.calloutY);
+      return (
+        <>
+          <BeforeAfterWipe
+            title={asStr(shot.props.title) || asStr(shot.props.headline)}
+            beforeLabel={asStr(shot.props.beforeLabel)}
+            afterLabel={asStr(shot.props.afterLabel)}
+            beforeTitle={asStr(shot.props.beforeTitle)}
+            afterTitle={asStr(shot.props.afterTitle)}
+            beforeItems={beforeItems}
+            afterItems={afterItems}
+            orientation={asStr(shot.props.orientation) === 'vertical' ? 'vertical' : 'horizontal'}
+            accent={asStr(shot.props.accent)}
+          />
+          {calloutX !== undefined && calloutY !== undefined && (
+            <CalloutArrow
+              targetX={calloutX}
+              targetY={calloutY}
+              fromX={asNum(shot.props.calloutFromX)}
+              fromY={asNum(shot.props.calloutFromY)}
+              label={asStr(shot.props.calloutLabel)}
+              accent={asStr(shot.props.calloutAccent) || '#2563EB'}
+              delayFrames={asNum(shot.props.calloutDelayFrames, 24)}
+            />
+          )}
+        </>
+      );
+    }
 
     case 'END_LOOP':
     case 'END_CREDITS': {

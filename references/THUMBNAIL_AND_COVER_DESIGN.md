@@ -86,7 +86,7 @@ Run the unified Launch Readiness Gatekeeper or individual packaging/safe-zone ch
 
 ```bash
 # Unified 100-point Launch Readiness Report Card (Pre-Flight + Packaging + Retention + optional Safe-Zone)
-python scripts/full_check.py library/examples/short_tool_replace.md --strict
+python scripts/full_check.py library/examples/long_deep_tutorial.md --strict
 
 # Standalone Title + Hook + Overlay A/B packaging check
 python scripts/packaging_scorer.py --title "I Replaced 5 Paid Apps With 1 Free AI" --hook "You are paying $80 a month for apps one free browser tool replaces." --overlay "$0 / MO" --strict

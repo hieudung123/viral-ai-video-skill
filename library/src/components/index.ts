@@ -10,3 +10,5 @@ export * from './EndLoop';
 export * from './ConceptDiagram';
 export * from './HookContextOverlay';
 export * from './StakesBadge';
+export * from './BeforeAfterWipe';
+export * from './CalloutArrow';
