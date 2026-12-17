@@ -1354,5 +1354,24 @@ So next, as I mentioned earlier, drop your messy PDF invoices into one free tab 
             self.assertLessEqual(len(hook.split()), 16)
 
 
+class TestDoctor(unittest.TestCase):
+    def test_doctor_help_exits_0(self) -> None:
+        res = run_cli("doctor.py", ["--help"])
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("--strict", res.stdout)
+        self.assertIn("--json", res.stdout)
+
+    def test_doctor_json_report_passes_all_required_checks(self) -> None:
+        res = run_cli("doctor.py", ["--json"])
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertTrue(data["pass"])
+        self.assertEqual(data["summary"]["fail"], 0)
+        by_name = {c["name"]: c for c in data["checks"]}
+        self.assertEqual(by_name["python_version"]["status"], "PASS")
+        self.assertEqual(by_name["cli_help_suite"]["status"], "PASS")
+        self.assertEqual(by_name["full_check_smoke"]["status"], "PASS")
+
+
 if __name__ == "__main__":
     unittest.main()

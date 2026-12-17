@@ -21,6 +21,7 @@ export type ShotType =
   | 'NUMBER_COUNTER'
   | 'END_SCREEN_BINGE'
   | 'QUOTE_PROOF'
+  | 'PROMPT_COPY'
   | 'END_LOOP'
   | 'END_CREDITS';
 

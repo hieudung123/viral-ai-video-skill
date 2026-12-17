@@ -13,6 +13,7 @@ import {
   NumberCounterCard,
   PiPScreencast,
   ProgressBar,
+  PromptCopyCard,
   ProofCard,
   QuoteProofCard,
   RadialRoadmap,
@@ -303,6 +304,19 @@ export const ShotDispatcher: React.FC<{
           highlight={asStr(shot.props.highlight)}
           statChip={asStr(shot.props.statChip)}
           attribution={asStr(shot.props.attribution)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'PROMPT_COPY': {
+      return (
+        <PromptCopyCard
+          kicker={asStr(shot.props.kicker)}
+          title={asStr(shot.props.title) || asStr(shot.props.headline)}
+          prompt={asStr(shot.props.prompt)}
+          tip={asStr(shot.props.tip)}
+          copyLabel={asStr(shot.props.copyLabel)}
           accent={asStr(shot.props.accent)}
         />
       );
