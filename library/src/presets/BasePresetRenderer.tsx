@@ -20,6 +20,7 @@ import {
   NumberCounterCard,
   PiPScreencast,
   PlatformSafeZoneOverlay,
+  PricingSavingsReceipt,
   ProgressBar,
   PromptCopyCard,
   ProofCard,
@@ -490,6 +491,40 @@ export const ShotDispatcher: React.FC<{
           keyword={asStr(shot.props.keyword)}
           locationLabel={asStr(shot.props.locationLabel)}
           items={parsedItems}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'SAVINGS_RECEIPT': {
+      const itemsRaw = asStr(shot.props.items);
+      const parsedItems = itemsRaw
+        ? itemsRaw
+            .split(';')
+            .map((entry) => {
+              const parts = entry.split(':').map((p) => p.trim());
+              if (parts.length < 2) return null;
+              const monthlyPrice = Number(String(parts[1]).replace(/[^0-9.]/g, ''));
+              if (!Number.isFinite(monthlyPrice)) return null;
+              return {
+                name: parts[0],
+                monthlyPrice,
+                category: parts[2] || undefined,
+              };
+            })
+            .filter((x): x is { name: string; monthlyPrice: number; category: string | undefined } => x !== null)
+        : undefined;
+      return (
+        <PricingSavingsReceipt
+          kicker={asStr(shot.props.kicker)}
+          title={asStr(shot.props.title) || asStr(shot.props.headline)}
+          subtitle={asStr(shot.props.subtitle)}
+          items={parsedItems && parsedItems.length > 0 ? parsedItems : undefined}
+          freeStackTitle={asStr(shot.props.freeStackTitle)}
+          freeStackSubtitle={asStr(shot.props.freeStackSubtitle)}
+          freePriceLabel={asStr(shot.props.freePriceLabel)}
+          savingsBadge={asStr(shot.props.savingsBadge)}
+          theme={asStr(shot.props.theme) === 'dark' ? 'dark' : 'light'}
           accent={asStr(shot.props.accent)}
         />
       );

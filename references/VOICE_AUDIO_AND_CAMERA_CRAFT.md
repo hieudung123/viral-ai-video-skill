@@ -61,4 +61,22 @@ python scripts/normalize_audio.py path/to/voice.wav --apply --out path/to/voice_
 python scripts/prosody_check.py path/to/voice_norm.wav --json
 ```
 
+---
+
+## 5. Studio Teleprompter & Breath-Cue Pacing (`scripts/teleprompter_pacer.py`)
+
+Before hitting record on a beam-splitter teleprompter or direct-to-lens camera take, compile any `script.md` (or raw prose draft) into a **Studio Teleprompter & Breath-Cue Sheet** (`--format md|json|html`):
+
+- **0:00.0 Launch & Zero-Greeting Guard:** Verifies `<= 200 ms` opening launch and flags filler greetings (`"Hey guys..."`, `"Welcome back..."`) plus `I > You` creator-centered openers.
+- **Breath-Run Guard (`<= 22 words`):** Inserts `[PAUSE 350ms]` at sentence/beat resets and `[BREATHE]` at natural comma breaks, flagging any single breath run exceeding `22` words.
+- **Beat-Calibrated WPM Shifts & Edit Cues:** Shifts target delivery pace per beat around `--wpm 205` (`Hook +8%`, `Setup 0%`, `Body -7%`, `Payoff +4%`, `CTA 0%`), overlays `[CUT]` / `[ZOOM 115%]` reminders, and exports a dark-mode, mirror-flippable **HTML teleprompter view**.
+
+```powershell
+# Export dark-mode, mirror-capable HTML teleprompter + beat cues
+python scripts/pipeline.py prompter path/to/script.md --wpm 205 --format html --out out/prompter.html
+
+# Print Markdown cue sheet & enforce zero breath/greeting/opener flags
+python scripts/teleprompter_pacer.py path/to/script.md --format md --strict
+```
+
 See also: [`PROSODY_AND_PACING_GUIDE.md`](PROSODY_AND_PACING_GUIDE.md), [`THUMBNAIL_AND_COVER_DESIGN.md`](THUMBNAIL_AND_COVER_DESIGN.md), and [`QA_CHECKLIST.md`](QA_CHECKLIST.md).

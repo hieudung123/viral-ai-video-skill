@@ -97,6 +97,7 @@ def run_doctor(*, strict: bool = False) -> dict[str, Any]:
     )
 
     # 5. Every scripts/*.py CLI --help exit 0 (excluding test_cli.py & doctor.py itself)
+    expected_cli_count = 31
     cli_scripts = sorted(
         p for p in SCRIPTS_DIR.glob("*.py")
         if p.name not in {"test_cli.py", "doctor.py", "__init__.py"}
@@ -112,16 +113,21 @@ def run_doctor(*, strict: bool = False) -> dict[str, Any]:
         )
         if proc.returncode != 0:
             failed_clis.append(f"{sp.name} (exit={proc.returncode})")
+    count_ok = len(cli_scripts) == expected_cli_count
+    suite_ok = not failed_clis and count_ok
+    if failed_clis:
+        detail = f"Failed CLI --help: {', '.join(failed_clis)}"
+    elif not count_ok:
+        detail = f"Expected {expected_cli_count} CLI scripts, found {len(cli_scripts)}."
+    else:
+        detail = f"{len(cli_scripts)}/{expected_cli_count} CLI scripts returned exit 0 on --help."
     checks.append(
         {
             "name": "cli_help_suite",
-            "status": "PASS" if not failed_clis else "FAIL",
+            "status": "PASS" if suite_ok else "FAIL",
             "checked_count": len(cli_scripts),
-            "detail": (
-                f"{len(cli_scripts)}/{len(cli_scripts)} CLI scripts returned exit 0 on --help."
-                if not failed_clis
-                else f"Failed CLI --help: {', '.join(failed_clis)}"
-            ),
+            "expected_count": expected_cli_count,
+            "detail": detail,
         }
     )
 

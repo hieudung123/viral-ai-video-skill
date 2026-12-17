@@ -99,3 +99,23 @@ All primitives adapt automatically to `9:16` (`1080x1920`, clearing right-rail `
   ]}
 />
 ```
+
+### 6. `PricingSavingsReceipt` (`SAVINGS_RECEIPT`)
+```tsx
+<PricingSavingsReceipt
+  kicker="FREE STACK AUDIT"
+  title="Replace 4 Paid Monthly Tools"
+  subtitle="Same daily output · Zero recurring card charges"
+  items={[
+    { name: 'Tool A · Writing Assistant', category: 'DOCS', monthlyPrice: 20 },
+    { name: 'Tool B · Meeting Notes', category: 'AUDIO', monthlyPrice: 15 },
+    { name: 'Tool C · Research Search', category: 'WEB', monthlyPrice: 20 },
+    { name: 'Tool D · Slide Builder', category: 'DECKS', monthlyPrice: 15 },
+  ]}
+  freeStackTitle="Free Stack"
+  freeStackSubtitle="Free Alternative · 1 browser tab"
+  freePriceLabel="$0/mo"
+  savingsBadge="Save $840/yr"
+  theme="light"
+/>
+```

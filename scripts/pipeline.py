@@ -2,7 +2,7 @@
 """
 Unified Master Subcommand Dispatcher (`pipeline.py`) for Viral AI Video Skill.
 
-Single zero-dependency entry point for all 30 CLI tools in `scripts/`:
+Single zero-dependency entry point for all 31 CLI tools in `scripts/`:
   python scripts/pipeline.py --list
   python scripts/pipeline.py <command> [args...]
 
@@ -59,6 +59,7 @@ COMMANDS: dict[str, tuple[str, str, str]] = {
     # Audio, Pacing & Capture
     "prosody": ("Audio, Pacing & Capture", "prosody_check.py", "Audit dead air (>600ms), WPM, LUFS/peak, BGM ducking & Long cadence"),
     "cuts": ("Audio, Pacing & Capture", "cut_planner.py", "Plan dead-air trims, >=2 hook cuts & sustained Long bimodal cadence"),
+    "prompter": ("Audio, Pacing & Capture", "teleprompter_pacer.py", "Generate Studio Teleprompter & Breath-Cue Sheet (md/json/html)"),
     "normalize": ("Audio, Pacing & Capture", "normalize_audio.py", "Measure & two-pass EBU R128 normalize audio to -14.0 LUFS / -1.0 dBTP"),
     "screen-audit": ("Audio, Pacing & Capture", "screen_demo_audit.py", "Audit raw screen recordings via ffprobe (1080p, FPS, orientation) + checklist"),
 }

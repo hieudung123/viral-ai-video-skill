@@ -5,16 +5,17 @@ import {
   ChapterTitleSlate,
   EndScreenBingeCard,
   LiveBrowserFrame,
+  PricingSavingsReceipt,
   ProgressBar,
   SplitComparisonTable,
 } from '../components';
 import { EDITORIAL_COLORS } from '../core';
 
 /**
- * Self-contained 11-second (330f @ 30fps, 1920x1080) Remotion Studio Long-Form Showcase Reel
+ * Self-contained 13-second (390f @ 30fps, 1920x1080) Remotion Studio Long-Form Showcase Reel
  * demonstrating our flagship 16:9 editorial primitives (ChapterTitleSlate, LiveBrowserFrame,
- * BentoStatGrid, SplitComparisonTable, EndScreenBingeCard) with ZERO burned-in captions (LF01)
- * and zero external media dependencies.
+ * BentoStatGrid, SplitComparisonTable, PricingSavingsReceipt, EndScreenBingeCard) with ZERO
+ * burned-in captions (LF01) and zero external media dependencies.
  */
 export const ShowcaseReel16x9: React.FC = () => {
   return (
@@ -43,8 +44,13 @@ export const ShowcaseReel16x9: React.FC = () => {
         <SplitComparisonTable />
       </Sequence>
 
-      {/* Scene 5 (270..329): 16:9 Native YouTube End-Screen Binge Card */}
+      {/* Scene 5 (270..329): 16:9 Pricing Savings Receipt (Dark Editorial Mode) */}
       <Sequence from={270} durationInFrames={60}>
+        <PricingSavingsReceipt theme="dark" />
+      </Sequence>
+
+      {/* Scene 6 (330..389): 16:9 Native YouTube End-Screen Binge Card */}
+      <Sequence from={330} durationInFrames={60}>
         <EndScreenBingeCard />
       </Sequence>
 

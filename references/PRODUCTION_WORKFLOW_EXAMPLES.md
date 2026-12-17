@@ -45,11 +45,12 @@ python scripts/idea_to_script.py `
   --overwrite
 ```
 
-### Step 3 — Run the 4-Gate Viral Pre-Flight Audit (`--strict`)
-Confirm all 4 hard gates (`V01` calm BGM `<= 0.30`, `V02` no generic follow/subscribe outro, `V03` immediate visual proof + `>= 2` cuts in `0–5 s`, `V04` `>= 24%` proof share & zero promo dumps) pass with `0` warnings:
+### Step 3 — Run the 4-Gate Viral Pre-Flight Audit (`--strict`) & Export Teleprompter Cue Sheet
+Confirm all 4 hard gates (`V01` calm BGM `<= 0.30`, `V02` no generic follow/subscribe outro, `V03` immediate visual proof + `>= 2` cuts in `0–5 s`, `V04` `>= 24%` proof share & zero promo dumps) pass with `0` warnings, then compile a breath-paced Studio Teleprompter Sheet (`0:00.0` `<= 200 ms` launch, `[PAUSE 350ms]` / `[BREATHE]`, `<= 22w` breath runs, `[CUT]` / `[ZOOM 115%]`):
 
 ```powershell
 python scripts/preflight_audit.py work/short_meeting_app/script.md --strict
+python scripts/pipeline.py prompter work/short_meeting_app/script.md --wpm 205 --format html --out work/short_meeting_app/prompter.html
 ```
 Expected result: `SCORE: 100/100`, `PASS` (`exit 0`).
 
@@ -121,11 +122,12 @@ python scripts/scaffold_script.py `
   --overwrite
 ```
 
-### Step 3 — Run 4-Gate Pre-Flight Audit (`--strict`)
-Verify `V01` (`pure-dry-voice`), `V02` (`none` CTA + description artifact), `V03` (`0–10 s` concrete proof), `V04` (`43%–73%` screen-demo share), `captions: none`, and Suite 4b cadence targets:
+### Step 3 — Run 4-Gate Pre-Flight Audit (`--strict`) & Studio Teleprompter Sheet
+Verify `V01` (`pure-dry-voice`), `V02` (`none` CTA + description artifact), `V03` (`0–10 s` concrete proof), `V04` (`43%–73%` screen-demo share), `captions: none`, and Suite 4b cadence targets, then generate the beat-calibrated teleprompter cue sheet before recording:
 
 ```powershell
 python scripts/preflight_audit.py work/long_weekly_system/script.md --strict
+python scripts/pipeline.py prompter work/long_weekly_system/script.md --wpm 195 --format md --out work/long_weekly_system/prompter.md
 ```
 
 ### Step 4 — Audit Long-Form Voice Prosody & Bimodal Pacing (`--format long`)

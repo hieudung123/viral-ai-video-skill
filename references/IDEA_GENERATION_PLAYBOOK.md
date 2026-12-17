@@ -67,7 +67,7 @@ Translate technical terms before they ever enter a title or hook (`idea_scorer.p
 | `RAG` / `vector db` / `embeddings` | *"AI that searches your own notes and PDFs"* |
 | `MCP` / `API key` / `webhook` | *"Connects your calendar and email automatically"* |
 | `Fine-tuning` / `LoRA` / `quantization` | *"Teaches AI your personal writing style"* |
-| `Prompt engineering` / `JSON schema` | *"A 3-line instruction template you can copy"* |
+| `Prompt-chaining` / `JSON schema` | *"A 3-line instruction template you can copy"* |
 | `Local LLM` / `VRAM` / `GGUF` | *"Runs privately on your laptop with Wi-Fi off"* |
 
 ---

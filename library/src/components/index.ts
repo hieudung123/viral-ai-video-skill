@@ -28,4 +28,5 @@ export * from './AudioWaveformPill';
 export * from './SourceCitationBadge';
 export * from './BentoStatGrid';
 export * from './ResourceDropCard';
+export * from './PricingSavingsReceipt';
 export * from './PlatformSafeZoneOverlay';

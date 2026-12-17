@@ -1399,6 +1399,8 @@ class TestDoctor(unittest.TestCase):
         by_name = {c["name"]: c for c in data["checks"]}
         self.assertEqual(by_name["python_version"]["status"], "PASS")
         self.assertEqual(by_name["cli_help_suite"]["status"], "PASS")
+        self.assertEqual(by_name["cli_help_suite"]["checked_count"], 31)
+        self.assertEqual(by_name["cli_help_suite"]["expected_count"], 31)
         self.assertEqual(by_name["full_check_smoke"]["status"], "PASS")
 
 
@@ -1689,12 +1691,12 @@ class TestScreenDemoAudit(unittest.TestCase):
 
 
 class TestPipelineCli(unittest.TestCase):
-    def test_pipeline_list_returns_all_30_commands(self) -> None:
+    def test_pipeline_list_returns_all_31_commands(self) -> None:
         res = run_cli("pipeline.py", ["--list", "--json"])
         self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
         data = json.loads(res.stdout)
-        self.assertEqual(data["command_count"], 30)
-        for key in ("doctor", "full-check", "anti-slop", "yt-meta", "cta", "crosspost", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
+        self.assertEqual(data["command_count"], 31)
+        for key in ("doctor", "full-check", "anti-slop", "yt-meta", "cta", "crosspost", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit", "prompter"):
             self.assertIn(key, data["commands"])
 
     def test_pipeline_dispatches_subcommand_and_rejects_unknown(self) -> None:
@@ -2089,6 +2091,139 @@ class TestCrosspostPack(unittest.TestCase):
     def test_crosspost_missing_inputs_exits_2(self) -> None:
         res = run_cli("crosspost_pack.py", [])
         self.assertEqual(res.returncode, 2)
+
+
+class TestTeleprompterPacer(unittest.TestCase):
+    def test_prompter_bundled_short_script_json_and_beat_wpm(self) -> None:
+        ex = EXAMPLES_DIR / "short_tool_replace.md"
+        res = run_cli("pipeline.py", ["prompter", str(ex), "--wpm", "205", "--format", "json"])
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["input_mode"], "directives")
+        self.assertTrue(data["opening_launch"]["pass"])
+        self.assertTrue(data["opening_launch"]["zero_greeting_pass"])
+        self.assertEqual(data["opening_launch"]["start_ts"], "0:00.0")
+        self.assertEqual(data["breath_check"]["flag_count"], 0)
+        self.assertGreater(data["beat_wpm_targets"]["HOOK"]["target_wpm"], data["beat_wpm_targets"]["BODY"]["target_wpm"])
+        self.assertGreater(data["estimated_runtime_s"], 10.0)
+        all_annotated = " ".join(c["annotated_text"] for c in data["cues"])
+        all_visual = " ".join(c["visual_cue"] for c in data["cues"])
+        self.assertIn("[PAUSE 350ms]", all_annotated)
+        self.assertIn("[BREATHE]", all_annotated)
+        self.assertIn("[CUT", all_visual)
+        self.assertIn("[ZOOM 115%]", all_visual)
+
+    def test_prompter_raw_prose_markdown_and_you_vs_i_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            raw_md = Path(tmpdir) / "raw_draft.md"
+            raw_md.write_text(
+                "You spend two hours every Friday sorting your messy meeting receipts by hand.\n\n"
+                "Drop those files into one free browser tab and watch your clean summary table appear in eighteen seconds.\n\n"
+                "Check your total column once and save your whole afternoon.",
+                encoding="utf-8",
+            )
+            out_md = Path(tmpdir) / "prompter.md"
+            res = run_cli("teleprompter_pacer.py", [str(raw_md), "--wpm", "205", "--format", "md", "--out", str(out_md)])
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("# Studio Teleprompter & Breath-Cue Sheet", txt)
+            self.assertIn("## Beat WPM Calibration", txt)
+            self.assertIn("`0:00.0`", txt)
+            self.assertIn("[PAUSE 350ms]", txt)
+            self.assertIn("[BREATHE]", txt)
+            self.assertIn("You vs I Opener Ratio", txt)
+            self.assertIn("(`PASS`)", txt)
+
+    def test_prompter_flags_opening_greeting_i_heavy_and_long_breath_run(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bad_md = Path(tmpdir) / "bad_pacing.md"
+            bad_md.write_text(
+                """---
+title: Bad Teleprompter Draft
+preset: tool-replace
+---
+## [HOOK]
+### [FACE | id=S01]
+Hey guys welcome back! I built my own workflow and I want to show my favorite setup.
+
+## [BODY]
+### [SCREEN | id=S02]
+This single uninterrupted sentence keeps running on and on for twenty eight continuous spoken words without giving the speaker any natural clause boundary or pause to breathe cleanly.
+""",
+                encoding="utf-8",
+            )
+            res = run_cli("teleprompter_pacer.py", [str(bad_md), "--strict", "--json"])
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertFalse(data["pass"])
+            self.assertFalse(data["opening_launch"]["zero_greeting_pass"])
+            self.assertFalse(data["opener_you_vs_i"]["pass"])
+            self.assertEqual(data["breath_check"]["flag_count"], 1)
+            self.assertGreater(data["breath_check"]["longest_run_words"], 22)
+            codes = {f["code"] for f in data["flags"]}
+            self.assertIn("OPENING_GREETING_DETECTED", codes)
+            self.assertIn("OPENER_I_HEAVY", codes)
+            self.assertIn("LONG_BREATH_RUN", codes)
+            self.assertIn("[! BREATH RUN", data["cues"][1]["annotated_text"])
+
+    def test_prompter_html_output_self_contained_and_escaped(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            xss_md = Path(tmpdir) / "html_test.md"
+            xss_md.write_text(
+                """---
+title: Clean <script>alert(1)</script> Workflow
+preset: workflow-walkthrough
+---
+## [HOOK]
+### [SPLIT | id=S01]
+Your messy inbox clears in ten seconds with this free tab.
+
+## [PAYOFF]
+### [PROOF_CARD | id=S02 | sfx=pop]
+You save four hours every single week without paid apps.
+""",
+                encoding="utf-8",
+            )
+            out_html = Path(tmpdir) / "prompter.html"
+            res = run_cli("pipeline.py", ["prompter", str(xss_md), "--format", "html", "--out", str(out_html)])
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            doc = out_html.read_text(encoding="utf-8")
+            self.assertIn("<!DOCTYPE html>", doc)
+            self.assertIn("Play Scroll", doc)
+            self.assertIn("Mirror", doc)
+            self.assertIn("badge-pause", doc)
+            self.assertIn("badge-zoom", doc)
+            self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", doc)
+            self.assertNotIn("<script>alert(1)</script>", doc)
+            self.assertNotIn("https://", doc)
+
+    def test_prompter_opening_delay_risk_flagged_under_strict(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            delay_md = Path(tmpdir) / "delay.md"
+            delay_md.write_text(
+                """---
+title: Delayed Launch
+preset: tool-replace
+---
+## [HOOK]
+### [FACE | id=S01 | delay_ms=450]
+Your calendar sorts itself in ten seconds.
+""",
+                encoding="utf-8",
+            )
+            res = run_cli("teleprompter_pacer.py", [str(delay_md), "--strict", "--json"])
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertFalse(data["opening_launch"]["estimated_ttfw_ok"])
+            codes = {f["code"] for f in data["flags"]}
+            self.assertIn("OPENING_LAUNCH_DELAY_RISK", codes)
+
+    def test_prompter_missing_file_and_invalid_wpm_exit_2(self) -> None:
+        res_missing = run_cli("teleprompter_pacer.py", ["nonexistent_script_123.md"])
+        self.assertEqual(res_missing.returncode, 2)
+        ex = EXAMPLES_DIR / "short_tool_replace.md"
+        res_wpm = run_cli("teleprompter_pacer.py", [str(ex), "--wpm", "0"])
+        self.assertEqual(res_wpm.returncode, 2)
 
 
 if __name__ == "__main__":

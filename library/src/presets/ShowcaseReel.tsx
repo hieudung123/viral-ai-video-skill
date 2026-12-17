@@ -7,16 +7,17 @@ import {
   KeyboardShortcutBadge,
   LiveBrowserFrame,
   NotificationToastStack,
+  PricingSavingsReceipt,
   ProgressBar,
   SourceCitationBadge,
 } from '../components';
 import { EDITORIAL_COLORS } from '../core';
 
 /**
- * Self-contained 15-second (450f @ 30fps, 1080x1920) Remotion Studio 9:16 Showcase Reel
- * demonstrating our 7 flagship 9.9/10 vertical editorial primitives (ChecklistReceiptCard,
+ * Self-contained 17-second (510f @ 30fps, 1080x1920) Remotion Studio 9:16 Showcase Reel
+ * demonstrating our 8 flagship 9.9/10 vertical editorial primitives (ChecklistReceiptCard,
  * NotificationToastStack, KeyboardShortcutBadge, LiveBrowserFrame, AudioWaveformPill,
- * SourceCitationBadge, BentoStatGrid) with zero external media dependencies.
+ * SourceCitationBadge, BentoStatGrid, PricingSavingsReceipt) with zero external media dependencies.
  */
 export const ShowcaseReel: React.FC = () => {
   return (
@@ -54,6 +55,11 @@ export const ShowcaseReel: React.FC = () => {
       {/* Scene 7 (390..449): 2x2 Bento Stat Grid */}
       <Sequence from={390} durationInFrames={60}>
         <BentoStatGrid />
+      </Sequence>
+
+      {/* Scene 8 (450..509): Pricing Savings Receipt (Free Stack Comparison) */}
+      <Sequence from={450} durationInFrames={60}>
+        <PricingSavingsReceipt />
       </Sequence>
 
       <ProgressBar color={EDITORIAL_COLORS.accentBlue} />

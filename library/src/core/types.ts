@@ -33,6 +33,7 @@ export type ShotType =
   | 'SOURCE_CITATION'
   | 'BENTO_GRID'
   | 'RESOURCE_DROP'
+  | 'SAVINGS_RECEIPT'
   | 'PLATFORM_SAFE_ZONE'
   | 'END_LOOP'
   | 'END_CREDITS';

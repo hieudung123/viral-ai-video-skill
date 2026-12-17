@@ -2,6 +2,12 @@
 
 All notable changes to **Viral AI Video Skill** are documented in this file.
 
+## [2.3.0] — Kaizen Upgrade (31-CLI Master Pipeline + Studio Teleprompter & Breath-Cue Pacing)
+
+### Added — 31st CLI & Studio Teleprompter (`scripts/`)
+- `teleprompter_pacer.py` (`pipeline.py prompter`, **31st CLI**): Compiles any `script.md` (YAML frontmatter + beats or raw prose) into a **Studio Teleprompter & Breath-Cue Sheet** (`--format md|json|html`, `--wpm 205`, `--out`), enforcing `0:00.0` `<= 200 ms` launch & zero-greeting checks, `[PAUSE 350ms]` / `[BREATHE]` boundary cues, `> 22 words` breath-run flags, beat-calibrated WPM shifts (`Hook`, `Setup`, `Body`, `Payoff`, `CTA`), `[CUT]` / `[ZOOM 115%]` camera cues, cumulative runtime estimates, and `You vs I` opener ratio checks, plus a self-contained dark-mode mirrorable HTML prompter view.
+- Updated `scripts/doctor.py` (`cli_help_suite` expects and verifies all **31/31** CLI scripts) and expanded `scripts/test_cli.py` to **81 automated tests** (`81/81 OK`).
+
 ## [2.2.0] — Final Production Release (30-CLI Master Pipeline + Retention-Safe CTAs + Tri-Platform Cross-Posting)
 
 ### Added — References & Playbooks (`references/`, 25 Total)

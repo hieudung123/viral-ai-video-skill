@@ -66,6 +66,7 @@ viral-ai-video-skill/
 │   ├── preflight_audit.py            # 4-Gate Viral Filter + dry-voice & sustained-cadence auditor
 │   ├── prosody_check.py              # Standalone voice.wav / face.mp4 prosody & cadence auditor
 │   ├── cut_planner.py                # Jump-cut trim & sustained Long-Form cadence planner
+│   ├── teleprompter_pacer.py         # Studio Teleprompter & Breath-Cue Sheet generator (md/json/html, <=22w runs)
 │   ├── batch_audit.py                # Batch auditor for directories of script.md files or ideas JSON banks
 │   ├── safe_zone_check.py            # Audits Remotion timeline.json against Shorts, Reels & TikTok UI safe zones
 │   ├── packaging_scorer.py           # CCN + Confirm-the-Click Title/Hook A/B packaging scorer
@@ -88,7 +89,7 @@ viral-ai-video-skill/
 │   ├── comment_miner.py              # Mines exported .txt/.csv/.json comments into next-video seeds & Wave 9 pinned loops
 │   ├── screen_demo_audit.py          # Audits raw screen recordings via ffprobe (1080p, FPS, orientation) + 6-point checklist
 │   ├── doctor.py                     # 1-command cold-start health checker (Python, ffmpeg, Node/npm, CLIs & smoke check)
-│   ├── pipeline.py                   # Master subcommand dispatcher for all 30 CLI tools (`python scripts/pipeline.py --list`)
+│   ├── pipeline.py                   # Master subcommand dispatcher for all 31 CLI tools (`python scripts/pipeline.py --list`)
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -243,6 +244,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`) + Storytelling Craft Gates (`S01` FKGL, `S02` But/Therefore, `S03` 3-Layer Hook) + Long bimodal cadence | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
 | `python scripts/prosody_check.py <media>` | Measures dead air (`> 600ms`), ASR, breath/beat pauses, WPM, LUFS/peak, BGM mix/ducking & optional `--timing` Long cadence | `--bgm <file>`, `--timing <json>`, `--format {short,long}`, `--whisper`, `--strict`, `--json` | `0` pass / `1` issue fail / `2` error |
 | `python scripts/cut_planner.py` | Generates dead-air trim & punch-in plan; enforces `>= 2` hook cuts & Long bimodal cadence (`>= 1.40/10s`, `>= 1.67` intro, `>= 1.13` body) | `--timing <json>` / `--srt <file>`, `--format {short,long}`, `--strict`, `--json`, `--out` | `0` pass / `1` warning / `2` error |
+| `python scripts/teleprompter_pacer.py <script.md>` | Generates a Studio Teleprompter & Breath-Cue Sheet (`0:00.0` launch guard, `[PAUSE 350ms]`/`[BREATHE]`, `<=22w` runs, beat WPM shifts, `[CUT]`/`[ZOOM 115%]`, `You vs I` opener check) | `--format {md,json,html}`, `--wpm`, `--max-breath-words`, `--out`, `--strict`, `--json` | `0` ok / `1` strict flag / `2` error |
 | `python scripts/batch_audit.py` | Batch-audits a directory of `*.md` scripts OR an ideas JSON bank, ranking by score & Suite 5 multiplier | `--scripts-dir <dir>` / `--ideas-json <file>`, `--min-score`, `--strict`, `--json`, `--out` | `0` all pass / `1` fail / `2` error |
 | `python scripts/safe_zone_check.py <timeline.json>` | Audits Remotion `timeline.json` captions, overlays & card bounds against Shorts, Reels, and TikTok UI exclusion zones | `--platform {all,shorts,reels,tiktok}`, `--strict`, `--json` | `0` pass / `1` violation / `2` error |
 | `python scripts/packaging_scorer.py` | Scores & A/B ranks Title + Hook (+ Overlay) variants on CCN fit, Confirm-the-Click alignment & Suite 6 craft | `--title`, `--hook`, `--overlay`, `--variant`, `--compare <json>`, `--min-score`, `--strict`, `--json` | `0` pass / `1` fail / `2` error |
@@ -265,7 +267,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/comment_miner.py` | Mines exported `.txt`/`.csv`/`.json` comments for Repeated Questions, Beginner Gaps & Tool Debates + Wave 9 Pinned Loops A–D | `--in <file>`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/screen_demo_audit.py` | Audits raw screen recordings via `ffprobe` (`>= 1080p`, orientation, `>= 30 fps`, bitrate) + 6-Point Mobile Readability Checklist | `--in <video>`, `--format {short,long}`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/doctor.py` | Cold-start environment & repo health checker (Python, `ffmpeg`, Node/npm, `library/node_modules`, all CLI `--help` & `full_check` smoke test) | `--strict`, `--json` | `0` healthy / `1` issues |
-| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 30 CLI tools (`doctor`, `full-check`, `anti-slop`, `yt-meta`, `cta`, `crosspost`, `graph-coach`, `export-csv`, `pack`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
+| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 31 CLI tools (`doctor`, `full-check`, `prompter`, `anti-slop`, `yt-meta`, `cta`, `crosspost`, `graph-coach`, `export-csv`, `pack`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
