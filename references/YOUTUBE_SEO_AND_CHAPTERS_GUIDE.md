@@ -1,7 +1,7 @@
 # YouTube SEO, Descriptions & Timestamped Chapters Guide
 
 > **Purpose:** Turn every finished tutorial or workflow script into a search-discoverable, Google Key Moments-eligible YouTube upload package—covering the **Above-the-Fold 2-Line Rule**, the **4 Strict Chapter Rules**, the **4-Block Description Layout**, **3-Hashtag Discipline**, and **Comment-Seeding Pinned Comments**.
-> **Evidence Base:** Grounded in `N=325` Long-Form `16:9` technical tutorials and `N=425` Short-Form `9:16` vertical videos, plus platform chapter-parsing specifications. External platform heuristics are explicitly marked `[guess]`.
+> **Evidence Base:** Grounded in `N=325` verified videos (`236` Shorts + `89` Long-Form across `53` creators), plus platform chapter-parsing specifications. External platform heuristics are explicitly marked `[guess]`.
 > **Automated Generator:** Run `python scripts/pipeline.py yt-meta <script.md> [--timing timeline.json]` to auto-generate a ready-to-paste YouTube Studio package from any script.
 
 ---

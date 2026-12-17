@@ -1,61 +1,59 @@
 import React from 'react';
 import { AbsoluteFill, Sequence } from 'remotion';
 import {
-  BeforeAfterWipe,
-  CalloutArrow,
+  AudioWaveformPill,
+  BentoStatGrid,
   ChecklistReceiptCard,
   KeyboardShortcutBadge,
+  LiveBrowserFrame,
   NotificationToastStack,
-  NumberCounterCard,
   ProgressBar,
-  PromptCopyCard,
-  SplitComparisonTable,
-  StepProgressRail,
+  SourceCitationBadge,
 } from '../components';
 import { EDITORIAL_COLORS } from '../core';
 
 /**
- * Self-contained 12-second (360f @ 30fps, 1080x1920) Remotion Studio Showcase Reel
- * demonstrating our flagship custom editorial motion primitives with zero external media dependencies.
+ * Self-contained 15-second (450f @ 30fps, 1080x1920) Remotion Studio 9:16 Showcase Reel
+ * demonstrating our 7 flagship 9.9/10 vertical editorial primitives (ChecklistReceiptCard,
+ * NotificationToastStack, KeyboardShortcutBadge, LiveBrowserFrame, AudioWaveformPill,
+ * SourceCitationBadge, BentoStatGrid) with zero external media dependencies.
  */
 export const ShowcaseReel: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL_COLORS.bgPaper }}>
+      {/* Scene 1 (0..59): Checklist Receipt Card */}
       <Sequence from={0} durationInFrames={60}>
-        <BeforeAfterWipe />
-        <CalloutArrow
-          targetX={690}
-          targetY={1038}
-          fromX={270}
-          fromY={1355}
-          label="1-CLICK EXPORT"
-          delayFrames={32}
-        />
-      </Sequence>
-
-      <Sequence from={60} durationInFrames={60}>
-        <NumberCounterCard />
-        <StepProgressRail currentStep={2} totalSteps={6} label="PROOF" />
-      </Sequence>
-
-      <Sequence from={120} durationInFrames={60}>
-        <PromptCopyCard />
-      </Sequence>
-
-      <Sequence from={180} durationInFrames={60}>
-        <SplitComparisonTable />
-      </Sequence>
-
-      <Sequence from={240} durationInFrames={60}>
         <ChecklistReceiptCard />
       </Sequence>
 
-      <Sequence from={300} durationInFrames={60}>
+      {/* Scene 2 (60..119): Notification Toast Stack */}
+      <Sequence from={60} durationInFrames={60}>
         <NotificationToastStack />
       </Sequence>
 
-      <Sequence from={360} durationInFrames={60}>
+      {/* Scene 3 (120..179): Tactile Keyboard Shortcut Badge */}
+      <Sequence from={120} durationInFrames={60}>
         <KeyboardShortcutBadge />
+      </Sequence>
+
+      {/* Scene 4 (180..269): Live Browser Frame (URL typing + 1.5x zoom + click ripple + brief) */}
+      <Sequence from={180} durationInFrames={90}>
+        <LiveBrowserFrame />
+      </Sequence>
+
+      {/* Scene 5 (270..329): Audio Waveform Pill */}
+      <Sequence from={270} durationInFrames={60}>
+        <AudioWaveformPill />
+      </Sequence>
+
+      {/* Scene 6 (330..389): Source Citation Badge (Anti-Slop Receipt + Caveat) */}
+      <Sequence from={330} durationInFrames={60}>
+        <SourceCitationBadge />
+      </Sequence>
+
+      {/* Scene 7 (390..449): 2x2 Bento Stat Grid */}
+      <Sequence from={390} durationInFrames={60}>
+        <BentoStatGrid />
       </Sequence>
 
       <ProgressBar color={EDITORIAL_COLORS.accentBlue} />

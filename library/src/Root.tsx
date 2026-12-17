@@ -113,7 +113,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ShowcaseReel"
         component={ShowcaseReel}
-        durationInFrames={420}
+        durationInFrames={450}
         fps={30}
         width={1080}
         height={1920}

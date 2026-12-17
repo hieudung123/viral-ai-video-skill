@@ -260,32 +260,37 @@ def build_hashtags(title: str, topic: str, fmt: str) -> list[str]:
     return tags[:3]
 
 
+def _clean_full_title(text: str) -> str:
+    cleaned = re.sub(r"[`*_#\[\]<>]", "", text or "").strip()
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    return cleaned.strip(" .,:;-—")
+
+
 def build_above_the_fold(title: str, topic: str, shots: list[dict[str, Any]]) -> list[str]:
-    clean_title = _clean_phrase(title or topic or "AI Workflow Tutorial", max_words=12)
-    clean_topic = _clean_phrase(topic or clean_title, max_words=8)
+    full_title = _clean_full_title(title or topic or "AI Workflow Tutorial")
+    full_topic = _clean_full_title(topic or full_title)
 
-    line1 = f"{clean_title} — step-by-step plain-English workflow you can run today."
-    if len(line1) > 115:
-        line1 = f"{clean_title} — practical step-by-step workflow."
+    line1 = f"{full_title} — step-by-step plain-English workflow you can run today."
+    if len(line1) > 120:
+        line1 = f"{full_title} — practical step-by-step workflow."
 
-    # Pull concrete outcome hint from first or last shot if short & punchy
-    outcome_hint = f"Save hours on {clean_topic.lower()} with repeatable setup, live proof, and zero fluff."
+    # Quote complete untrimmed title cleanly (never slicing mid-title)
+    outcome_hint = f'Walk away with a repeatable "{full_title}" workflow, verified output, and zero fluff.'
     if shots:
         last_narr = _clean_phrase(str(shots[-1].get("narration") or ""), max_words=12)
         if len(last_narr) >= 24 and "thanks for watching" not in last_narr.lower():
-            candidate = f"Walk away with a repeatable {clean_topic.lower()} system and verified output."
-            outcome_hint = candidate
-    if len(outcome_hint) > 110:
-        outcome_hint = "Walk away with a repeatable workflow, verified output, and zero fluff."
+            outcome_hint = f'Save hours with this "{full_title}" system — live proof, repeatable setup, and zero fluff.'
+    elif full_topic != full_title:
+        outcome_hint = f'Save hours on {full_topic} with "{full_title}" — live proof and zero fluff.'
 
     return [line1, outcome_hint]
 
 
 def build_pinned_comment(title: str, topic: str) -> str:
-    clean_topic = _clean_phrase(topic or title or "this workflow", max_words=7)
+    full_title = _clean_full_title(title or topic or "this workflow")
     return (
-        f"Free checklist & prompt template for {clean_topic}: [Add resource link here]\n"
-        f"Question for you: Which repetitive step in {clean_topic.lower()} eats the most time in your week? "
+        f'Free checklist & prompt template for "{full_title}": [Add resource link here]\n'
+        f'Question for you: Which repetitive step in "{full_title}" eats the most time in your week? '
         "Drop it below and I will build the top-voted workflow next."
     )
 

@@ -28,7 +28,7 @@ flowchart LR
 viral-ai-video-skill/
 ├── SKILL.md                          # Open Agent Skills entrypoint (Advisor-First workflow)
 ├── README.md                         # Overview, installation, QA demos & CLI reference
-├── CHANGELOG.md                      # Versioned release history (v1.0.0 -> v2.0.0)
+├── CHANGELOG.md                      # Versioned release history (v1.0.0 -> v2.1.0)
 ├── CONTRIBUTING.md                   # Contributor workflow, QA gates & zero-leak policy
 ├── LICENSE                           # MIT License
 ├── references/                       # Progressive-disclosure playbooks (N=325 v10 synced, 53 creators)
