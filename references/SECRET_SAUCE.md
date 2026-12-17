@@ -5,7 +5,7 @@
 >   - **`general_ai` Shorts (`N=210` across `47` creators):** **`123` Viral (`>= 3.0x`)** + **`84` Same-Creator Contrast Baselines (`<= 1.2x`, incl. `73` non-primary baselines)** + `3` Mid (`1.2–3.0x`), spanning **`42` paired creators (`41` non-primary paired creators)**.
 >   - **`general_ai` Long-Form (`N=85` across `28` Long creators; `89` total Longs; `88/89` full-sample bimodal):** Perfectly balanced **`42` Viral (`>= 3.0x`)** + **`43` Same-Creator Contrast Baselines (`<= 1.2x`)**, spanning **`27` paired General-AI Long creators**.
 >   - Developer-specialized videos (`20` Shorts + `4` Longs = `24` total) are cleanly separated from General-AI laws.
-> - **Paid-Amplification Outlier Hygiene & Epistemic Rigor:** Paid-amplification outliers (`#ad` / partner boosts) are excluded from **Suite 5 Organic Topic Multipliers (`n=293` organic, `0` remaining small-sample caveats!)** and neutralized across Suites 1–4b via **medians**, **rank-biserial `r`**, and **binary prevalence rates**. Every causal inference or beginner calibration is tagged `[guess]`.
+> - **Paid-Amplification Outlier Hygiene & Epistemic Rigor:** Paid-amplification outliers (`#ad` / partner boosts) are excluded from **Suite 5 Organic Topic Multipliers (`n=293` organic across `50`-creator corpus: `human_story_contrarian` `n=31`; only flop-trap `promo_event` `n=6`)** and neutralized across Suites 1–4b via **medians**, **rank-biserial `r`**, and **binary prevalence rates**. Every causal inference or beginner calibration is tagged `[guess]`.
 
 ---
 
@@ -15,9 +15,9 @@ Enforced deterministically by `scripts/preflight_audit.py` before any script is 
 
 | Gate | Rule | Verified `N=319` Cross-Creator Evidence (`50` Creators) | Implementation Target |
 |---|---|---|---|
-| **`V01`** | **Pure Dry Voice (`bgm_volume: 0` / `bgm: none`) OR Calm Ducked BGM (`<= -28 dBFS`)** | **`65.0%` (`80/123`)** of viral GA Shorts and **`77.6%` (`66/85`)** of GA Longs run **pure dry voice (`0` BGM)**! When BGM is used on Shorts, ducking lifts **`+0.25 dB`** (`+0.69` vs `+0.44 dB`, `r=+0.129`). Long-Form BGM uses Two-Zone drop (`19/85 = 22.4%`; **`0/89` loud body BGM**). | `bgm: none` / `bgm_volume: 0` (pure dry voice PASS) OR `bgm_volume <= 0.30` (target `<= 0.28` / `<= -28 dBFS`) with `>= +10.0 dB` vocal-over-BGM delta. |
+| **`V01`** | **Pure Dry Voice (`bgm_volume: 0` / `bgm: none`) OR Calm Ducked BGM (`<= -28 dBFS`)** | **`65.9%` (`81/123` `meta.has_bgm=false`; `94/123 = 76.4%` acoustic `bgm_lufs=None`)** of viral GA Shorts and **`77.6%` (`66/85`)** of GA Longs run **pure dry voice (`0` BGM)**! When BGM is used on Shorts, ducking lifts **`+0.25 dB`** (`+0.69` vs `+0.44 dB`, `r=+0.129`). Long-Form BGM uses Two-Zone drop (`19/85 = 22.4%`; **`0/89` loud body BGM**). | `bgm: none` / `bgm_volume: 0` (pure dry voice PASS) OR `bgm_volume <= 0.30` (target `<= 0.28` / `<= -28 dBFS`) with `>= +10.0 dB` vocal-over-BGM delta. |
 | **`V02`** | **Avoid Generic Follow/Subscribe Outro** | `cta_mode` must match viewer intent cleanly: `none` / soft-loop (`56.9%` of Shorts), `pinned-comment` / `link-in-bio`, or `comment-keyword` — avoid generic `follow/subscribe` filler. | `cta_mode` MUST be `none`, `pinned-comment`, or `comment-keyword` (audited across frontmatter, shot props, and outro copy). |
-| **`V03`** | **Immediate Voice + Hook Velocity (`0–5 s` `>= 2` Cuts)** | **`121/123` (`98.4%`)** of viral GA Shorts start speaking `<= 500 ms` (med **`130 ms`**). **`>= 2` cuts in `0–5 s`** lifts BOTH Shorts (**`+17.2 pp`**: `39.8%` vs `22.6%`, `r = +0.218`) AND Long-Form (**`+14.8 pp`**: `35.7%` vs `20.9%`, `r = +0.187`). | Open on Frame 0 with visual proof (`SPLIT`, `SCREEN`, `PROOF_CARD`, `PIP_SCREENCAST`) + `>= 2` cuts in `0–5 s` (`>= 1` min for `<26s` / `16:9` opener). |
+| **`V03`** | **Immediate Voice + Hook Velocity (`0–5 s` `>= 2` Cuts)** | **`121/123` (`98.4%`)** of viral GA Shorts start speaking `<= 500 ms` (med **`130 ms`**). **`>= 2` cuts in `0–5 s`** is the **#1 Probabilistic Short Differentiator** (**`+17.2 pp`**: `39.8%` vs `22.6%`, `r = +0.218`, not a universal law) and also lifts Long-Form (**`+14.8 pp`**: `35.7%` vs `20.9%`, `r = +0.187`). | Open on Frame 0 with visual proof (`SPLIT`, `SCREEN`, `PROOF_CARD`, `PIP_SCREENCAST`) + `>= 2` cuts in `0–5 s` (`>= 1` min for `<26s` / `16:9` opener). |
 | **`V04`** | **Editorial Clarity & Primary Proof Receipt (`>= 24%` Runtime)** | Mid-video re-hooks lift Shorts **`+9.6 pp`** (`87.0%` vs `77.4%`), real visual receipts add **`+4.0 pp`** (`52.8%` vs `48.8%`), and zero-buzzword plain-English framing avoids `0.0%` (`0/6`) promo flops. | `>= 1` primary proof shot, `>= 24%` proof/demo runtime (`43%–73%` demo share on `16:9`), `0` promo dumps, and clear `-15` to `-19 LUFS` vocals. |
 
 ---
@@ -25,13 +25,13 @@ Enforced deterministically by `scripts/preflight_audit.py` before any script is 
 ## 2. General-AI Shorts (`9:16`): Suite 1 Invariants (`1330/1460 = 91.10%`, `n=210`)
 
 1. **Immediate Voice Entry (`GA03`: `205/210 = 97.62%`; `121/123 = 98.4%` Viral `<= 500 ms`):** First spoken word lands in `70–200 ms` (viral med `130 ms`), zero greetings.
-2. **Hook & Overall Visual Cadence (`+17.2 pp` Hook Lift; `2.20` vs `1.72 cuts/10s`, `42` Paired Creators):** `39.8%` (`49/123`) viral vs `22.6%` (`19/84`) baseline (`r = +0.218`). Overall viral cadence **`2.20 cuts/10s`** (`4.30 s` avg shot) vs baseline **`1.72 cuts/10s`** (`5.22 s` avg shot, `r = +0.203` / `-0.188`). Avoid both static `0`-cut droning (`<= 0.85/10s`) and hyper-cut `> 8/10s` flash slop.
+2. **Hook & Overall Visual Cadence (#1 Probabilistic Short Differentiator `+17.2 pp`; `2.20` vs `1.72 cuts/10s`, `42` Paired Creators):** `39.8%` (`49/123`) viral vs `22.6%` (`19/84`) baseline (`r = +0.218`). Overall viral cadence **`2.20 cuts/10s`** (`4.30 s` avg shot) vs baseline **`1.72 cuts/10s`** (`5.22 s` avg shot, `r = +0.203` / `-0.188`). Avoid both static `0`-cut droning (`<= 0.85/10s`) and hyper-cut `> 8/10s` flash slop.
 3. **Tight Prosody, Dry-Voice Dominance & Active Ducking:**
    - `160–265 WPM` (`GA04`: `85.7%` overall / `87.8%` viral; `170–195 WPM` beginner clarity `[guess]`; `180–225 WPM` sweet spot).
    - `1080×1920` (`GA01`: `94.8%`), `ASR >= 0.65` (`GA05`: `88.1%`, target `0.75–0.85`), low dead air `> 600 ms <= 2/min` (`GA06`: `85.9%`, target `0/min`), low fillers `<= 4/min` (`GA07`: `97.6%`).
-   - **Dry voice (`80/123 = 65.0%` of viral Shorts!)** OR ducked BGM (`+0.69` vs `+0.44 dB`, `+0.25 dB` lift, `r=+0.129`; `>= +10.0 dB` static separation).
+   - **Dry voice (`81/123 = 65.9%` `meta.has_bgm=false`; `94/123 = 76.4%` acoustic `bgm_lufs=None` of viral Shorts!)** OR ducked BGM (`+0.69` vs `+0.44 dB`, `+0.25 dB` lift, `r=+0.129`; `>= +10.0 dB` static separation).
 4. **Mid-Video Re-Hook (`+9.6 pp`: `87.0%` vs `77.4%`) & Real Visual Receipts (`+4.0 pp`):** `107/123` viral Shorts reset curiosity around `35%–55%` paired with tangible proof cards or live screen captures.
-5. **Burned-In Captions (`GA02`: `185/210 = 88.1%`) & House Styles (`Suite 1c`: `282/630 = 44.76%` optional):** Safe zones `60%–80%` Y full / `44%–51%` Y split seam; BGM (`35.7%`), `50/50` split (`58.1%`), and custom mograph (`40.5%`) are style amplifiers, not prerequisites.
+5. **Burned-In Captions (`GA02`: `185/210 = 88.1%` overall / `84.6%` viral) & House Styles (`Suite 1c`: `282/630 = 44.76%` optional):** Safe zones `60%–80%` Y full / `44%–51%` Y split seam; BGM (`35.7%`), `50/50` split (`58.1%`), and custom mograph (`40.5%`) are style amplifiers, not prerequisites.
 
 ---
 
@@ -59,7 +59,7 @@ Enforced deterministically by `scripts/preflight_audit.py` before any script is 
 
 ---
 
-## 4. Suite 5 — Organic Topic-Cluster Multipliers (`n=293` Organic Across `50` Creators, `0` Paid Ads, `0` Small-Sample Caveats!)
+## 4. Suite 5 — Organic Topic-Cluster Multipliers (`n=293` Organic, `0` Paid Ads, 50-Creator Corpus: `human_story_contrarian` `n=31`; Only Flop-Trap `promo_event` `n=6`)
 
 Excluding `2` paid-amplification outliers, organic topic selection drives a **`5.0×` median multiplier spread**:
 

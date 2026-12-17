@@ -45,9 +45,10 @@ export const TalkingHeadSplit: React.FC<TalkingHeadSplitProps> = ({
   const faceStart = safeVideoStartFrame(meta, face.fileName, shot.startFrame, shot.durationFrames, fps, true);
   const screenStart = safeVideoStartFrame(meta, screen.fileName, 0, shot.durationFrames, fps, true);
 
-  const scale =
-    calmPulloutScale(frame, shot.durationFrames, 1.04, 1.0) *
-    punchInSpringScale(shot.startFrame + frame, fps, meta.punchInMarkers);
+  const punchScale = punchInSpringScale(shot.startFrame + frame, fps, meta.punchInMarkers);
+  const scale = calmPulloutScale(frame, shot.durationFrames, 1.04, 1.0) * punchScale;
+  const fallbackUiScale =
+    calmPulloutScale(frame, shot.durationFrames, 1.02, 1.0) * (1 + (punchScale - 1) * 0.35);
   const enter = snappyPop(frame, fps);
   const op = fastOpacity(frame, 0, 4);
   const topPct = Math.round(splitRatio * 100);
@@ -166,7 +167,8 @@ export const TalkingHeadSplit: React.FC<TalkingHeadSplitProps> = ({
               display: 'flex',
               flexDirection: 'column',
               gap: 18,
-              transform: `scale(${scale})`,
+              transform: `scale(${fallbackUiScale})`,
+              transformOrigin: '46% 50%',
             }}
           >
             <div

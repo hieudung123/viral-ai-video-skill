@@ -38,6 +38,36 @@ def _clean_attr(text: str, max_len: int = 84) -> str:
     return cleaned
 
 
+_DIRECTIVE_TOKEN_RE = re.compile(
+    r"(?i:\b(?:9:16|16:9)\s+(?=(?:PIP_SCREENCAST|RADIAL_ROADMAP|CONTRARIAN_SPLIT|HIGHLIGHT_SWEEP|PROOF_CARD|CONCEPT_DIAGRAM|SOCIAL_RECEIPT|FLOATING_PROOF|END_CREDITS|END_LOOP|SPLIT|SCREEN|CAROUSEL|FACE)\b))"
+    r"|(?i:\b(?:PIP_SCREENCAST|RADIAL_ROADMAP|CONTRARIAN_SPLIT|HIGHLIGHT_SWEEP|PROOF_CARD|CONCEPT_DIAGRAM|SOCIAL_RECEIPT|FLOATING_PROOF|END_CREDITS|END_LOOP)\b(?:\s*(?:directive|shot|card|layout|opener|view)\b)?\s*[:\-–—]?\s*(?:\b(?:showing|with|displaying|featuring)\b)?\s*)"
+    r"|(?i:\b(?:SPLIT|SCREEN|CAROUSEL|FACE)\s+directive\s*[:\-–—]?\s*)"
+    r"|\b(?:SPLIT|SCREEN|CAROUSEL|FACE)\b(?i:\s*(?:shot|card|layout|opener|view)?\s*[:\-–—]?\s*(?:\b(?:showing|with|displaying|featuring)\b)?\s*)"
+)
+
+_LEADING_CARD_OR_ZONE_RE = re.compile(
+    r"(?i)^(?:(?:clean\s+)?(?:white|dark|editorial|light)\s+card\s*(?:[:\-–—]|(?:\b(?:showing|with|displaying|featuring)\b))?\s*"
+    r"|(?:frame[-\s]?0|f0)\s*(?:visual\s+proof|proof|directive)?\s*[:\-–—]\s*"
+    r"|(?:top|bottom|left|right)\s+(?:half\s+)?shows?\s*[:\-–—]?\s*)"
+)
+
+
+def _clean_visual_label(text: str, max_len: int = 80) -> str:
+    """Strip internal authoring directives before placing visual labels into viewer-facing props."""
+    cleaned = re.sub(r"\s+", " ", text or "").strip()
+    cleaned = _DIRECTIVE_TOKEN_RE.sub("", cleaned).strip(" ,;:-–—")
+    for _ in range(4):
+        updated = _LEADING_CARD_OR_ZONE_RE.sub("", cleaned).strip(" ,;:-–—")
+        if updated == cleaned:
+            break
+        cleaned = updated
+    if not cleaned:
+        cleaned = "Live browser side-by-side proof"
+    else:
+        cleaned = cleaned[0].upper() + cleaned[1:]
+    return _clean_attr(cleaned, max_len=max_len)
+
+
 def _clean_narration(text: str) -> str:
     cleaned = re.sub(r"\s+", " ", text or "").strip()
     return cleaned
@@ -121,7 +151,7 @@ def compile_idea_to_script(
     cta_mode, cta_narration = _resolve_cta_mode(idea, is_long)
 
     hook_line = _extract_hook(idea, hook_index)
-    proof_desc = _clean_attr(
+    proof_desc = _clean_visual_label(
         str(idea.get("frame_0_visual_proof") or idea.get("proof") or "Live browser side-by-side proof"),
         max_len=80,
     )
@@ -146,20 +176,30 @@ def compile_idea_to_script(
 
     if is_long:
         n1 = hook_line
-        n2 = f"In this calm step-by-step walkthrough, we will build the complete system behind {title.lower()} from scratch."
+        n2 = f"Next, walk through the complete system behind {title} from scratch."
         n3 = "Step one sets up a clean starting workspace so every document, note, and prompt stays organized in one place."
         n4 = "Notice how simple we keep the plain-English instruction: clear goal, exact output format, and one concrete example."
         n5 = rehook_line
         n6 = "Here is the finished live output running end to end so you can copy the exact layout without guesswork."
         n7 = cta_narration
 
-        d1 = _shot_duration(n1, target_wpm, min_s=2.4, max_s=4.5)
-        d2 = _shot_duration(n2, target_wpm, min_s=3.5)
-        d3 = _shot_duration(n3, target_wpm, min_s=4.0)
-        d4 = _shot_duration(n4, target_wpm, min_s=4.5)
-        d5 = _shot_duration(n5, target_wpm, min_s=3.5)
-        d6 = _shot_duration(n6, target_wpm, min_s=4.5)
-        d7 = _shot_duration(n7, target_wpm, min_s=3.8)
+        # Guarantee >= 2 cuts in 0-5s (L01 starts at 0.0, L02 starts at <= 2.3, L03 starts at <= 4.7)
+        d1 = min(2.3, _shot_duration(n1, target_wpm, min_s=2.0, max_s=2.3))
+        d2 = min(2.4, _shot_duration(n2, target_wpm, min_s=2.0, max_s=2.4))
+        d3 = _shot_duration(n3, target_wpm, min_s=4.5, max_s=9.0)
+        d4 = _shot_duration(n4, target_wpm, min_s=5.0, max_s=9.0)
+        d5 = _shot_duration(n5, target_wpm, min_s=4.0, max_s=9.0)
+        d6 = _shot_duration(n6, target_wpm, min_s=5.0, max_s=9.0)
+        d7 = _shot_duration(n7, target_wpm, min_s=4.5, max_s=9.0)
+
+        # Keep overall effective WPM safely <= 215 while staying well within avg_shot_s <= 7.1s
+        long_words = sum(len([w for w in n.split() if w]) for n in (n1, n2, n3, n4, n5, n6, n7))
+        min_total_for_wpm = (long_words / 210.0) * 60.0
+        cur_total = d1 + d2 + d3 + d4 + d5 + d6 + d7
+        if cur_total < min_total_for_wpm:
+            extra = round(min_total_for_wpm - cur_total, 2)
+            d6 = round(min(9.0, d6 + extra * 0.5), 2)
+            d7 = round(min(9.0, d7 + extra * 0.5), 2)
 
         body = f"""
 ## [INTRO]

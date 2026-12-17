@@ -283,7 +283,7 @@ def audit_script(script_path: Path, timing_path: Path | None = None) -> dict[str
         v01_pass = True
         v01_note = (
             "Pure dry voice mode (bgm=none / bgm_volume=0.0) — valid PASS "
-            "(clean dry voice + SFX matches 54.5% [48/88] viral GA Shorts & 74.0% [54/73] GA Longs)"
+            "(clean dry voice + SFX matches 65.9% [81/123] viral GA Shorts [76.4% acoustic] & 77.6% [66/85] GA Longs)"
         )
     else:
         bgm_dbfs_est = round(20.0 * math.log10(max(1e-5, bgm_vol)) - 16.0, 1)  # assumes -16 dBFS normalized bed

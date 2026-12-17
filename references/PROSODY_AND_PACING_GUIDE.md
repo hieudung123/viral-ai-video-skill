@@ -26,7 +26,7 @@
 ## 2. Cut Cadence & `27`-Creator Paired Long-Form Bimodal Pacing
 
 - **Shorts (`9:16` — `123` V vs `84` B across `42` Paired Creators [`41` Non-Primary]):**
-  - **Opening `0–5 s` (`Gate V03`):** **`>= 2` visual cuts** (**`+17.2 pp` lift**: `39.8%` viral vs `22.6%` baseline, `r = +0.218`) — **#1 Short Viral Driver**.
+  - **Opening `0–5 s` (`Gate V03`):** **`>= 2` visual cuts** — **#1 Probabilistic Short Differentiator (`+17.2 pp`, `39.8%` vs `22.6%`, `r = +0.218`)**, not a universal law (`60.2%` of viral Shorts open with `0–1` cuts when Frame-0 utility is immediate).
   - **Overall Cadence:** **`2.2–4.8 cuts/10s`** (viral med **`2.20/10s`** [`4.30 s` avg shot] vs baseline `1.72/10s` [`5.22 s` avg shot], `r = +0.203`). Keep `min_shot_s >= 1.2 s` (`0% < 1s` flash cuts) and avoid static `<= 0.85/10s` droning.
 - **Long-Form (`16:9` — `85` GA Longs across `27` Paired Creators; `88/89` Full-Sample Bimodal):**
   - **Front-Loaded Intro + Brisk Body (`preflight_audit.py` + `cut_planner.py --format long` + `prosody_check.py --format long --timing`):**
@@ -42,6 +42,6 @@
 |---|---|---|---|
 | **Lead Vocals (Integrated)** | **`-16` to `-19 LUFS`** (peak `<= -0.1 dB`; RMS `-22..-18 dBFS`) | **`-15` to `-19 LUFS`** (`>= -20.0 LUFS` floor in `--format long`; avoid `-22.4` to `-27.9 LUFS` under-mastered flops) | `python scripts/prosody_check.py voice.wav --format long` |
 | **Master Output True Peak** | **`<= -1.0 dBTP`** (`<= -0.1 dBFS` hard ceiling, zero clipping) | **`<= -1.0 dBTP`** (`<= -0.1 dBFS` hard ceiling) | `ffmpeg -hide_banner -i out.mp4 -af volumedetect -f null NUL` |
-| **BGM Strategy (`Gate V01`)** | **Pure Dry Voice (`80/123 = 65.0%` of viral GA Shorts!)** OR calm **`-28` to `-38 LUFS`** bed (`bgm_volume: 0.19–0.24`) | **Pure Dry Voice (`66/85 = 77.6%` GA Longs!)** OR **Two-Zone `-9` to `-34 dB` drop (`19/85 = 22.4%`)** (**`0/89` loud body BGM!**) | `python scripts/preflight_audit.py script.md` |
+| **BGM Strategy (`Gate V01`)** | **Pure Dry Voice (`81/123 = 65.9%` `meta.has_bgm=false`; `94/123 = 76.4%` acoustic `bgm_lufs=None`!)** OR calm **`-28` to `-38 LUFS`** bed (`bgm_volume: 0.19–0.24`) | **Pure Dry Voice (`66/85 = 77.6%` GA Longs!)** OR **Two-Zone `-9` to `-34 dB` drop (`19/85 = 22.4%`)** (**`0/89` loud body BGM!**) | `python scripts/preflight_audit.py script.md` |
 | **Mix Separation vs Dynamic Ducking** | **Static mix separation** `vocal_over_bgm_delta_db >= +10.0 dB` (checked by `prosody_check.py --bgm`) AND **dynamic pause-to-speech ducking** `bgm_ducking_delta_db >= +0.7 dB` (`+0.69` viral vs `+0.44 dB` baseline, `r=+0.129`) | **Two-Zone `>= 25 dB` drop** (`-30` to `-34 dB` body drop) OR pure dry voice (automated via `TwoZoneAudioMixer`) | `python scripts/prosody_check.py voice.wav --bgm bgm.wav` |
 | **Tactile SFX Level** | `sfx_volume: 0.32–0.38` (`click`, `pop`, `highlight`, `slide`, `ding`, `tick`, `whoosh`) | Intro / chapter accents only (`0` clutter during Zone 2 walkthroughs) | Audition via `npm run render:preview` |

@@ -2,7 +2,7 @@
 
 An open, portable **Agent Skill + Pre-Flight Audit CLI Suite + Modular 6-Preset Remotion Library** for planning, auditing, and rendering high-retention, general-audience AI videos in both **Vertical Short-Form (`9:16`, `1080×1920`)** and **Horizontal Long-Form (`16:9`, `1920×1080`)**.
 
-Calibrated against an **`N=319` (`v9`)** verified empirical corpus across **`50` distinct creators** (`230` Shorts + `89` Long-Form tutorials; **`295` General-AI** [`210` Shorts across `42` paired creators + `85` Longs across `27` paired creators, `88/89` bimodal] / **`24` Dev-Specialized**; `91.10%` Suite 1 Short invariants [`98.4%` viral TTFW, `65.0%` viral dry voice], `90.66%` Suite 4 Long-Form invariants [`82/89 = 92.1%` caption-free, `66/85 = 77.6%` pure dry GA Longs], `19/27 = 70.4%` paired Long intro velocity [`1.67` vs `1.00/10s`, `1.48×` ratio] & `18/27 = 66.7%` overall cadence, `n=293` organic Suite 5 multipliers with **`free_tool_hack 4.04x (79.4%)`** & **`0` small-sample caveats**, and `100%` [`319/319`] audio prosody telemetry), with zero developer jargon, zero third-party brand leaks, and zero hardcoded paths.
+Calibrated against an **`N=319` (`v9`)** verified empirical corpus across **`50` distinct creators** (`230` Shorts + `89` Long-Form tutorials; **`295` General-AI** [`210` Shorts across `42` paired creators + `85` Longs across `27` paired creators, `88/89` bimodal] / **`24` Dev-Specialized**; `91.10%` Suite 1 Short invariants [`98.4%` viral TTFW, `81/123 = 65.9%` `meta.has_bgm=false` viral dry voice / `94/123 = 76.4%` acoustic `bgm_lufs=None`, `>= 2` hook cuts as #1 probabilistic Short differentiator `+17.2 pp`, `GA02` `88.1%` overall / `84.6%` viral captions], `90.66%` Suite 4 Long-Form invariants [`82/89 = 92.1%` caption-free, `66/85 = 77.6%` pure dry GA Longs], `19/27 = 70.4%` paired Long intro velocity [`1.67` vs `1.00/10s`, `1.48×` ratio] & `18/27 = 66.7%` overall cadence, `n=293` organic Suite 5 multipliers with **`free_tool_hack 4.04x (79.4%)`** across the `50`-creator corpus [`human_story_contrarian` `n=31`; only flop-trap `promo_event` `n=6`], and `100%` [`319/319`] audio prosody telemetry), with zero developer jargon, zero third-party brand leaks, and zero hardcoded paths.
 
 ---
 
@@ -34,9 +34,10 @@ viral-ai-video-skill/
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
 │   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, bimodal Long cadence (1.48x), LUFS & ducking
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
-│   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=293, 0 caveats) & hook engineering
+│   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=293, 50 creators) & hook engineering
 │   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 36 anonymized fill-in-the-blank general-AI hook templates
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
+│   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=319 / 50-creator budgets & CLI)
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
 ├── scripts/                          # Portable Python CLI auditors, compiler, planner & tests
 │   ├── idea_scorer.py                # Topic-cluster, hook, proof & jargon scorer (Suite 5 n=293)
@@ -185,7 +186,7 @@ npm run qa:sheet -- out/short_demo.mp4
 
 | Command | Purpose | Key Flags | Exit Codes |
 |---|---|---|---|
-| `python scripts/idea_scorer.py` | Scores single idea or batch JSON against Suite 5 multipliers (`n=293`, `0` caveats), hook length (`<= 16w`), proof & jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
+| `python scripts/idea_scorer.py` | Scores single idea or batch JSON against Suite 5 multipliers (`n=293`, `50` creators), hook length (`<= 16w`), proof & jargon | `--title`, `--cluster`, `--format`, `--hook`, `--proof`, `--input`, `--min-score`, `--json` | `0` pass / `1` reject / `2` error |
 | `python scripts/idea_to_script.py` | Compiles any idea from `video_ideas.json` by `--id` into a `100/100` 4-Gate-compliant `script.md` | `--bank`, `--id`, `--out`, `--hook-index {1,2,3}`, `--bgm-mode {calm,dry}`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/scaffold_script.py` | Scaffolds a `100/100` 4-Gate-compliant `script.md` skeleton for any of the 6 presets | `--preset`, `--title`, `--out`, `--bgm-mode {calm,dry}`, `--cta`, `--overwrite` | `0` ok / `2` error |
 | `python scripts/preflight_audit.py <script.md>` | Enforces 4-Gate Viral Filter (`V01–V04`, incl. `pure-dry-voice`) + Long-Form bimodal cadence (`>= 1.40/10s`, `<= 7.1 s`) | `--timing <audio_timing.json>`, `--strict`, `--json` | `0` pass / `1` gate fail / `2` error |
@@ -217,13 +218,14 @@ npm run qa:sheet -- out/short_demo.mp4
 ## Presets & Documentation
 
 - [SKILL.md](./SKILL.md) — Agent entrypoint and 4-step Advisor-First workflow
-- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suites 1–5 (`N=319` `v9` across `50` distinct creators: `91.10%` Shorts / `90.66%` Longs, `27` paired Long creators, Suite 5 `n=293` with `0` caveats)
+- [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) — 4-Gate Viral Filter, Suites 1–5 (`N=319` `v9` across `50` distinct creators: `91.10%` Shorts / `90.66%` Longs, `27` paired Long creators, Suite 5 `n=293`)
 - [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) — 6 presets (`tool-replace`, `workflow-walkthrough`, `concept-simplifier`, `contrarian-story`, `rapid-tips`, `deep-tutorial-16x9`) & shot directive reference
 - [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) — WPM, pause taxonomy, sustained Long-Form cut cadence, LUFS, static separation & dynamic ducking guide
 - [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) — Anonymized editorial style archetypes
 - [references/IDEA_GENERATION_PLAYBOOK.md](./references/IDEA_GENERATION_PLAYBOOK.md) — 6 pillars, Suite 5 organic cluster multipliers & hook engineering
 - [references/HOOK_FORMULAS_AND_TEMPLATES.md](./references/HOOK_FORMULAS_AND_TEMPLATES.md) — 36 fill-in-the-blank general-AI hook templates with pause cues & Frame-0 receipts
 - [references/PRODUCTION_WORKFLOW_EXAMPLES.md](./references/PRODUCTION_WORKFLOW_EXAMPLES.md) — Complete zero-to-rendered CLI walkthroughs for a 45s `9:16` Short & 10-min `16:9` Long-Form tutorial
+- [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) — 1-page printable desk cheat sheet contrasting Shorts (`9:16`) vs. Long-Form (`16:9`) `N=319` (`50`-creator) numeric budgets & top 8 CLI one-liners
 - [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) — Pre-render & post-render QA verification
 
 ---

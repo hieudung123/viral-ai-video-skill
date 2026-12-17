@@ -370,9 +370,81 @@ class TestIdeaToScript(unittest.TestCase):
                 data = json.loads(res_aud.stdout)
                 self.assertEqual(data["score"], 100)
                 self.assertEqual(data["format"], expected_fmt)
+                self.assertGreaterEqual(data["metrics"]["cuts_first_5s"], 2)
 
             res_missing = run_cli("idea_to_script.py", ["--bank", str(bank_path), "--id", "NO-SUCH-ID"])
             self.assertEqual(res_missing.returncode, 2)
+
+    def test_compile_strips_directives_preserves_title_case_and_hook_cuts(self) -> None:
+        bank = {
+            "ideas": [
+                {
+                    "id": "DIR-S01",
+                    "pillar": "Free Tool Replacements",
+                    "working_title": "Replace Three Paid Apps With One Browser Workflow",
+                    "format": "Short",
+                    "remotion_preset": "tool-replace",
+                    "hook_variants": [
+                        {"formula": "Cost Pain", "text": "Stop paying sixty dollars monthly when one free browser workflow handles it."}
+                    ],
+                    "frame_0_visual_proof": "SPLIT directive: top shows cluttered inbox, bottom shows 1-click summary.",
+                    "expected_cta": "pinned-comment",
+                },
+                {
+                    "id": "DIR-S02",
+                    "pillar": "AI News Simplified",
+                    "working_title": "How Long Memory Changes Everyday AI Chats",
+                    "format": "Short",
+                    "remotion_preset": "concept-simplifier",
+                    "hook_variants": [
+                        {"formula": "Analogy", "text": "Imagine an assistant that remembers your project files before you even type."}
+                    ],
+                    "frame_0_visual_proof": "Clean white card showing a 3-step reading loop.",
+                    "expected_cta": "none",
+                },
+                {
+                    "id": "DIR-L01",
+                    "pillar": "Non-Coder AI Workflows",
+                    "working_title": "Build a Personal Notion AI Hub in 10 Minutes",
+                    "format": "Long-form",
+                    "remotion_preset": "deep-tutorial-16x9",
+                    "hook_variants": [
+                        {"formula": "Result", "text": "Turn scattered bookmarks into a calm Notion AI hub in ten minutes."}
+                    ],
+                    "frame_0_visual_proof": "16:9 PIP_SCREENCAST showing finished Notion AI workspace.",
+                    "expected_cta": "none",
+                },
+            ]
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank_path = Path(tmpdir) / "dir_ideas.json"
+            bank_path.write_text(json.dumps(bank, indent=2), encoding="utf-8")
+
+            for idea_id, expected_label, expected_title_phrase in [
+                ("DIR-S01", "Cluttered inbox, bottom shows 1-click summary.", None),
+                ("DIR-S02", "A 3-step reading loop.", None),
+                ("DIR-L01", "Finished Notion AI workspace.", "Build a Personal Notion AI Hub in 10 Minutes"),
+            ]:
+                out_md = Path(tmpdir) / f"{idea_id}.md"
+                res_comp = run_cli(
+                    "idea_to_script.py",
+                    ["--bank", str(bank_path), "--id", idea_id, "--bgm-mode", "dry", "--out", str(out_md)],
+                )
+                self.assertEqual(res_comp.returncode, 0, msg=res_comp.stderr)
+                compiled = out_md.read_text(encoding="utf-8")
+                self.assertNotIn("SPLIT directive:", compiled)
+                self.assertNotIn("PIP_SCREENCAST showing", compiled)
+                self.assertNotIn("Clean white card", compiled)
+                self.assertIn(expected_label, compiled)
+                if expected_title_phrase:
+                    self.assertIn(f"behind {expected_title_phrase} from scratch", compiled)
+                    self.assertNotIn(expected_title_phrase.lower(), compiled)
+
+                res_aud = run_cli("preflight_audit.py", [str(out_md), "--strict", "--json"])
+                self.assertEqual(res_aud.returncode, 0, msg=res_aud.stdout + res_aud.stderr)
+                data = json.loads(res_aud.stdout)
+                self.assertEqual(data["score"], 100)
+                self.assertGreaterEqual(data["metrics"]["cuts_first_5s"], 2)
 
 
 class TestCutPlanner(unittest.TestCase):
@@ -559,6 +631,12 @@ class TestBatchAudit(unittest.TestCase):
             data_bad = json.loads(res_bad.stdout)
             self.assertFalse(data_bad["all_passed"])
             self.assertIn("promo_event", data_bad["items"][0]["fail_reasons"])
+
+    def test_batch_audit_cli_markdown_on_library_examples(self) -> None:
+        res = run_cli("batch_audit.py", ["--scripts-dir", str(EXAMPLES_DIR), "--strict"])
+        self.assertEqual(res.returncode, 0, msg=f"Markdown batch audit failed:\n{res.stdout}\n{res.stderr}")
+        self.assertIn("Batch Audit Report (`scripts-dir` — PASS)", res.stdout)
+        self.assertIn("**Total:** `6` | **Passed:** `6` | **Failed:** `0` | **Avg Score:** `100.0/100`", res.stdout)
 
 
 if __name__ == "__main__":
