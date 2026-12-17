@@ -51,6 +51,7 @@ viral-ai-video-skill/
 │   ├── cut_planner.py                # Jump-cut trim & sustained Long-Form cadence planner
 │   ├── batch_audit.py                # Batch auditor for directories of script.md files or ideas JSON banks
 │   ├── safe_zone_check.py            # Audits Remotion timeline.json against Shorts, Reels & TikTok UI safe zones
+│   ├── packaging_scorer.py           # CCN + Confirm-the-Click Title/Hook A/B packaging scorer
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -199,6 +200,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/cut_planner.py` | Generates dead-air trim & punch-in plan; enforces `>= 2` hook cuts & Long bimodal cadence (`>= 1.40/10s`, `>= 1.67` intro, `>= 1.13` body) | `--timing <json>` / `--srt <file>`, `--format {short,long}`, `--strict`, `--json`, `--out` | `0` pass / `1` warning / `2` error |
 | `python scripts/batch_audit.py` | Batch-audits a directory of `*.md` scripts OR an ideas JSON bank, ranking by score & Suite 5 multiplier | `--scripts-dir <dir>` / `--ideas-json <file>`, `--min-score`, `--strict`, `--json`, `--out` | `0` all pass / `1` fail / `2` error |
 | `python scripts/safe_zone_check.py <timeline.json>` | Audits Remotion `timeline.json` captions, overlays & card bounds against Shorts, Reels, and TikTok UI exclusion zones | `--platform {all,shorts,reels,tiktok}`, `--strict`, `--json` | `0` pass / `1` violation / `2` error |
+| `python scripts/packaging_scorer.py` | Scores & A/B ranks Title + Hook (+ Overlay) variants on CCN fit, Confirm-the-Click alignment & Suite 6 craft | `--title`, `--hook`, `--overlay`, `--variant`, `--compare <json>`, `--min-score`, `--strict`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)

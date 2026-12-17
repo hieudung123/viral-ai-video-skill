@@ -50,6 +50,7 @@ Evaluate the user's topic across 5 axes:
 
 ```powershell
 python scripts/idea_scorer.py --title "<Working Title>" --cluster free_tool_hack --hook "<Opening hook <= 16 words>" --proof "<Frame-0 visual proof>" --min-score 75
+python scripts/packaging_scorer.py --title "<Working Title>" --hook "<Opening hook <= 16 words>" --overlay "<3-5w reframe>" --strict
 python scripts/idea_filter.py --bank path/to/video_ideas.json --cluster free_tool_hack --format short --min-score 85 --top 10
 ```
 

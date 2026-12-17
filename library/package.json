@@ -6,6 +6,7 @@
   "scripts": {
     "align": "node scripts/align.mjs",
     "apply:cuts": "node scripts/apply-cut-plan.mjs",
+    "plan:sfx": "node scripts/plan-sfx.mjs",
     "build-from-face": "node scripts/align.mjs --face=examples/face.mp4 --trim-silence --render",
     "audit": "node scripts/audit.mjs",
     "audit:all": "node scripts/audit-all.mjs",

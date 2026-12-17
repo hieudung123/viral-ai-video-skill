@@ -923,5 +923,60 @@ class TestSafeZoneCheck(unittest.TestCase):
         self.assertIn("right_action_rail", zones)
 
 
+class TestPackagingScorer(unittest.TestCase):
+    def test_packaging_scorer_ab_compare_ranks_winner_over_clickbait_jargon(self) -> None:
+        res = run_cli(
+            "packaging_scorer.py",
+            [
+                "--variant",
+                "Fine-Tune LoRA CUDA Embeddings || Hey guys check out my weekend vlog about coffee",
+                "--variant",
+                "Replace 3 Paid Note Apps With 1 Free Browser Tab || Stop paying for note apps when your free browser tab sorts every meeting. || $60/MO -> $0/MO",
+                "--min-score",
+                "80",
+                "--strict",
+                "--json",
+            ],
+        )
+        self.assertEqual(res.returncode, 0, msg=f"Winner failed: {res.stdout}\n{res.stderr}")
+        data = json.loads(res.stdout)
+        self.assertTrue(data["pass"])
+        self.assertEqual(data["winner_id"], "V2")
+        self.assertGreaterEqual(data["winner_score"], 90)
+        loser = [v for v in data["variants"] if v["id"] == "V1"][0]
+        self.assertLess(loser["score"], 50)
+        self.assertGreater(len(loser["metrics"]["jargon_hits"]), 0)
+        self.assertEqual(len(loser["metrics"]["shared_keywords"]), 0)
+
+    def test_packaging_scorer_compare_json_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            jf = Path(tmpdir) / "variants.json"
+            jf.write_text(
+                json.dumps(
+                    {
+                        "variants": [
+                            {
+                                "id": "A",
+                                "title": "Fix Robotic AI Emails With 4 Plain Words",
+                                "hook": "Add four plain words to your prompt so every email sounds human.",
+                                "overlay": "4-WORD PROMPT FIX",
+                            },
+                            {
+                                "id": "B",
+                                "title": "My Personal Story About 10 Tools",
+                                "hook": "I tested 10 apps with 20 prompts and 50 settings for 100 days.",
+                            },
+                        ]
+                    }
+                ),
+                encoding="utf-8-sig",
+            )
+            res = run_cli("packaging_scorer.py", ["--compare", str(jf), "--min-score", "80", "--json"])
+            self.assertEqual(res.returncode, 0, msg=res.stdout)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["winner_id"], "A")
+            self.assertGreater(data["variants"][0]["score"], data["variants"][1]["score"])
+
+
 if __name__ == "__main__":
     unittest.main()
