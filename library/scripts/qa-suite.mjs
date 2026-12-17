@@ -13,6 +13,7 @@ const CHECKS = [
   { name: 'plan:sfx smoke (idempotent)', cmd: process.execPath, args: [path.join(libRoot, 'scripts', 'plan-sfx-smoke.mjs')] },
   { name: 'e2e:smoke (9:16 3s MP4)', cmd: process.execPath, args: [path.join(libRoot, 'scripts', 'e2e-smoke.mjs')] },
   { name: 'e2e:smoke:long (16:9 3s MP4)', cmd: process.execPath, args: [path.join(libRoot, 'scripts', 'e2e-long-smoke.mjs')] },
+  { name: 'showcase:smoke (9:16 + 16:9)', cmd: process.execPath, args: [path.join(libRoot, 'scripts', 'showcase-smoke.mjs')] },
 ];
 
 function main() {

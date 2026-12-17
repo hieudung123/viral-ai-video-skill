@@ -1689,12 +1689,12 @@ class TestScreenDemoAudit(unittest.TestCase):
 
 
 class TestPipelineCli(unittest.TestCase):
-    def test_pipeline_list_returns_all_29_commands(self) -> None:
+    def test_pipeline_list_returns_all_30_commands(self) -> None:
         res = run_cli("pipeline.py", ["--list", "--json"])
         self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
         data = json.loads(res.stdout)
-        self.assertEqual(data["command_count"], 29)
-        for key in ("doctor", "full-check", "anti-slop", "yt-meta", "cta", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
+        self.assertEqual(data["command_count"], 30)
+        for key in ("doctor", "full-check", "anti-slop", "yt-meta", "cta", "crosspost", "graph-coach", "export-csv", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
             self.assertIn(key, data["commands"])
 
     def test_pipeline_dispatches_subcommand_and_rejects_unknown(self) -> None:
@@ -2045,6 +2045,50 @@ Thanks for watching and don't forget to like and subscribe, see you in the next 
             self.assertIn("V02_BANNED_CTA_MODE", rules)
             self.assertIn("BANNED_EARLY_EXIT_PHRASE", rules)
             self.assertIn("SHORT_CTA_TIMING_WINDOW", rules)
+
+
+class TestCrosspostPack(unittest.TestCase):
+    def test_crosspost_from_bundled_short_script_json(self) -> None:
+        ex = EXAMPLES_DIR / "short_tool_replace.md"
+        res = run_cli("pipeline.py", ["crosspost", "--script", str(ex), "--json"])
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["format"], "short")
+        self.assertIsNone(data["repurpose_note"])
+        self.assertEqual(data["safe_zone"]["top_min_px"], 220)
+        self.assertEqual(data["safe_zone"]["bottom_max_px"], 1455)
+        self.assertEqual(data["safe_zone"]["right_max_px"], 948)
+        self.assertEqual(set(data["platforms"].keys()), {"youtube_shorts", "instagram_reels", "tiktok"})
+        self.assertEqual(len(data["platforms"]["youtube_shorts"]["hashtags"]), 3)
+        self.assertLessEqual(len(data["platforms"]["youtube_shorts"]["title"]), 70)
+
+    def test_crosspost_from_raw_topic_writes_markdown_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_md = Path(tmpdir) / "crosspost.md"
+            res = run_cli(
+                "crosspost_pack.py",
+                ["--topic", "Free Browser Invoice Sorter", "--format", "short", "--out", str(out_md)],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("## 1. Watermark-Free Master Export Checklist", txt)
+            self.assertIn("## 2. YouTube Shorts", txt)
+            self.assertIn("## 3. Instagram Reels", txt)
+            self.assertIn("## 4. TikTok", txt)
+            self.assertIn("3:4", txt)
+
+    def test_crosspost_long_script_emits_repurpose_note(self) -> None:
+        ex = EXAMPLES_DIR / "long_deep_tutorial.md"
+        res = run_cli("crosspost_pack.py", ["--script", str(ex), "--json"])
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["format"], "long")
+        self.assertIsNotNone(data["repurpose_note"])
+        self.assertIn("repurpose", data["repurpose_note"])
+
+    def test_crosspost_missing_inputs_exits_2(self) -> None:
+        res = run_cli("crosspost_pack.py", [])
+        self.assertEqual(res.returncode, 2)
 
 
 if __name__ == "__main__":

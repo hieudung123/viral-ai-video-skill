@@ -75,7 +75,7 @@ Run `cta_architect.py` via the unified pipeline to audit any `script.md` for ban
 
 ```bash
 # Audit an existing script.md for banned outro phrases + CTA timing window
-python scripts/pipeline.py cta --script library/examples/short_tool_replace.md
+python scripts/pipeline.py cta --script library/examples/long_deep_tutorial.md
 
 # Generate 4 tailored retention-safe CTA variants for a Short aiming for email opt-ins
 python scripts/pipeline.py cta --format short --goal email --topic "Free Invoice Sorter" --resource "1-page sorting prompt & sheet"

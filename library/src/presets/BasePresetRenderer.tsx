@@ -19,6 +19,7 @@ import {
   NotificationToastStack,
   NumberCounterCard,
   PiPScreencast,
+  PlatformSafeZoneOverlay,
   ProgressBar,
   PromptCopyCard,
   ProofCard,
@@ -490,6 +491,16 @@ export const ShotDispatcher: React.FC<{
           locationLabel={asStr(shot.props.locationLabel)}
           items={parsedItems}
           accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'PLATFORM_SAFE_ZONE': {
+      return (
+        <PlatformSafeZoneOverlay
+          visible={shot.props.visible !== false}
+          showLabels={shot.props.showLabels !== false}
+          demoBackdrop={shot.props.demoBackdrop !== false}
         />
       );
     }

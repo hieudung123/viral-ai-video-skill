@@ -28,10 +28,10 @@ flowchart LR
 viral-ai-video-skill/
 ├── SKILL.md                          # Open Agent Skills entrypoint (Advisor-First workflow)
 ├── README.md                         # Overview, installation, QA demos & CLI reference
-├── CHANGELOG.md                      # Versioned release history (v1.0.0 -> v2.1.0)
+├── CHANGELOG.md                      # Versioned release history (v1.0.0 -> v2.2.0)
 ├── CONTRIBUTING.md                   # Contributor workflow, QA gates & zero-leak policy
 ├── LICENSE                           # MIT License
-├── references/                       # Progressive-disclosure playbooks (N=325 v10 synced, 53 creators)
+├── references/                       # 25 progressive-disclosure playbooks (N=325 v10 synced, 53 creators)
 │   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suites 1–5 (90.93% Shorts / 90.66% Longs)
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
 │   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, bimodal Long cadence (1.48x), LUFS & ducking
@@ -53,6 +53,7 @@ viral-ai-video-skill/
 │   ├── AUTHENTICITY_AND_ANTI_SLOP_GUIDE.md # Purge AI clichés, Artifacts of Reality & 3-Question Anti-Slop Gate
 │   ├── YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md # Above-the-Fold 2-Line Rule, 4 Strict Chapter Rules (00:00, >=3, >=10s) & 3 hashtags
 │   ├── LEAD_MAGNET_AND_CTA_PLAYBOOK.md # Retention-safe CTAs (<=3s Short / bridge Long), banned outro guard & lead-magnet design
+│   ├── CROSS_PLATFORM_DISTRIBUTION_GUIDE.md # Watermark-free master export & tri-platform Shorts/Reels/TikTok distribution guide
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
 │   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
@@ -78,6 +79,7 @@ viral-ai-video-skill/
 │   ├── script_to_captions_srt.py     # Converts script.md (+ optional timing JSON) into punchy <= 3w/cue .srt & .vtt captions
 │   ├── youtube_metadata_gen.py       # Generates YouTube SEO description, >=10s timestamped chapters, 3 hashtags & pinned comment
 │   ├── cta_architect.py              # Audits banned early-exit outros/timing & generates 4 retention-safe CTA variants
+│   ├── crosspost_pack.py             # Generates 3-platform cross-posting kit (YouTube Shorts, Instagram Reels, TikTok)
 │   ├── series_planner.py             # Generates 5-part binge series plan (1 Anchor Long + 4 Feeder Shorts + Watch-Next bridges)
 │   ├── repurpose_long_to_shorts.py   # Extracts up to 4-5 standalone preflight-passing Shorts + staggered release schedule
 │   ├── weekly_sprint_planner.py      # Generates balanced 1-Long + 4-Short weekly sprint, 90-min studio checklist & friction log
@@ -86,7 +88,7 @@ viral-ai-video-skill/
 │   ├── comment_miner.py              # Mines exported .txt/.csv/.json comments into next-video seeds & Wave 9 pinned loops
 │   ├── screen_demo_audit.py          # Audits raw screen recordings via ffprobe (1080p, FPS, orientation) + 6-point checklist
 │   ├── doctor.py                     # 1-command cold-start health checker (Python, ffmpeg, Node/npm, CLIs & smoke check)
-│   ├── pipeline.py                   # Master subcommand dispatcher for all 29 CLI tools (`python scripts/pipeline.py --list`)
+│   ├── pipeline.py                   # Master subcommand dispatcher for all 30 CLI tools (`python scripts/pipeline.py --list`)
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -254,6 +256,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/script_to_captions_srt.py <script.md>` | Converts any `script.md` (+ optional timing JSON or `--wpm`) into punchy `.srt` / `.vtt` closed captions for native silent-scroll accessibility | `--timing <json>`, `--wpm`, `--format {srt,vtt,both}`, `--max-words-per-cue`, `--out-dir`, `--json` | `0` ok / `2` error |
 | `python scripts/youtube_metadata_gen.py <script.md>` | Generates YouTube Studio-ready Above-the-Fold 2-Line Description, Resource Block, `00:00` `>=10s` Chapters, 3 hashtags & Wave 9 Pinned Comment | `--timing <json>`, `--wpm`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/cta_architect.py` | Audits `script.md` for banned early-exit outro phrases & CTA timing (`<= 3s` Short / bridge-only Long) and outputs 4 retention-safe CTA variants | `--script`, `--format {short,long}`, `--goal {subscribers,saves,shares,email}`, `--topic`, `--resource`, `--json`, `--out` | `0` pass / `1` fail / `2` error |
+| `python scripts/crosspost_pack.py` | Generates a ready-to-publish 3-platform cross-posting kit (YouTube Shorts, Instagram Reels, TikTok) with watermark-free checklist, safe zones & cover crops | `--script`, `--topic`, `--format {short,long}`, `--json`, `--out` | `0` ok / `2` error |
 | `python scripts/series_planner.py` | Generates a 5-part binge series plan (1 Anchor `16:9` Long + 4 Feeder `9:16` Shorts + Related-Video & Watch-Next bridges) | `--pillar`, `--theme`, `--idea-json`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/repurpose_long_to_shorts.py` | Extracts up to 4–5 standalone preflight-passing `9:16` Short scripts + staggered 2-week schedule from a Long-Form `script.md` | `--in <long.md>`, `--clips 1-5`, `--out-dir`, `--bgm-mode {calm,dry}`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/weekly_sprint_planner.py` | Generates a balanced 1-Long + 4-High-Lift-Shorts weekly sprint, 90-min studio checklist, Mon–Sun calendar & 3-column friction log | `--idea-json`, `--theme`, `--week-start`, `--format {md,json}`, `--out` | `0` ok / `2` error |
@@ -262,7 +265,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/comment_miner.py` | Mines exported `.txt`/`.csv`/`.json` comments for Repeated Questions, Beginner Gaps & Tool Debates + Wave 9 Pinned Loops A–D | `--in <file>`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/screen_demo_audit.py` | Audits raw screen recordings via `ffprobe` (`>= 1080p`, orientation, `>= 30 fps`, bitrate) + 6-Point Mobile Readability Checklist | `--in <video>`, `--format {short,long}`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/doctor.py` | Cold-start environment & repo health checker (Python, `ffmpeg`, Node/npm, `library/node_modules`, all CLI `--help` & `full_check` smoke test) | `--strict`, `--json` | `0` healthy / `1` issues |
-| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 29 CLI tools (`doctor`, `full-check`, `anti-slop`, `yt-meta`, `cta`, `graph-coach`, `export-csv`, `pack`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
+| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 30 CLI tools (`doctor`, `full-check`, `anti-slop`, `yt-meta`, `cta`, `crosspost`, `graph-coach`, `export-csv`, `pack`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
@@ -299,6 +302,7 @@ npm run qa:sheet -- out/short_demo.mp4
 - [references/RETENTION_AND_SHAREABILITY_ENGINEERING.md](./references/RETENTION_AND_SHAREABILITY_ENGINEERING.md) — 4 DM Share triggers, 2 Save triggers, J-Cut/L-Cut overlap rules, Breathe-and-Hit rhythm, and pre-filming retention diagnostics
 - [references/YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md](./references/YOUTUBE_SEO_AND_CHAPTERS_GUIDE.md) — Above-the-Fold 2-Line Description Rule, 4 Strict Chapter Rules (`00:00` start, `>=3` chapters, `>=10s` floor), 3-hashtag cap, and Wave 9 Pinned Comment blueprint
 - [references/LEAD_MAGNET_AND_CTA_PLAYBOOK.md](./references/LEAD_MAGNET_AND_CTA_PLAYBOOK.md) — Retention-safe CTA architectures (Seamless Loop, Pinned-Comment Resource, Comment-Keyword Trigger, End-Screen Binge Bridge) & lead-magnet conversion guardrails
+- [references/CROSS_PLATFORM_DISTRIBUTION_GUIDE.md](./references/CROSS_PLATFORM_DISTRIBUTION_GUIDE.md) — Watermark-free master export, tri-platform `1080×1920` safe-zone envelope, and YouTube Shorts / Instagram Reels / TikTok cross-posting workflow
 - [references/PRODUCTION_WORKFLOW_EXAMPLES.md](./references/PRODUCTION_WORKFLOW_EXAMPLES.md) — Complete zero-to-rendered CLI walkthroughs for a 45s `9:16` Short & 10-min `16:9` Long-Form tutorial
 - [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) — 1-page printable desk cheat sheet contrasting Shorts (`9:16`) vs. Long-Form (`16:9`) `N=325` (`53`-creator) numeric budgets & top 8 CLI one-liners
 - [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) — Pre-render & post-render QA verification

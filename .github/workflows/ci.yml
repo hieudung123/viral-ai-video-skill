@@ -51,6 +51,7 @@ jobs:
           python scripts/pipeline.py anti-slop library/examples/short_tool_replace.md --strict
           python scripts/pipeline.py yt-meta library/examples/long_deep_tutorial.md --format json > /tmp/ci_yt_meta.json
           python scripts/pipeline.py cta --script library/examples/short_concept_simplifier.md --json > /tmp/ci_cta.json
+          python scripts/pipeline.py crosspost --script library/examples/short_tool_replace.md --json > /tmp/ci_crosspost.json
           python scripts/doctor.py --json
 
   remotion-library-checks:

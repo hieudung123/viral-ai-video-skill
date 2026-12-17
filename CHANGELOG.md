@@ -2,6 +2,21 @@
 
 All notable changes to **Viral AI Video Skill** are documented in this file.
 
+## [2.2.0] — Final Production Release (30-CLI Master Pipeline + Retention-Safe CTAs + Tri-Platform Cross-Posting)
+
+### Added — References & Playbooks (`references/`, 25 Total)
+- `LEAD_MAGNET_AND_CTA_PLAYBOOK.md`: Wave 14 retention-safe CTA & lead-magnet architecture grounded in `N=325` verified CTA baselines (Shorts `57.9%` Soft-Loop, `+5.4 pp` Comment-Keyword lift; Long-Form `-15.5 pp` heavy Link-in-Bio drag, `+4.8 pp` Soft-Loop, `+2.7 pp` Comment-Keyword; `0%` `promo_event`), banned early-exit outro guardrails, and 1–4 letter comment-keyword delivery funnels.
+- `CROSS_PLATFORM_DISTRIBUTION_GUIDE.md`: End-to-end tri-platform cross-posting guide (YouTube Shorts, Instagram Reels, TikTok) covering watermark-free master exports, the universal `1080×1920` safe-zone envelope (`y: 220–1455 px`, `x: 48–948 px`), native re-upload vs. recut rules, and staggered 15-minute publishing routines.
+
+### Added — 30-CLI Master Pipeline & Regression Suite (`scripts/`)
+- `cta_architect.py` (`pipeline.py cta`, 29th CLI): Audits `script.md` for banned early-exit outro phrases and CTA timing windows (`<= 3.0 s` Shorts / bridge-only Long-Form) and generates 4 tailored retention-safe CTA variants (Seamless Loop, Pinned-Comment Resource Bridge, Comment-Keyword Trigger, End-Screen Binge Bridge).
+- `crosspost_pack.py` (`pipeline.py crosspost`, **30th CLI Milestone**): Generates a ready-to-publish 3-platform adaptation kit (YouTube Shorts, Instagram Reels `3:4` grid-safe cover, TikTok search-intent caption, watermark-free checklist, and tri-platform safe-zone specs) from any `script.md` or `--topic`.
+- Expanded portable `unittest` regression suite (`scripts/test_cli.py`) to **75 automated tests** (`75/75 OK`), GitHub Actions CI smoke checks, and `doctor.py --strict` (`30/30` CLI `--help` PASS).
+
+### Added — Editorial Remotion Primitives & QA Gate (`library/`)
+- Added `ResourceDropCard.tsx` (`RESOURCE_DROP`, safe-zone compliant on `9:16` + caption-free `LF01` on `16:9`) and `PlatformSafeZoneOverlay.tsx` (tri-platform YT Shorts + IG Reels + TikTok `1080×1920` wireframe overlay).
+- Added a **Primitive Recipe Quick-Reference** in `library/README.md` and upgraded `npm run qa:suite` to **7/7 checks**.
+
 ## [2.1.0] — Milestone Release (Unified 28-Tool Pipeline + 4-Pillar Anti-Slop + Showcase Reels)
 
 ### Added — References & Playbooks (`references/`)
