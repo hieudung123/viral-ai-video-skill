@@ -92,6 +92,7 @@ python scripts/repurpose_long_to_shorts.py --in library/examples/long_deep_tutor
 python scripts/weekly_sprint_planner.py --theme "Free Browser AI Stack" --format md
 python scripts/broll_shotlist_gen.py path/to/script.md --format md --out out/shotlist.md
 python scripts/ab_test_logger.py --ledger work/ab_ledger.json --report --format md
+python scripts/comment_miner.py --in path/to/comments.csv --format md
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
 python scripts/batch_audit.py --scripts-dir library/examples --strict

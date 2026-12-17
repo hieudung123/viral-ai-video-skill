@@ -26,6 +26,7 @@ export type ShotType =
   | 'CHAPTER_SLATE'
   | 'TIMER_COUNTDOWN'
   | 'CHECKLIST_RECEIPT'
+  | 'NOTIFICATION_TOAST'
   | 'END_LOOP'
   | 'END_CREDITS';
 

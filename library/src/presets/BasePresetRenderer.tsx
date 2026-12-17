@@ -12,6 +12,7 @@ import {
   HighlightSweep,
   HookContextOverlay,
   KineticCaptionPill,
+  NotificationToastStack,
   NumberCounterCard,
   PiPScreencast,
   ProgressBar,
@@ -375,6 +376,17 @@ export const ShotDispatcher: React.FC<{
           totalLeft={asStr(shot.props.totalLeft)}
           totalRight={asStr(shot.props.totalRight)}
           saveBadge={asStr(shot.props.saveBadge)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'NOTIFICATION_TOAST': {
+      return (
+        <NotificationToastStack
+          kicker={asStr(shot.props.kicker)}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          summaryText={asStr(shot.props.summaryText)}
           accent={asStr(shot.props.accent)}
         />
       );

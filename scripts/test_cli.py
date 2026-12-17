@@ -1544,5 +1544,71 @@ class TestAbTestLogger(unittest.TestCase):
             self.assertIn("Zero-retyping visual hook", txt)
 
 
+class TestCommentMiner(unittest.TestCase):
+    def test_comment_miner_txt_and_csv_clusters_questions_gaps_and_debates(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            txt_path = Path(tmpdir) / "comments.txt"
+            txt_path.write_text(
+                "\n".join(
+                    [
+                        "Can you export clean PDF notes without paying?",
+                        "Does it export clean PDF notes on free plan?",
+                        "How to export clean PDF notes fast?",
+                        "Is the free browser tool better than paid scanner apps?",
+                        "How do I start this as a total beginner with invoices?",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            res = run_cli("comment_miner.py", ["--in", str(txt_path), "--format", "json"])
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["total_comments"], 5)
+            self.assertGreaterEqual(data["cluster_count"], 3)
+            self.assertEqual(data["ranked_clusters"][0]["priority"], "HIGH (3+ asks)")
+            cats = {c["category"] for c in data["ranked_clusters"]}
+            self.assertIn("tool_debate", cats)
+            self.assertIn("beginner_gap", cats)
+            self.assertIn("loop_a_polarizing_choice", data["pinned_comment_loops"])
+
+            csv_path = Path(tmpdir) / "comments.csv"
+            csv_path.write_text(
+                "author,comment\n"
+                "u1,\"Is free AI vs paid calendar better for weekly planning?\"\n"
+                "u2,\"What if I am a beginner trying weekly planning?\"\n",
+                encoding="utf-8",
+            )
+            out_md = Path(tmpdir) / "mined.md"
+            res_csv = run_cli(
+                "comment_miner.py",
+                ["--in", str(csv_path), "--format", "md", "--out", str(out_md)],
+            )
+            self.assertEqual(res_csv.returncode, 0, msg=res_csv.stdout + res_csv.stderr)
+            md_txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("Comment-Section Mining Report", md_txt)
+            self.assertIn("Loop A (Polarizing Choice)", md_txt)
+
+    def test_comment_miner_json_ingestion(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            jf = Path(tmpdir) / "comments.json"
+            jf.write_text(
+                json.dumps(
+                    {
+                        "comments": [
+                            {"text": "Should I use free browser prompts instead of paid writing apps?"},
+                            {"text": "How do I save prompts step by step for beginners?"},
+                        ]
+                    }
+                ),
+                encoding="utf-8-sig",
+            )
+            res = run_cli("comment_miner.py", ["--in", str(jf), "--format", "json"])
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["actionable_comments"], 2)
+            self.assertIn("tool_debate", data["category_counts"])
+            self.assertIn("beginner_gap", data["category_counts"])
+
+
 if __name__ == "__main__":
     unittest.main()

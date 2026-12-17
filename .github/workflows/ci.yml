@@ -43,6 +43,7 @@ jobs:
           python scripts/hook_ab_matrix.py --topic "Replace 3 Paid Apps With 1 Free Browser AI" --format json > /tmp/ci_hooks.json
           python scripts/broll_shotlist_gen.py library/examples/short_tool_replace.md --format json > /tmp/ci_shotlist.json
           python scripts/ab_test_logger.py --ledger /tmp/ci_ab.json --log --report --title "CI Smoke Test" --variant "Safe Bet:30.0" --variant "Curiosity Gap:40.0" --format json > /tmp/ci_ab_report.json
+          python scripts/comment_miner.py --help
           python scripts/doctor.py --json
 
   remotion-library-checks:
