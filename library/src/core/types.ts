@@ -22,6 +22,7 @@ export type ShotType =
   | 'END_SCREEN_BINGE'
   | 'QUOTE_PROOF'
   | 'PROMPT_COPY'
+  | 'SPLIT_COMPARISON'
   | 'END_LOOP'
   | 'END_CREDITS';
 

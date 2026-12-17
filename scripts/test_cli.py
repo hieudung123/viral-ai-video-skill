@@ -1373,5 +1373,52 @@ class TestDoctor(unittest.TestCase):
         self.assertEqual(by_name["full_check_smoke"]["status"], "PASS")
 
 
+class TestWeeklySprintPlanner(unittest.TestCase):
+    def test_weekly_sprint_custom_theme_covers_suite5_high_lift_clusters(self) -> None:
+        res = run_cli(
+            "weekly_sprint_planner.py",
+            ["--theme", "Free Browser AI Office Stack", "--week-start", "2026-05-04", "--format", "json"],
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["week_start"], "2026-05-04")
+        self.assertEqual(len(data["high_lift_shorts"]), 4)
+        clusters = [s["cluster"] for s in data["high_lift_shorts"]]
+        self.assertEqual(
+            clusters,
+            ["free_tool_hack", "prompt_trick", "ai_comparison", "human_story_contrarian"],
+        )
+        self.assertIn("keep_doing", data["friction_log_template"])
+        self.assertTrue(any("-14.0 LUFS" in s for s in data["studio_batch_90min"]))
+
+    def test_weekly_sprint_from_idea_json_writes_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = Path(tmpdir) / "ideas.json"
+            bank.write_text(
+                json.dumps(
+                    {
+                        "ideas": [
+                            {"id": "L01", "format": "long", "working_title": "Complete Free AI Study Desk (12 Min)"},
+                            {"id": "S01", "format": "short", "topic_cluster": "free_tool_hack", "working_title": "Replace Paid Notes App Free"},
+                            {"id": "S02", "format": "short", "topic_cluster": "prompt_trick", "working_title": "3-Line Prompt Fixes Emails"},
+                            {"id": "S03", "format": "short", "topic_cluster": "ai_comparison", "working_title": "Free vs Paid AI PDF Tools"},
+                            {"id": "S04", "format": "short", "topic_cluster": "human_story_contrarian", "working_title": "Stop Using Long AI Prompts"},
+                        ]
+                    }
+                ),
+                encoding="utf-8-sig",
+            )
+            out_md = Path(tmpdir) / "sprint.md"
+            res = run_cli(
+                "weekly_sprint_planner.py",
+                ["--idea-json", str(bank), "--week-start", "2026-05-04", "--format", "md", "--out", str(out_md)],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("Complete Free AI Study Desk (12 Min)", txt)
+            self.assertIn("Keep Doing", txt)
+            self.assertIn("90-Minute Studio Recording Block", txt)
+
+
 if __name__ == "__main__":
     unittest.main()

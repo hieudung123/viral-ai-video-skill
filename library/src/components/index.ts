@@ -17,3 +17,4 @@ export * from './StepProgressRail';
 export * from './EndScreenBingeCard';
 export * from './QuoteProofCard';
 export * from './PromptCopyCard';
+export * from './SplitComparisonTable';

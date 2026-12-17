@@ -18,6 +18,7 @@ import {
   QuoteProofCard,
   RadialRoadmap,
   ScreenDemoSpotlight,
+  SplitComparisonTable,
   StakesBadge,
   StepProgressRail,
   TalkingHeadSplit,
@@ -317,6 +318,20 @@ export const ShotDispatcher: React.FC<{
           prompt={asStr(shot.props.prompt)}
           tip={asStr(shot.props.tip)}
           copyLabel={asStr(shot.props.copyLabel)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'SPLIT_COMPARISON': {
+      return (
+        <SplitComparisonTable
+          kicker={asStr(shot.props.kicker)}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          leftHeader={asStr(shot.props.leftHeader)}
+          rightHeader={asStr(shot.props.rightHeader)}
+          winnerSide={asStr(shot.props.winnerSide) === 'left' ? 'left' : 'right'}
+          winnerLabel={asStr(shot.props.winnerLabel)}
           accent={asStr(shot.props.accent)}
         />
       );
