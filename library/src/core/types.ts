@@ -20,6 +20,7 @@ export type ShotType =
   | 'BEFORE_AFTER_WIPE'
   | 'NUMBER_COUNTER'
   | 'END_SCREEN_BINGE'
+  | 'QUOTE_PROOF'
   | 'END_LOOP'
   | 'END_CREDITS';
 

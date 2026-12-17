@@ -38,6 +38,7 @@ jobs:
           python scripts/normalize_audio.py --help
           python scripts/script_to_captions_srt.py library/examples/short_tool_replace.md --format both --max-words-per-cue 3 --out-dir /tmp/ci_captions
           python scripts/series_planner.py --pillar "Free Tool Replacements" --theme "Free Browser AI Stack" --format json > /tmp/ci_series.json
+          python scripts/repurpose_long_to_shorts.py --in library/examples/long_deep_tutorial.md --clips 4 --out-dir /tmp/ci_repurposed
 
   remotion-library-checks:
     name: Remotion Library Typecheck & Strict Script Audit

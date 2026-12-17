@@ -31,6 +31,7 @@ Load only the reference file needed for the active step (**`N=325` `v10`**: `236
 | Retention & Shares | [references/RETENTION_AND_SHAREABILITY_ENGINEERING.md](./references/RETENTION_AND_SHAREABILITY_ENGINEERING.md) | 4 DM Share & 2 Save triggers, J/L-cuts, Breathe-and-Hit rhythm, `retention_diagnose.py` |
 | Distribution & Loop | [references/DISTRIBUTION_AND_ANALYTICS_LOOP.md](./references/DISTRIBUTION_AND_ANALYTICS_LOOP.md) | Shorts Viewed-vs-Swiped, IG Big Three & Trial Reels A/B loop, `export_production_pack.py` |
 | Series & Binge | [references/SERIES_AND_BINGE_ARCHITECTURE.md](./references/SERIES_AND_BINGE_ARCHITECTURE.md) | 10–15s End-Screen Bridge, 1-Long + 4-Short Related-Video funnel, `series_planner.py` |
+| Long -> Shorts | [references/LONG_TO_SHORTS_REPURPOSING.md](./references/LONG_TO_SHORTS_REPURPOSING.md) | Zero-Context Rule, 3s Hook Trinity, staggered 2-week release, `repurpose_long_to_shorts.py` |
 | Viral Laws | [references/SECRET_SAUCE.md](./references/SECRET_SAUCE.md) | 4-Gate Filter (`V01–V04`), Suite 1 (`90.93%`), Suite 4 (`90.66%`), Suite 4b (`27` paired Longs) |
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, CTA) |
@@ -83,6 +84,7 @@ python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav
 python scripts/normalize_audio.py path/to/voice.wav --apply --out path/to/voice_norm.wav
 python scripts/script_to_captions_srt.py path/to/script.md --format both --max-words-per-cue 3 --out-dir out/captions
 python scripts/series_planner.py --pillar "Free Tool Replacements" --theme "Free Browser AI Stack" --format md
+python scripts/repurpose_long_to_shorts.py --in library/examples/long_deep_tutorial.md --clips 4 --out-dir out/repurposed_clips
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
 python scripts/batch_audit.py --scripts-dir library/examples --strict

@@ -1305,5 +1305,54 @@ class TestSeriesPlanner(unittest.TestCase):
             self.assertNotIn("thanks for watching", txt.lower())
 
 
+class TestRepurposeLongToShorts(unittest.TestCase):
+    def test_repurpose_bundled_long_example_passes_preflight(self) -> None:
+        long_ex = EXAMPLES_DIR / "long_deep_tutorial.md"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            res = run_cli(
+                "repurpose_long_to_shorts.py",
+                ["--in", str(long_ex), "--clips", "4", "--out-dir", tmpdir, "--json"],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["clip_count"], 4)
+            self.assertTrue(data["all_preflight_passed"])
+            self.assertTrue((Path(tmpdir) / "release_schedule.md").exists())
+            for clip in data["clips"]:
+                clip_path = Path(clip["path"])
+                self.assertTrue(clip_path.exists())
+                pf = run_cli("preflight_audit.py", [str(clip_path), "--strict", "--json"])
+                self.assertEqual(pf.returncode, 0, msg=f"{clip['filename']} strict fail: {pf.stdout}")
+
+    def test_repurpose_strips_transitional_filler_from_hooks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            src = Path(tmpdir) / "long_src.md"
+            src.write_text(
+                """---
+title: Complete Free AI Desk Setup
+preset: deep-tutorial-16x9
+bgm: none
+cta_mode: none
+---
+## [PROOF]
+### [SCREEN | id=S01 | title="Auto-Sort Messy Invoices" | duration_s=8.0]
+So next, as I mentioned earlier, drop your messy PDF invoices into one free tab to export a clean budget table immediately.
+""",
+                encoding="utf-8",
+            )
+            out_dir = Path(tmpdir) / "clips"
+            res = run_cli(
+                "repurpose_long_to_shorts.py",
+                ["--in", str(src), "--clips", "2", "--out-dir", str(out_dir), "--bgm-mode", "dry", "--json"],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["clip_count"], 2)
+            hook = data["clips"][0]["opening_hook"].lower()
+            self.assertFalse(hook.startswith("so next"))
+            self.assertFalse(hook.startswith("as i mentioned"))
+            self.assertLessEqual(len(hook.split()), 16)
+
+
 if __name__ == "__main__":
     unittest.main()

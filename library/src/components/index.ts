@@ -15,3 +15,4 @@ export * from './CalloutArrow';
 export * from './NumberCounterCard';
 export * from './StepProgressRail';
 export * from './EndScreenBingeCard';
+export * from './QuoteProofCard';

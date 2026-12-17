@@ -14,6 +14,7 @@ import {
   PiPScreencast,
   ProgressBar,
   ProofCard,
+  QuoteProofCard,
   RadialRoadmap,
   ScreenDemoSpotlight,
   StakesBadge,
@@ -288,6 +289,20 @@ export const ShotDispatcher: React.FC<{
           nextVideoTitle={asStr(shot.props.nextVideoTitle)}
           nextVideoMeta={asStr(shot.props.nextVideoMeta)}
           subscribeLabel={asStr(shot.props.subscribeLabel)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'QUOTE_PROOF': {
+      return (
+        <QuoteProofCard
+          sourceBadge={asStr(shot.props.sourceBadge)}
+          sourceMeta={asStr(shot.props.sourceMeta)}
+          quote={asStr(shot.props.quote) || asStr(shot.props.headline)}
+          highlight={asStr(shot.props.highlight)}
+          statChip={asStr(shot.props.statChip)}
+          attribution={asStr(shot.props.attribution)}
           accent={asStr(shot.props.accent)}
         />
       );
