@@ -1146,5 +1146,57 @@ class TestExportProductionPack(unittest.TestCase):
             self.assertIn("J-Cut", shot_md)
 
 
+class TestNormalizeAudio(unittest.TestCase):
+    def test_normalize_audio_help_exits_0(self) -> None:
+        res = run_cli("normalize_audio.py", ["--help"])
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("--target-lufs", res.stdout)
+        self.assertIn("--apply", res.stdout)
+
+    def test_normalize_audio_measure_and_two_pass_apply_on_generated_wav(self) -> None:
+        import math
+        import shutil
+        import struct
+        import wave
+
+        if not shutil.which("ffmpeg"):
+            self.skipTest("ffmpeg not available on PATH")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            quiet_wav = Path(tmpdir) / "quiet.wav"
+            norm_wav = Path(tmpdir) / "norm.wav"
+            sr = 48000
+            dur_s = 2.0
+            n_samples = int(sr * dur_s)
+            # Generate a quiet ~ -28 LUFS 440Hz sine wave
+            amp = int(32767 * 0.05)
+            frames = bytearray()
+            for i in range(n_samples):
+                val = int(amp * math.sin(2.0 * math.pi * 440.0 * i / sr))
+                frames.extend(struct.pack("<h", val))
+            with wave.open(str(quiet_wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(bytes(frames))
+
+            res_m = run_cli("normalize_audio.py", [str(quiet_wav), "--measure-only", "--json"])
+            self.assertEqual(res_m.returncode, 1, msg=res_m.stdout + res_m.stderr)
+            m_data = json.loads(res_m.stdout)
+            self.assertFalse(m_data["pass"])
+            self.assertLess(m_data["measured"]["input_i"], -20.0)
+
+            res_a = run_cli(
+                "normalize_audio.py",
+                [str(quiet_wav), "--apply", "--out", str(norm_wav), "--json"],
+            )
+            self.assertEqual(res_a.returncode, 0, msg=res_a.stdout + res_a.stderr)
+            a_data = json.loads(res_a.stdout)
+            self.assertTrue(a_data["pass"])
+            self.assertTrue(norm_wav.exists())
+            self.assertAlmostEqual(a_data["after"]["input_i"], -14.0, delta=1.5)
+            self.assertLessEqual(a_data["after"]["input_tp"], -0.8)
+
+
 if __name__ == "__main__":
     unittest.main()

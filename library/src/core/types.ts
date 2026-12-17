@@ -18,6 +18,7 @@ export type ShotType =
   | 'RADIAL_ROADMAP'
   | 'PIP_SCREENCAST'
   | 'BEFORE_AFTER_WIPE'
+  | 'NUMBER_COUNTER'
   | 'END_LOOP'
   | 'END_CREDITS';
 

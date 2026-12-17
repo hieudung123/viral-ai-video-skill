@@ -9,12 +9,14 @@ import {
   HighlightSweep,
   HookContextOverlay,
   KineticCaptionPill,
+  NumberCounterCard,
   PiPScreencast,
   ProgressBar,
   ProofCard,
   RadialRoadmap,
   ScreenDemoSpotlight,
   StakesBadge,
+  StepProgressRail,
   TalkingHeadSplit,
 } from '../components';
 import {
@@ -239,6 +241,37 @@ export const ShotDispatcher: React.FC<{
               label={asStr(shot.props.calloutLabel)}
               accent={asStr(shot.props.calloutAccent) || '#2563EB'}
               delayFrames={asNum(shot.props.calloutDelayFrames, 24)}
+            />
+          )}
+        </>
+      );
+    }
+
+    case 'NUMBER_COUNTER': {
+      const stepCurrent = asNum(shot.props.stepCurrent);
+      const stepTotal = asNum(shot.props.stepTotal);
+      return (
+        <>
+          <NumberCounterCard
+            kicker={asStr(shot.props.kicker)}
+            headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+            fromValue={asNum(shot.props.fromValue, 240)}
+            toValue={asNum(shot.props.toValue, 0)}
+            prefix={asStr(shot.props.prefix) || '$'}
+            suffix={asStr(shot.props.suffix) || '/mo'}
+            decimals={asNum(shot.props.decimals, 0)}
+            beforeLabel={asStr(shot.props.beforeLabel)}
+            afterLabel={asStr(shot.props.afterLabel)}
+            deltaBadge={asStr(shot.props.deltaBadge)}
+            subtext={asStr(shot.props.subtext)}
+            accent={asStr(shot.props.accent)}
+          />
+          {stepCurrent !== undefined && stepTotal !== undefined && (
+            <StepProgressRail
+              currentStep={stepCurrent}
+              totalSteps={stepTotal}
+              label={asStr(shot.props.stepLabel)}
+              accent={asStr(shot.props.accent)}
             />
           )}
         </>

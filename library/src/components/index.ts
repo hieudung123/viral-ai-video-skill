@@ -12,3 +12,5 @@ export * from './HookContextOverlay';
 export * from './StakesBadge';
 export * from './BeforeAfterWipe';
 export * from './CalloutArrow';
+export * from './NumberCounterCard';
+export * from './StepProgressRail';

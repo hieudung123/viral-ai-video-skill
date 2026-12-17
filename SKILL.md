@@ -34,6 +34,7 @@ Load only the reference file needed for the active step (**`N=325` `v10`**: `236
 | Presets & Directives | [references/ARCHETYPES_AND_PRESETS.md](./references/ARCHETYPES_AND_PRESETS.md) | 6 Remotion presets, 6 example scripts, YAML schema, shot directives & SFX |
 | Editorial Styles | [references/CREATOR_STYLE_MATRIX.md](./references/CREATOR_STYLE_MATRIX.md) | 5 anonymized editorial archetypes (pill/pill-free captions, dry vs ducked BGM, CTA) |
 | Voice & Pacing | [references/PROSODY_AND_PACING_GUIDE.md](./references/PROSODY_AND_PACING_GUIDE.md) | WPM bands, pause taxonomy (`> 600 ms` ban), bimodal Long cadence (`1.48×`), LUFS, ducking |
+| Audio & Camera | [references/VOICE_AUDIO_AND_CAMERA_CRAFT.md](./references/VOICE_AUDIO_AND_CAMERA_CRAFT.md) | `-14 LUFS / -1 dBTP` mobile vocal EQ, SFX restraint, eye-line & lighting, `normalize_audio.py` |
 | CLI Walkthroughs | [references/PRODUCTION_WORKFLOW_EXAMPLES.md](./references/PRODUCTION_WORKFLOW_EXAMPLES.md) | End-to-end zero-to-rendered CLI walkthroughs (`9:16` Short & `16:9` Long-Form + `apply:cuts`) |
 | Desk Cheat Sheet | [references/QUICK_REFERENCE_CARD.md](./references/QUICK_REFERENCE_CARD.md) | 1-page printable `9:16` vs `16:9` numeric budgets (`N=325`, `53` creators) & top 8 CLI one-liners |
 | Final Verification | [references/QA_CHECKLIST.md](./references/QA_CHECKLIST.md) | 4-stage Pre-Flight, Prosody, Cut Plan, Audio (`volumedetect`/`ebur128`) & Contact-Sheet QA |
@@ -78,6 +79,7 @@ python scripts/export_production_pack.py --title "<Working Title>" --preset tool
 python scripts/preflight_audit.py path/to/script.md --strict
 python scripts/full_check.py path/to/script.md --strict
 python scripts/prosody_check.py path/to/voice.wav --bgm path/to/bgm.wav
+python scripts/normalize_audio.py path/to/voice.wav --apply --out path/to/voice_norm.wav
 python scripts/prosody_check.py path/to/voice.wav --format long --timing path/to/audio_timing.json
 python scripts/cut_planner.py --timing path/to/audio_timing.json --format short --strict
 python scripts/batch_audit.py --scripts-dir library/examples --strict

@@ -33,6 +33,7 @@ viral-ai-video-skill/
 │   ├── SECRET_SAUCE.md               # 4-Gate Viral Filter, Suites 1–5 (90.93% Shorts / 90.66% Longs)
 │   ├── ARCHETYPES_AND_PRESETS.md     # 6 Remotion presets, YAML schema & shot directives
 │   ├── PROSODY_AND_PACING_GUIDE.md   # WPM curves, pause taxonomy, bimodal Long cadence (1.48x), LUFS & ducking
+│   ├── VOICE_AUDIO_AND_CAMERA_CRAFT.md # -14 LUFS / -1 dBTP mobile vocal chain, SFX restraint, eye-line & lighting craft
 │   ├── CREATOR_STYLE_MATRIX.md       # 5 anonymized editorial style archetypes
 │   ├── IDEA_GENERATION_PLAYBOOK.md   # 6 pillars, Suite 5 organic multipliers (n=299, 53 creators) & hook engineering
 │   ├── HOOK_FORMULAS_AND_TEMPLATES.md # 54 anonymized fill-in-the-blank general-AI hook templates
@@ -58,6 +59,7 @@ viral-ai-video-skill/
 │   ├── retention_diagnose.py         # Flags flat retention-drop spans, missing mid-rehooks & Share/Save readiness
 │   ├── full_check.py                 # Unified 100-point Launch Readiness Gatekeeper (Pre-Flight + Packaging + Retention + Safe-Zone)
 │   ├── export_production_pack.py     # Exports ready-to-film folder (script.md, shot_list.md, cover_brief.md, commands.ps1)
+│   ├── normalize_audio.py            # Offline ffmpeg EBU R128 loudness measurer & two-pass -14 LUFS / -1 dBTP normalizer
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -210,6 +212,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/retention_diagnose.py <script.md>` | Flags flat retention spans (`>12s` S / `>45s` L), missing mid-video re-hooks & scores DM Share/Save utility readiness | `--timing <json>`, `--strict`, `--json` | `0` pass / `1` risks / `2` error |
 | `python scripts/full_check.py <script.md>` | Unified 100-point Launch Readiness Gatekeeper combining Pre-Flight (`V01–V04` + `S01–S03`), Packaging, Retention & optional Safe-Zone | `--timing <json>`, `--safe-zone <timeline.json>`, `--platform`, `--title`, `--hook`, `--overlay`, `--min-score`, `--strict`, `--json` | `0` ready / `1` not ready / `2` error |
 | `python scripts/export_production_pack.py` | Exports ready-to-film folder (`script.md` passing `full_check --strict`, `shot_list.md`, `cover_brief.md`, `commands.ps1`) | `--title`, `--preset`, `--format`, `--idea-json`, `--idea-id`, `--out-dir`, `--overwrite`, `--json` | `0` ok / `2` error |
+| `python scripts/normalize_audio.py <media>` | Measures EBU R128 LUFS/LRA/True Peak & optionally applies two-pass `loudnorm` to `-14.0 LUFS / -1.0 dBTP` via `ffmpeg` | `--measure-only`, `--apply`, `--out <path>`, `--target-lufs`, `--target-tp`, `--json` | `0` pass / `1` out-of-spec / `2` error |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)
