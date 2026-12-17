@@ -79,8 +79,11 @@ def audit_authenticity(script_path: Path, *, min_score: int = 75, strict: bool =
     shots = parse_shots(body)
 
     title = str(config.get("title") or "").strip()
-    narration_all = "\n".join(str(s.get("narration") or "") for s in shots)
-    full_text = f"{title}\n{narration_all}"
+    narration_all = "\n".join(str(s.get("narration") or "") for s in shots).strip()
+    raw_prose_mode = not bool(narration_all)
+    if raw_prose_mode:
+        narration_all = body.strip()
+    full_text = f"{title}\n{narration_all}".strip()
 
     cliche_hits: list[dict[str, str]] = []
     for label, pat, rewrite in SLOP_CLICHES:

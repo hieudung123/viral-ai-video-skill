@@ -1074,6 +1074,35 @@ Hey guys welcome back please subscribe for my webinar about abstract things with
             self.assertFalse(data["pillars"]["preflight"]["pass"])
             self.assertFalse(data["pillars"]["safe_zone"]["pass"])
 
+    def test_full_check_pillar_4_anti_slop_blocks_cliches(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            slop_md = Path(tmpdir) / "slop_script.md"
+            slop_md.write_text(
+                """---
+title: Replace 3 Paid Apps With 1 Free Browser AI
+preset: tool-replace
+bgm: none
+cta_mode: pinned-comment
+hook_overlay: "$0 / MO"
+---
+## [HOOK]
+### [SPLIT | id=S01 | duration_s=2.4]
+In today's fast-paced world, replace 3 paid apps with one free browser AI game-changer.
+### [SCREEN | id=S02 | duration_s=4.0]
+But actually you can delve into this free browser tab right now and save 20 minutes.
+### [PROOF_CARD | id=S03 | duration_s=6.0]
+Because this tested checklist replaces paid apps, your weekly notes finish in 18 seconds.
+""",
+                encoding="utf-8",
+            )
+            res = run_cli("full_check.py", [str(slop_md), "--json"])
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertFalse(data["pass"])
+            self.assertIn("authenticity", data["pillars"])
+            self.assertGreaterEqual(data["pillars"]["authenticity"]["cliches"], 2)
+            self.assertTrue(any("AI-slop" in f for f in data["hard_failures"]))
+
 
 class TestExportProductionPack(unittest.TestCase):
     def test_export_pack_from_scratch_passes_full_check_strict(self) -> None:
@@ -1840,6 +1869,22 @@ In today's fast-paced world, let us delve into how to revolutionize your workflo
             self.assertIn("delve", cliches)
             self.assertIn("on autopilot", cliches)
             self.assertLess(data["authenticity_score"], 50)
+
+    def test_authenticity_audit_raw_prose_draft_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            raw_md = Path(tmpdir) / "plain_draft.md"
+            raw_md.write_text(
+                "In today's fast-paced world, let us delve into a game-changer tool that puts your work on autopilot.\n",
+                encoding="utf-8",
+            )
+            res = run_cli("authenticity_audit.py", [str(raw_md), "--json"])
+            self.assertEqual(res.returncode, 1)
+            data = json.loads(res.stdout)
+            self.assertFalse(data["pass"])
+            cliches = {h["cliche"] for h in data["cliche_hits"]}
+            self.assertIn("delve", cliches)
+            self.assertIn("game-changer", cliches)
+            self.assertIn("on autopilot", cliches)
 
 
 if __name__ == "__main__":

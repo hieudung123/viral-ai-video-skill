@@ -4,6 +4,7 @@ import { TwoZoneAudioMixer } from '../audio';
 import {
   AudioWaveformPill,
   BeforeAfterWipe,
+  BentoStatGrid,
   CalloutArrow,
   ChapterTitleSlate,
   ChecklistReceiptCard,
@@ -450,6 +451,28 @@ export const ShotDispatcher: React.FC<{
           timestamp={asStr(shot.props.timestamp)}
           accent={asStr(shot.props.accent)}
           compact={Boolean(shot.props.compact)}
+        />
+      );
+    }
+
+    case 'BENTO_GRID': {
+      const statsRaw = asStr(shot.props.stats);
+      const parsedItems = statsRaw
+        ? statsRaw
+            .split(';')
+            .map((entry) => {
+              const parts = entry.split(':').map((p) => p.trim());
+              if (parts.length < 2) return null;
+              return { label: parts[0], value: parts[1], note: parts[2] || '' };
+            })
+            .filter((x): x is { label: string; value: string; note: string } => x !== null)
+        : undefined;
+      return (
+        <BentoStatGrid
+          kicker={asStr(shot.props.kicker)}
+          headline={asStr(shot.props.headline) || asStr(shot.props.title)}
+          subtitle={asStr(shot.props.subtitle)}
+          items={parsedItems && parsedItems.length > 0 ? parsedItems : undefined}
         />
       );
     }

@@ -29,6 +29,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from authenticity_audit import audit_authenticity  # noqa: E402
 from packaging_scorer import score_packaging  # noqa: E402
 from preflight_audit import audit_script, parse_frontmatter, parse_shots  # noqa: E402
 from retention_diagnose import diagnose_script  # noqa: E402
@@ -94,6 +95,7 @@ def run_full_check(
 ) -> dict[str, Any]:
     preflight = audit_script(script_path, timing_data)
     retention = diagnose_script(script_path, timing_data)
+    authenticity = audit_authenticity(script_path, min_score=75, strict=False)
 
     title, hook, overlay = _extract_packaging_inputs(
         script_path, title_override, hook_override, overlay_override
@@ -109,19 +111,32 @@ def run_full_check(
     pf_score = int(preflight.get("score", 0))
     pkg_score = int(packaging.get("score", 0))
     ret_score = _compute_retention_pillar_score(retention)
+    auth_score = int(authenticity.get("authenticity_score", 0))
 
     if safe_zone is not None:
         sz_score = _compute_safe_zone_pillar_score(safe_zone)
-        unified_score = round(pf_score * 0.40 + pkg_score * 0.25 + ret_score * 0.20 + sz_score * 0.15)
+        unified_score = round(
+            pf_score * 0.30
+            + pkg_score * 0.20
+            + ret_score * 0.20
+            + auth_score * 0.15
+            + sz_score * 0.15
+        )
     else:
         sz_score = None
-        unified_score = round(pf_score * 0.45 + pkg_score * 0.30 + ret_score * 0.25)
+        unified_score = round(
+            pf_score * 0.35 + pkg_score * 0.25 + ret_score * 0.20 + auth_score * 0.20
+        )
 
     hard_failures: list[str] = []
     if not preflight.get("hard_gates_passed"):
         hard_failures.append("Pre-Flight hard gates failed.")
     if retention.get("risk_zone_count", 0) > 0:
         hard_failures.append(f"Retention diagnostic found {retention['risk_zone_count']} risk zone(s).")
+    if authenticity.get("cliche_count", 0) > 0:
+        hard_failures.append(
+            f"Anti-Slop Authenticity detected {authenticity['cliche_count']} AI-slop cliché(s)."
+        )
     if safe_zone is not None and not safe_zone.get("pass"):
         hard_failures.append(
             f"Safe-Zone audit found {len(safe_zone.get('violations') or [])} violation(s)."
@@ -133,6 +148,7 @@ def run_full_check(
     advisories.extend(f"[preflight] {w}" for w in (preflight.get("warnings") or []))
     advisories.extend(f"[packaging] {w}" for w in (packaging.get("warnings") or []))
     advisories.extend(f"[retention] {r}" for r in (retention.get("recommendations") or []))
+    advisories.extend(f"[anti-slop] {w}" for w in (authenticity.get("warnings") or []))
     if safe_zone is not None:
         for w in safe_zone.get("warnings") or []:
             msg = w.get("detail") if isinstance(w, dict) else str(w)
@@ -156,6 +172,12 @@ def run_full_check(
             "pass": bool(retention.get("pass")),
             "risk_zones": int(retention.get("risk_zone_count", 0)),
             "share_save_score": int(retention.get("share_save_score", 0)),
+        },
+        "authenticity": {
+            "score": auth_score,
+            "pass": bool(authenticity.get("pass")),
+            "cliches": int(authenticity.get("cliche_count", 0)),
+            "warnings": len(authenticity.get("warnings") or []),
         },
     }
     if safe_zone is not None:
@@ -183,6 +205,7 @@ def run_full_check(
             "preflight": preflight,
             "packaging": packaging,
             "retention": retention,
+            "authenticity": authenticity,
             "safe_zone": safe_zone,
         },
     }
@@ -207,6 +230,11 @@ def print_human(report: dict[str, Any]) -> None:
         f"  [{'PASS' if p['retention']['pass'] else 'FAIL'}] Retention & Shareability: "
         f"{p['retention']['score']}/100 (risk_zones={p['retention']['risk_zones']}, "
         f"share_save={p['retention']['share_save_score']}/100)"
+    )
+    print(
+        f"  [{'PASS' if p['authenticity']['pass'] else 'FAIL'}] Anti-Slop Authenticity: "
+        f"{p['authenticity']['score']}/100 (cliches={p['authenticity']['cliches']}, "
+        f"warnings={p['authenticity']['warnings']})"
     )
     if "safe_zone" in p:
         sz = p["safe_zone"]

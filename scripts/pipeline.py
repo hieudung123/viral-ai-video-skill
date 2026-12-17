@@ -46,7 +46,7 @@ COMMANDS: dict[str, tuple[str, str, str]] = {
     "shotlist": ("Scripting & Repurposing", "broll_shotlist_gen.py", "Group script.md into A-Roll camera, B-Roll screen, J/L-cut & SFX runbook"),
     "captions": ("Scripting & Repurposing", "script_to_captions_srt.py", "Convert script.md (+ optional timing JSON) into <=3w/cue .srt & .vtt"),
     # Pre-Flight & QA Gates
-    "full-check": ("Pre-Flight & QA Gates", "full_check.py", "Unified 100-point Launch Readiness Gatekeeper (Pre-Flight + Packaging + Retention + Safe-Zone)"),
+    "full-check": ("Pre-Flight & QA Gates", "full_check.py", "Unified 4-pillar 100-pt Launch Gatekeeper (Pre-Flight + Packaging + Retention + Anti-Slop + Safe-Zone)"),
     "audit": ("Pre-Flight & QA Gates", "preflight_audit.py", "Enforce 4-Gate Viral Filter (V01-V04) + Storytelling Gates (S01-S03)"),
     "retention": ("Pre-Flight & QA Gates", "retention_diagnose.py", "Flag flat retention spans, missing mid-rehooks & Share/Save readiness"),
     "graph-coach": ("Pre-Flight & QA Gates", "retention_graph_coach.py", "Diagnose YouTube Studio retention graph shapes & output CLI/Remotion fixes"),

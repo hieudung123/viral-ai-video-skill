@@ -26,3 +26,4 @@ export * from './KeyboardShortcutBadge';
 export * from './LiveBrowserFrame';
 export * from './AudioWaveformPill';
 export * from './SourceCitationBadge';
+export * from './BentoStatGrid';

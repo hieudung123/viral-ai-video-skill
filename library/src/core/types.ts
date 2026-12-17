@@ -31,6 +31,7 @@ export type ShotType =
   | 'LIVE_BROWSER'
   | 'AUDIO_WAVEFORM'
   | 'SOURCE_CITATION'
+  | 'BENTO_GRID'
   | 'END_LOOP'
   | 'END_CREDITS';
 
