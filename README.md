@@ -49,6 +49,7 @@ viral-ai-video-skill/
 │   ├── WEEKLY_BATCH_PRODUCTION_OS.md # 90-min studio recording block, 1-Long + 4-Short weekly cadence & 3-week buffer OS
 │   ├── AB_TESTING_AND_COMMENT_MINING.md # YouTube Test & Compare (Watch Time Share), comment mining & 4 pinned-comment loops
 │   ├── SCREEN_DEMO_READABILITY_GUIDE.md # Native framing, 150-200% zoom, clean browser profile & 1.5-2.0s comprehension holds
+│   ├── RETENTION_GRAPH_DIAGNOSTICS.md # 5 YouTube Studio retention graph shapes & post-publish CLI/Remotion fixes
 │   ├── PRODUCTION_WORKFLOW_EXAMPLES.md # 2 copy-pasteable zero-to-rendered CLI walkthroughs (9:16 & 16:9)
 │   ├── QUICK_REFERENCE_CARD.md       # 1-page printable desk cheat sheet (N=325 / 53-creator budgets & CLI)
 │   └── QA_CHECKLIST.md               # 4-stage pre-render & post-render QA checklist
@@ -65,6 +66,7 @@ viral-ai-video-skill/
 │   ├── packaging_scorer.py           # CCN + Confirm-the-Click Title/Hook A/B packaging scorer
 │   ├── hook_ab_matrix.py             # Generates & scores 5-Angle Hook A/B Test Matrix (<= 16w, You > I, Trial Reels)
 │   ├── retention_diagnose.py         # Flags flat retention-drop spans, missing mid-rehooks & Share/Save readiness
+│   ├── retention_graph_coach.py      # Diagnoses YouTube Studio retention graph shapes & outputs CLI/Remotion fixes
 │   ├── full_check.py                 # Unified 100-point Launch Readiness Gatekeeper (Pre-Flight + Packaging + Retention + Safe-Zone)
 │   ├── export_production_pack.py     # Exports ready-to-film folder (script.md, shot_list.md, cover_brief.md, commands.ps1)
 │   ├── normalize_audio.py            # Offline ffmpeg EBU R128 loudness measurer & two-pass -14 LUFS / -1 dBTP normalizer
@@ -77,7 +79,7 @@ viral-ai-video-skill/
 │   ├── comment_miner.py              # Mines exported .txt/.csv/.json comments into next-video seeds & Wave 9 pinned loops
 │   ├── screen_demo_audit.py          # Audits raw screen recordings via ffprobe (1080p, FPS, orientation) + 6-point checklist
 │   ├── doctor.py                     # 1-command cold-start health checker (Python, ffmpeg, Node/npm, CLIs & smoke check)
-│   ├── pipeline.py                   # Master subcommand dispatcher for all 24 CLI tools (`python scripts/pipeline.py --list`)
+│   ├── pipeline.py                   # Master subcommand dispatcher for all 25 CLI tools (`python scripts/pipeline.py --list`)
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -236,6 +238,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/packaging_scorer.py` | Scores & A/B ranks Title + Hook (+ Overlay) variants on CCN fit, Confirm-the-Click alignment & Suite 6 craft | `--title`, `--hook`, `--overlay`, `--variant`, `--compare <json>`, `--min-score`, `--strict`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/hook_ab_matrix.py` | Generates & scores a 5-Angle Hook A/B Test Matrix (Curiosity, Contrarian, Before/After, Proof Receipt, Cold Trial-Reel) enforcing `<= 16w` & `You > I` | `--topic`, `--idea-json`, `--idea-id`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/retention_diagnose.py <script.md>` | Flags flat retention spans (`>12s` S / `>45s` L), missing mid-video re-hooks & scores DM Share/Save utility readiness | `--timing <json>`, `--strict`, `--json` | `0` pass / `1` risks / `2` error |
+| `python scripts/retention_graph_coach.py` | Diagnoses YouTube Studio retention checkpoints (`Intro Drop`, `Dip`, `Spike`, `Plateau`, `Outro Cliff`) & outputs CLI/Remotion fixes | `--format {short,long}`, `--sec3`, `--sec30`, `--mid`, `--end`, `--spike-at`, `--format-out {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/full_check.py <script.md>` | Unified 100-point Launch Readiness Gatekeeper combining Pre-Flight (`V01–V04` + `S01–S03`), Packaging, Retention & optional Safe-Zone | `--timing <json>`, `--safe-zone <timeline.json>`, `--platform`, `--title`, `--hook`, `--overlay`, `--min-score`, `--strict`, `--json` | `0` ready / `1` not ready / `2` error |
 | `python scripts/export_production_pack.py` | Exports ready-to-film folder (`script.md` passing `full_check --strict`, `shot_list.md`, `cover_brief.md`, `commands.ps1`) | `--title`, `--preset`, `--format`, `--idea-json`, `--idea-id`, `--out-dir`, `--overwrite`, `--json` | `0` ok / `2` error |
 | `python scripts/normalize_audio.py <media>` | Measures EBU R128 LUFS/LRA/True Peak & optionally applies two-pass `loudnorm` to `-14.0 LUFS / -1.0 dBTP` via `ffmpeg` | `--measure-only`, `--apply`, `--out <path>`, `--target-lufs`, `--target-tp`, `--json` | `0` pass / `1` out-of-spec / `2` error |
@@ -248,7 +251,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/comment_miner.py` | Mines exported `.txt`/`.csv`/`.json` comments for Repeated Questions, Beginner Gaps & Tool Debates + Wave 9 Pinned Loops A–D | `--in <file>`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/screen_demo_audit.py` | Audits raw screen recordings via `ffprobe` (`>= 1080p`, orientation, `>= 30 fps`, bitrate) + 6-Point Mobile Readability Checklist | `--in <video>`, `--format {short,long}`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/doctor.py` | Cold-start environment & repo health checker (Python, `ffmpeg`, Node/npm, `library/node_modules`, all CLI `--help` & `full_check` smoke test) | `--strict`, `--json` | `0` healthy / `1` issues |
-| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 24 CLI tools (`doctor`, `full-check`, `pack`, `hooks`, `repurpose`, `series`, `sprint`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
+| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 25 CLI tools (`doctor`, `full-check`, `graph-coach`, `pack`, `hooks`, `repurpose`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)

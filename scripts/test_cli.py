@@ -1660,12 +1660,12 @@ class TestScreenDemoAudit(unittest.TestCase):
 
 
 class TestPipelineCli(unittest.TestCase):
-    def test_pipeline_list_returns_all_24_commands(self) -> None:
+    def test_pipeline_list_returns_all_25_commands(self) -> None:
         res = run_cli("pipeline.py", ["--list", "--json"])
         self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
         data = json.loads(res.stdout)
-        self.assertEqual(data["command_count"], 24)
-        for key in ("doctor", "full-check", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
+        self.assertEqual(data["command_count"], 25)
+        for key in ("doctor", "full-check", "graph-coach", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
             self.assertIn(key, data["commands"])
 
     def test_pipeline_dispatches_subcommand_and_rejects_unknown(self) -> None:
@@ -1678,6 +1678,44 @@ class TestPipelineCli(unittest.TestCase):
 
         res_bad = run_cli("pipeline.py", ["nonexistent-cmd"])
         self.assertEqual(res_bad.returncode, 2)
+
+
+class TestRetentionGraphCoach(unittest.TestCase):
+    def test_graph_coach_detects_intro_drop_mid_dip_and_outro_cliff(self) -> None:
+        res = run_cli(
+            "retention_graph_coach.py",
+            ["--format", "short", "--sec3", "60", "--mid", "38", "--end", "15", "--format-out", "json"],
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        shapes = set(data["detected_shapes"])
+        self.assertIn("INTRO_DROP", shapes)
+        self.assertIn("MID_VIDEO_DIP", shapes)
+        self.assertIn("OUTRO_CLIFF", shapes)
+        self.assertLessEqual(data["retention_health_score"], 40)
+
+    def test_graph_coach_via_pipeline_long_plateau_and_spike_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_md = Path(tmpdir) / "graph.md"
+            res = run_cli(
+                "pipeline.py",
+                [
+                    "graph-coach",
+                    "--format", "long",
+                    "--sec30", "76",
+                    "--mid", "64",
+                    "--end", "55",
+                    "--spike-at", "03:40",
+                    "--format-out", "md",
+                    "--out", str(out_md),
+                ],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("FLATLINE_PLATEAU", txt)
+            self.assertIn("SPIKE_DETECTED", txt)
+            self.assertIn("03:40", txt)
+            self.assertIn("100/100", txt)
 
 
 if __name__ == "__main__":

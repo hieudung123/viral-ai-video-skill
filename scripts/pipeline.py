@@ -2,7 +2,7 @@
 """
 Unified Master Subcommand Dispatcher (`pipeline.py`) for Viral AI Video Skill.
 
-Single zero-dependency entry point for all 24 CLI tools in `scripts/`:
+Single zero-dependency entry point for all 25 CLI tools in `scripts/`:
   python scripts/pipeline.py --list
   python scripts/pipeline.py <command> [args...]
 
@@ -48,6 +48,7 @@ COMMANDS: dict[str, tuple[str, str, str]] = {
     "full-check": ("Pre-Flight & QA Gates", "full_check.py", "Unified 100-point Launch Readiness Gatekeeper (Pre-Flight + Packaging + Retention + Safe-Zone)"),
     "audit": ("Pre-Flight & QA Gates", "preflight_audit.py", "Enforce 4-Gate Viral Filter (V01-V04) + Storytelling Gates (S01-S03)"),
     "retention": ("Pre-Flight & QA Gates", "retention_diagnose.py", "Flag flat retention spans, missing mid-rehooks & Share/Save readiness"),
+    "graph-coach": ("Pre-Flight & QA Gates", "retention_graph_coach.py", "Diagnose YouTube Studio retention graph shapes & output CLI/Remotion fixes"),
     "safe-zone": ("Pre-Flight & QA Gates", "safe_zone_check.py", "Audit Remotion timeline.json against Shorts, Reels & TikTok UI exclusions"),
     "batch": ("Pre-Flight & QA Gates", "batch_audit.py", "Batch-audit a directory of scripts or ideas JSON bank"),
     # Audio, Pacing & Capture

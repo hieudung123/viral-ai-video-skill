@@ -13,6 +13,7 @@ import {
   HookContextOverlay,
   KeyboardShortcutBadge,
   KineticCaptionPill,
+  LiveBrowserFrame,
   NotificationToastStack,
   NumberCounterCard,
   PiPScreencast,
@@ -403,6 +404,19 @@ export const ShotDispatcher: React.FC<{
           keys={keys}
           actionLabel={asStr(shot.props.actionLabel)}
           altNote={asStr(shot.props.altNote)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'LIVE_BROWSER': {
+      return (
+        <LiveBrowserFrame
+          url={asStr(shot.props.url)}
+          pageTitle={asStr(shot.props.pageTitle) || asStr(shot.props.title)}
+          promptText={asStr(shot.props.promptText) || asStr(shot.props.prompt)}
+          buttonLabel={asStr(shot.props.buttonLabel)}
+          doneLabel={asStr(shot.props.doneLabel)}
           accent={asStr(shot.props.accent)}
         />
       );

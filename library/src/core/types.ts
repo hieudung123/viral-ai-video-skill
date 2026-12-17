@@ -28,6 +28,7 @@ export type ShotType =
   | 'CHECKLIST_RECEIPT'
   | 'NOTIFICATION_TOAST'
   | 'KEYCAP_SHORTCUT'
+  | 'LIVE_BROWSER'
   | 'END_LOOP'
   | 'END_CREDITS';
 
