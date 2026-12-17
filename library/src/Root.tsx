@@ -8,6 +8,7 @@ import {
   ContrarianStoryPreset,
   DeepTutorial16x9Preset,
   RapidTipsPreset,
+  ShowcaseReel,
   ToolReplacePreset,
   WorkflowWalkthroughPreset,
 } from './presets';
@@ -106,6 +107,15 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
         defaultProps={{ timeline: timelineLong }}
+      />
+
+      <Composition
+        id="ShowcaseReel"
+        component={ShowcaseReel}
+        durationInFrames={420}
+        fps={30}
+        width={1080}
+        height={1920}
       />
     </>
   );

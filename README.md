@@ -77,6 +77,7 @@ viral-ai-video-skill/
 │   ├── comment_miner.py              # Mines exported .txt/.csv/.json comments into next-video seeds & Wave 9 pinned loops
 │   ├── screen_demo_audit.py          # Audits raw screen recordings via ffprobe (1080p, FPS, orientation) + 6-point checklist
 │   ├── doctor.py                     # 1-command cold-start health checker (Python, ffmpeg, Node/npm, CLIs & smoke check)
+│   ├── pipeline.py                   # Master subcommand dispatcher for all 24 CLI tools (`python scripts/pipeline.py --list`)
 │   └── test_cli.py                   # Portable unittest regression suite for all CLI tools
 └── library/                          # Modular Remotion production library
     ├── src/
@@ -134,9 +135,10 @@ All `6/6` preset examples in `library/examples/` pass `preflight_audit.py --stri
 
 Commands below use Windows PowerShell 5.1 syntax (`;` chaining; replace `\` with `/` on macOS/Linux).
 
-### 0. Run the 1-Command Cold-Start Health Check
+### 0. Run the 1-Command Cold-Start Health Check & Unified CLI Directory
 
 ```powershell
+python scripts/pipeline.py --list
 python scripts/doctor.py
 ```
 
@@ -246,6 +248,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/comment_miner.py` | Mines exported `.txt`/`.csv`/`.json` comments for Repeated Questions, Beginner Gaps & Tool Debates + Wave 9 Pinned Loops A–D | `--in <file>`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/screen_demo_audit.py` | Audits raw screen recordings via `ffprobe` (`>= 1080p`, orientation, `>= 30 fps`, bitrate) + 6-Point Mobile Readability Checklist | `--in <video>`, `--format {short,long}`, `--json` | `0` pass / `1` fail / `2` error |
 | `python scripts/doctor.py` | Cold-start environment & repo health checker (Python, `ffmpeg`, Node/npm, `library/node_modules`, all CLI `--help` & `full_check` smoke test) | `--strict`, `--json` | `0` healthy / `1` issues |
+| `python scripts/pipeline.py <cmd>` | Single unified Master Subcommand Dispatcher for all 24 CLI tools (`doctor`, `full-check`, `pack`, `hooks`, `repurpose`, `series`, `sprint`, etc.) | `--list`, `--json`, `<subcmd> [args...]` | subcmd exit / `2` unknown |
 | `python scripts/test_cli.py -v` | Runs portable `unittest` regression suite across all CLI auditors, Suite 5 ranking, scaffolder, compiler, cut planner, batch auditor & all 6 `library/examples/*.md` | `-v` | `0` pass / `1` fail |
 
 ### Remotion Library Scripts (`library/`)

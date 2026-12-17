@@ -1659,5 +1659,26 @@ class TestScreenDemoAudit(unittest.TestCase):
             self.assertFalse(d_bad["pass"])
 
 
+class TestPipelineCli(unittest.TestCase):
+    def test_pipeline_list_returns_all_24_commands(self) -> None:
+        res = run_cli("pipeline.py", ["--list", "--json"])
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["command_count"], 24)
+        for key in ("doctor", "full-check", "pack", "hooks", "repurpose", "series", "sprint", "comments", "ab-log", "screen-audit"):
+            self.assertIn(key, data["commands"])
+
+    def test_pipeline_dispatches_subcommand_and_rejects_unknown(self) -> None:
+        ex = EXAMPLES_DIR / "long_deep_tutorial.md"
+        res_ok = run_cli("pipeline.py", ["full-check", str(ex), "--strict", "--json"])
+        self.assertEqual(res_ok.returncode, 0, msg=res_ok.stdout + res_ok.stderr)
+        data = json.loads(res_ok.stdout)
+        self.assertTrue(data["pass"])
+        self.assertGreaterEqual(data["unified_score"], 90)
+
+        res_bad = run_cli("pipeline.py", ["nonexistent-cmd"])
+        self.assertEqual(res_bad.returncode, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

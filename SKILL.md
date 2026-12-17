@@ -58,6 +58,7 @@ Evaluate the user's topic across 5 axes:
 5. **Deterministic Score Check:** Run `scripts/idea_scorer.py` (`--min-score 75` for `GREENLIGHT` exit `0`):
 
 ```powershell
+python scripts/pipeline.py --list
 python scripts/doctor.py
 python scripts/idea_scorer.py --title "<Working Title>" --cluster free_tool_hack --hook "<Opening hook <= 16 words>" --proof "<Frame-0 visual proof>" --min-score 75
 python scripts/packaging_scorer.py --title "<Working Title>" --hook "<Opening hook <= 16 words>" --overlay "<3-5w reframe>" --strict
