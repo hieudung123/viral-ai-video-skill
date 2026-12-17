@@ -23,6 +23,7 @@ export type ShotType =
   | 'QUOTE_PROOF'
   | 'PROMPT_COPY'
   | 'SPLIT_COMPARISON'
+  | 'CHAPTER_SLATE'
   | 'END_LOOP'
   | 'END_CREDITS';
 

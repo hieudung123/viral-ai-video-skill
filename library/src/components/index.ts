@@ -18,3 +18,4 @@ export * from './EndScreenBingeCard';
 export * from './QuoteProofCard';
 export * from './PromptCopyCard';
 export * from './SplitComparisonTable';
+export * from './ChapterTitleSlate';

@@ -1420,5 +1420,53 @@ class TestWeeklySprintPlanner(unittest.TestCase):
             self.assertIn("90-Minute Studio Recording Block", txt)
 
 
+class TestHookAbMatrix(unittest.TestCase):
+    def test_hook_ab_matrix_from_topic_enforces_16w_and_viewer_as_hero(self) -> None:
+        res = run_cli(
+            "hook_ab_matrix.py",
+            ["--topic", "Replace 3 Paid Meeting Notes Apps With 1 Free AI", "--format", "json"],
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(len(data["variants"]), 5)
+        angles = {v["angle"] for v in data["variants"]}
+        self.assertIn("Curiosity Gap", angles)
+        self.assertIn("Cold Trial-Reel Non-Follower", angles)
+        for v in data["variants"]:
+            self.assertTrue(v["within_16w"], msg=f"Hook >16w: {v['hook']}")
+            self.assertTrue(v["zero_greetings"], msg=f"Greeting in: {v['hook']}")
+            self.assertTrue(v["viewer_as_hero_ok"], msg=f"Not You>I: {v['hook']}")
+            self.assertGreaterEqual(v["score"], 80)
+
+    def test_hook_ab_matrix_from_idea_json_writes_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bank = Path(tmpdir) / "ideas.json"
+            bank.write_text(
+                json.dumps(
+                    {
+                        "ideas": [
+                            {
+                                "id": "FT-72",
+                                "working_title": "Stop Paying for Auto-Caption Video Apps — Use Free AI",
+                                "before_after_metric": {"delta_label": "$19/mo to $0"},
+                                "trial_reel_alt_hook": "Still paying monthly for video captions when your free browser writes them faster?",
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8-sig",
+            )
+            out_md = Path(tmpdir) / "hooks.md"
+            res = run_cli(
+                "hook_ab_matrix.py",
+                ["--idea-json", str(bank), "--idea-id", "FT-72", "--format", "md", "--out", str(out_md)],
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+            txt = out_md.read_text(encoding="utf-8")
+            self.assertIn("5-Angle Hook A/B Test Matrix", txt)
+            self.assertIn("Cold Trial-Reel Non-Follower", txt)
+            self.assertIn("$19/mo to $0", txt)
+
+
 if __name__ == "__main__":
     unittest.main()

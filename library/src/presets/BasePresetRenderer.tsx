@@ -4,6 +4,7 @@ import { TwoZoneAudioMixer } from '../audio';
 import {
   BeforeAfterWipe,
   CalloutArrow,
+  ChapterTitleSlate,
   ConceptDiagram,
   EndLoop,
   EndScreenBingeCard,
@@ -332,6 +333,19 @@ export const ShotDispatcher: React.FC<{
           rightHeader={asStr(shot.props.rightHeader)}
           winnerSide={asStr(shot.props.winnerSide) === 'left' ? 'left' : 'right'}
           winnerLabel={asStr(shot.props.winnerLabel)}
+          accent={asStr(shot.props.accent)}
+        />
+      );
+    }
+
+    case 'CHAPTER_SLATE': {
+      return (
+        <ChapterTitleSlate
+          chapterNumber={asNum(shot.props.chapterNumber, 2)}
+          totalChapters={asNum(shot.props.totalChapters, 4)}
+          title={asStr(shot.props.title) || asStr(shot.props.headline)}
+          subtitle={asStr(shot.props.subtitle) || asStr(shot.props.subtext)}
+          durationHint={asStr(shot.props.durationHint)}
           accent={asStr(shot.props.accent)}
         />
       );

@@ -40,6 +40,7 @@ jobs:
           python scripts/series_planner.py --pillar "Free Tool Replacements" --theme "Free Browser AI Stack" --format json > /tmp/ci_series.json
           python scripts/repurpose_long_to_shorts.py --in library/examples/long_deep_tutorial.md --clips 4 --out-dir /tmp/ci_repurposed
           python scripts/weekly_sprint_planner.py --theme "Free Browser AI Stack" --week-start 2026-05-04 --format json > /tmp/ci_sprint.json
+          python scripts/hook_ab_matrix.py --topic "Replace 3 Paid Apps With 1 Free Browser AI" --format json > /tmp/ci_hooks.json
           python scripts/doctor.py --json
 
   remotion-library-checks:

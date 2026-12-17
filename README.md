@@ -59,6 +59,7 @@ viral-ai-video-skill/
 │   ├── batch_audit.py                # Batch auditor for directories of script.md files or ideas JSON banks
 │   ├── safe_zone_check.py            # Audits Remotion timeline.json against Shorts, Reels & TikTok UI safe zones
 │   ├── packaging_scorer.py           # CCN + Confirm-the-Click Title/Hook A/B packaging scorer
+│   ├── hook_ab_matrix.py             # Generates & scores 5-Angle Hook A/B Test Matrix (<= 16w, You > I, Trial Reels)
 │   ├── retention_diagnose.py         # Flags flat retention-drop spans, missing mid-rehooks & Share/Save readiness
 │   ├── full_check.py                 # Unified 100-point Launch Readiness Gatekeeper (Pre-Flight + Packaging + Retention + Safe-Zone)
 │   ├── export_production_pack.py     # Exports ready-to-film folder (script.md, shot_list.md, cover_brief.md, commands.ps1)
@@ -223,6 +224,7 @@ npm run qa:sheet -- out/short_demo.mp4
 | `python scripts/batch_audit.py` | Batch-audits a directory of `*.md` scripts OR an ideas JSON bank, ranking by score & Suite 5 multiplier | `--scripts-dir <dir>` / `--ideas-json <file>`, `--min-score`, `--strict`, `--json`, `--out` | `0` all pass / `1` fail / `2` error |
 | `python scripts/safe_zone_check.py <timeline.json>` | Audits Remotion `timeline.json` captions, overlays & card bounds against Shorts, Reels, and TikTok UI exclusion zones | `--platform {all,shorts,reels,tiktok}`, `--strict`, `--json` | `0` pass / `1` violation / `2` error |
 | `python scripts/packaging_scorer.py` | Scores & A/B ranks Title + Hook (+ Overlay) variants on CCN fit, Confirm-the-Click alignment & Suite 6 craft | `--title`, `--hook`, `--overlay`, `--variant`, `--compare <json>`, `--min-score`, `--strict`, `--json` | `0` pass / `1` fail / `2` error |
+| `python scripts/hook_ab_matrix.py` | Generates & scores a 5-Angle Hook A/B Test Matrix (Curiosity, Contrarian, Before/After, Proof Receipt, Cold Trial-Reel) enforcing `<= 16w` & `You > I` | `--topic`, `--idea-json`, `--idea-id`, `--format {md,json}`, `--out` | `0` ok / `2` error |
 | `python scripts/retention_diagnose.py <script.md>` | Flags flat retention spans (`>12s` S / `>45s` L), missing mid-video re-hooks & scores DM Share/Save utility readiness | `--timing <json>`, `--strict`, `--json` | `0` pass / `1` risks / `2` error |
 | `python scripts/full_check.py <script.md>` | Unified 100-point Launch Readiness Gatekeeper combining Pre-Flight (`V01–V04` + `S01–S03`), Packaging, Retention & optional Safe-Zone | `--timing <json>`, `--safe-zone <timeline.json>`, `--platform`, `--title`, `--hook`, `--overlay`, `--min-score`, `--strict`, `--json` | `0` ready / `1` not ready / `2` error |
 | `python scripts/export_production_pack.py` | Exports ready-to-film folder (`script.md` passing `full_check --strict`, `shot_list.md`, `cover_brief.md`, `commands.ps1`) | `--title`, `--preset`, `--format`, `--idea-json`, `--idea-id`, `--out-dir`, `--overwrite`, `--json` | `0` ok / `2` error |
